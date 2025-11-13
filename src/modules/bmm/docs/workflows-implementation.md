@@ -1,79 +1,79 @@
-# BMM Implementation Workflows (Phase 4)
+# BMM 實現工作流 (第 4 階段)
 
-**Reading Time:** ~8 minutes
+**閱讀時間:** ~8 分鐘
 
-## Overview
+## 概述
 
-Phase 4 (Implementation) workflows manage the iterative sprint-based development cycle using a **story-centric workflow** where each story moves through a defined lifecycle from creation to completion.
+第 4 階段 (實現) 工作流使用**故事中心工作流**管理迭代衝刺式開發週期，其中每個故事都從建立到完成都會經歷定義的生命週期。
 
-**Key principle:** One story at a time, move it through the entire lifecycle before starting the next.
+**關鍵原則:** 一次一個故事，在開始下一個故事之前將其完整推進整個生命週期。
 
 ---
 
-## Phase 4 Workflow Lifecycle
+## 第 4 階段工作流生命週期
 
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': { 'primaryColor':'#fff','primaryTextColor':'#000','primaryBorderColor':'#000','lineColor':'#000','fontSize':'16px','fontFamily':'arial'}}}%%
 graph TB
-    subgraph Setup["<b>SPRINT SETUP - Run Once</b>"]
+    subgraph Setup["<b>衝刺設置 - 運行一次</b>"]
         direction TB
-        SprintPlanning["<b>SM: sprint-planning</b><br/>Initialize sprint status file"]
+        SprintPlanning["<b>SM: sprint-planning</b><br/>初始化衝刺狀態文件"]
     end
 
-    subgraph EpicCycle["<b>EPIC CYCLE - Repeat Per Epic</b>"]
+    subgraph EpicCycle["<b>史詩週期 - 每個史詩重複</b>"]
         direction TB
-        EpicContext["<b>SM: epic-tech-context</b><br/>Generate epic technical guidance"]
-        ValidateEpic["<b>SM: validate-epic-tech-context</b><br/>(Optional validation)"]
+        EpicContext["<b>SM: epic-tech-context</b><br/>生成史詩技術指導"]
+        ValidateEpic["<b>SM: validate-epic-tech-context</b><br/>(可選驗證)"]
 
-        EpicContext -.->|Optional| ValidateEpic
+        EpicContext -.->|可選| ValidateEpic
         ValidateEpic -.-> StoryLoopStart
-        EpicContext --> StoryLoopStart[Start Story Loop]
+        EpicContext --> StoryLoopStart[開始故事循環]
     end
 
-    subgraph StoryLoop["<b>STORY LIFECYCLE - Repeat Per Story</b>"]
+    subgraph StoryLoop["<b>故事生命週期 - 每個故事重複</b>"]
         direction TB
 
-        CreateStory["<b>SM: create-story</b><br/>Create next story from queue"]
-        ValidateStory["<b>SM: validate-create-story</b><br/>(Optional validation)"]
-        StoryContext["<b>SM: story-context</b><br/>Assemble dynamic context"]
-        StoryReady["<b>SM: story-ready-for-dev</b><br/>Mark ready without context"]
-        ValidateContext["<b>SM: validate-story-context</b><br/>(Optional validation)"]
-        DevStory["<b>DEV: develop-story</b><br/>Implement with tests"]
-        CodeReview["<b>DEV: code-review</b><br/>Senior dev review"]
-        StoryDone["<b>DEV: story-done</b><br/>Mark complete, advance queue"]
+        CreateStory["<b>SM: create-story</b><br/>從隊列建立下一個故事"]
+        ValidateStory["<b>SM: validate-create-story</b><br/>(可選驗證)"]
+        StoryContext["<b>SM: story-context</b><br/>組合動態上下文"]
+        StoryReady["<b>SM: story-ready-for-dev</b><br/>標記為準備就緒，無需上下文"]
+        ValidateContext["<b>SM: validate-story-context</b><br/>(可選驗證)"]
+        DevStory["<b>DEV: develop-story</b><br/>通過測試實現"]
+        CodeReview["<b>DEV: code-review</b><br/>資深開發人員審查"]
+        StoryDone["<b>DEV: story-done</b><br/>標記完成，推進隊列"]
 
-        CreateStory -.->|Optional| ValidateStory
+        CreateStory -.->|可選| ValidateStory
         ValidateStory -.-> StoryContext
         CreateStory --> StoryContext
-        CreateStory -.->|Alternative| StoryReady
-        StoryContext -.->|Optional| ValidateContext
+        CreateStory -.->|替代方案| StoryReady
+        StoryContext -.->|可選| ValidateContext
         ValidateContext -.-> DevStory
         StoryContext --> DevStory
         StoryReady -.-> DevStory
         DevStory --> CodeReview
-        CodeReview -.->|Needs fixes| DevStory
+        CodeReview -.->|需要修復| DevStory
         CodeReview --> StoryDone
-        StoryDone -.->|Next story| CreateStory
+        StoryDone -.->|下一個故事| CreateStory
     end
 
-    subgraph EpicClose["<b>EPIC COMPLETION</b>"]
+    subgraph EpicClose["<b>史詩完成</b>"]
         direction TB
-        Retrospective["<b>SM: epic-retrospective</b><br/>Post-epic lessons learned"]
+        Retrospective["<b>SM: epic-retrospective</b><br/>史詩後經驗教訓"]
     end
 
-    subgraph Support["<b>SUPPORTING WORKFLOWS</b>"]
+    subgraph Support["<b>支持工作流</b>"]
         direction TB
-        CorrectCourse["<b>SM: correct-course</b><br/>Handle mid-sprint changes"]
-        WorkflowStatus["<b>Any Agent: workflow-status</b><br/>Check what's next"]
+        CorrectCourse["<b>SM: correct-course</b><br/>處理衝刺中期的變更"]
+        WorkflowStatus["<b>任何代理: workflow-status</b><br/>檢查下一步是什麼"]
     end
 
     Setup --> EpicCycle
     EpicCycle --> StoryLoop
     StoryLoop --> EpicClose
-    EpicClose -.->|Next epic| EpicCycle
-    StoryLoop -.->|If issues arise| CorrectCourse
-    StoryLoop -.->|Anytime| WorkflowStatus
-    EpicCycle -.->|Anytime| WorkflowStatus
+    EpicClose -.->|下一個史詩| EpicCycle
+    StoryLoop -.->|如果出現問題| CorrectCourse
+    StoryLoop -.->|隨時| WorkflowStatus
+    EpicCycle -.->|隨時| WorkflowStatus
 
     style Setup fill:#e3f2fd,stroke:#1565c0,stroke-width:3px,color:#000
     style EpicCycle fill:#c5e1a5,stroke:#33691e,stroke-width:3px,color:#000
@@ -97,188 +97,188 @@ graph TB
 
 ---
 
-## Quick Reference
+## 快速參考
 
-| Workflow                       | Agent | When                             | Purpose                                     |
-| ------------------------------ | ----- | -------------------------------- | ------------------------------------------- |
-| **sprint-planning**            | SM    | Once at Phase 4 start            | Initialize sprint tracking file             |
-| **epic-tech-context**          | SM    | Per epic                         | Generate epic-specific technical guidance   |
-| **validate-epic-tech-context** | SM    | Optional after epic-tech-context | Validate tech spec against checklist        |
-| **create-story**               | SM    | Per story                        | Create next story from epic backlog         |
-| **validate-create-story**      | SM    | Optional after create-story      | Independent validation of story draft       |
-| **story-context**              | SM    | Optional per story               | Assemble dynamic story context XML          |
-| **validate-story-context**     | SM    | Optional after story-context     | Validate story context against checklist    |
-| **story-ready-for-dev**        | SM    | Optional per story               | Mark story ready without generating context |
-| **develop-story**              | DEV   | Per story                        | Implement story with tests                  |
-| **code-review**                | DEV   | Per story                        | Senior dev quality review                   |
-| **story-done**                 | DEV   | Per story                        | Mark complete and advance queue             |
-| **epic-retrospective**         | SM    | After epic complete              | Review lessons and extract insights         |
-| **correct-course**             | SM    | When issues arise                | Handle significant mid-sprint changes       |
-| **workflow-status**            | Any   | Anytime                          | Check "what should I do now?"               |
-
----
-
-## Agent Roles
-
-### SM (Scrum Master) - Primary Implementation Orchestrator
-
-**Workflows:** sprint-planning, epic-tech-context, validate-epic-tech-context, create-story, validate-create-story, story-context, validate-story-context, story-ready-for-dev, epic-retrospective, correct-course
-
-**Responsibilities:**
-
-- Initialize and maintain sprint tracking
-- Generate technical context (epic and story level)
-- Orchestrate story lifecycle with optional validations
-- Mark stories ready for development
-- Handle course corrections
-- Facilitate retrospectives
-
-### DEV (Developer) - Implementation and Quality
-
-**Workflows:** develop-story, code-review, story-done
-
-**Responsibilities:**
-
-- Implement stories with tests
-- Perform senior developer code reviews
-- Mark stories complete and advance queue
-- Ensure quality and adherence to standards
+| 工作流                         | 代理 | 時間                             | 目的                                       |
+| ------------------------------ | ---- | -------------------------------- | ------------------------------------------ |
+| **sprint-planning**            | SM   | 第 4 階段開始時運行一次          | 初始化衝刺追蹤文件                         |
+| **epic-tech-context**          | SM   | 每個史詩                         | 生成史詩特定的技術指導                     |
+| **validate-epic-tech-context** | SM   | 在 epic-tech-context 後可選     | 針對檢查清單驗證技術規格                   |
+| **create-story**               | SM   | 每個故事                         | 從史詩積壓中建立下一個故事                 |
+| **validate-create-story**      | SM   | 在 create-story 後可選          | 獨立驗證故事草稿                           |
+| **story-context**              | SM   | 每個故事可選                     | 組合動態故事上下文 XML                     |
+| **validate-story-context**     | SM   | 在 story-context 後可選         | 針對檢查清單驗證故事上下文                 |
+| **story-ready-for-dev**        | SM   | 每個故事可選                     | 標記故事準備就緒，無需生成上下文           |
+| **develop-story**              | DEV  | 每個故事                         | 通過測試實現故事                           |
+| **code-review**                | DEV  | 每個故事                         | 資深開發人員品質審查                       |
+| **story-done**                 | DEV  | 每個故事                         | 標記完成並推進隊列                         |
+| **epic-retrospective**         | SM   | 史詩完成後                       | 回顧經驗教訓並提取見解                     |
+| **correct-course**             | SM   | 當問題出現時                     | 處理重大的衝刺中期變更                     |
+| **workflow-status**            | Any  | 隨時                             | 檢查「我現在應該做什麼?」                  |
 
 ---
 
-## Story Lifecycle States
+## 代理角色
 
-Stories move through these states in the sprint status file:
+### SM (Scrum Master) - 主要實現編排者
 
-1. **TODO** - Story identified but not started
-2. **IN PROGRESS** - Story being implemented (create-story → story-context → dev-story)
-3. **READY FOR REVIEW** - Implementation complete, awaiting code review
-4. **DONE** - Accepted and complete
+**工作流:** sprint-planning, epic-tech-context, validate-epic-tech-context, create-story, validate-create-story, story-context, validate-story-context, story-ready-for-dev, epic-retrospective, correct-course
 
----
+**責任:**
 
-## Typical Sprint Flow
+- 初始化和維護衝刺追蹤
+- 生成技術上下文 (史詩和故事級別)
+- 用可選驗證編排故事生命週期
+- 標記故事為開發準備就緒
+- 處理路線更正
+- 促進回顧
 
-### Sprint 0 (Planning Phase)
+### DEV (開發人員) - 實現和品質
 
-- Complete Phases 1-3 (Analysis, Planning, Solutioning)
-- PRD/GDD + Architecture + Epics ready
+**工作流:** develop-story, code-review, story-done
 
-### Sprint 1+ (Implementation Phase)
+**責任:**
 
-**Start of Phase 4:**
-
-1. SM runs `sprint-planning` (once)
-
-**Per Epic:**
-
-1. SM runs `epic-tech-context`
-2. SM optionally runs `validate-epic-tech-context`
-
-**Per Story (repeat until epic complete):**
-
-1. SM runs `create-story`
-2. SM optionally runs `validate-create-story`
-3. SM runs `story-context` OR `story-ready-for-dev` (choose one)
-4. SM optionally runs `validate-story-context` (if story-context was used)
-5. DEV runs `develop-story`
-6. DEV runs `code-review`
-7. If code review passes: DEV runs `story-done`
-8. If code review finds issues: DEV fixes in `develop-story`, then back to code-review
-
-**After Epic Complete:**
-
-- SM runs `epic-retrospective`
-- Move to next epic (start with `epic-tech-context` again)
-
-**As Needed:**
-
-- Run `workflow-status` anytime to check progress
-- Run `correct-course` if significant changes needed
+- 通過測試實現故事
+- 執行資深開發人員代碼審查
+- 標記故事完成並推進隊列
+- 確保品質和符合標準
 
 ---
 
-## Key Principles
+## 故事生命週期狀態
 
-### One Story at a Time
+故事在衝刺狀態文件中經過這些狀態:
 
-Complete each story's full lifecycle before starting the next. This prevents context switching and ensures quality.
-
-### Epic-Level Technical Context
-
-Generate detailed technical guidance per epic (not per story) using `epic-tech-context`. This provides just-in-time architecture without upfront over-planning.
-
-### Story Context (Optional)
-
-Use `story-context` to assemble focused context XML for each story, pulling from PRD, architecture, epic context, and codebase docs. Alternatively, use `story-ready-for-dev` to mark a story ready without generating context XML.
-
-### Quality Gates
-
-Every story goes through `code-review` before being marked done. No exceptions.
-
-### Continuous Tracking
-
-The `sprint-status.yaml` file is the single source of truth for all implementation progress.
+1. **待做** - 故事已識別但未開始
+2. **進行中** - 故事正在實現 (create-story → story-context → dev-story)
+3. **等待審查** - 實現完成，等待代碼審查
+4. **完成** - 已接受並完成
 
 ---
 
-## Common Patterns
+## 典型衝刺流程
 
-### Level 0-1 (Quick Flow)
+### 衝刺 0 (規劃階段)
+
+- 完成第 1-3 階段 (分析、規劃、解決方案)
+- PRD/GDD + 架構 + 史詩準備就緒
+
+### 衝刺 1+ (實現階段)
+
+**第 4 階段開始:**
+
+1. SM 運行 `sprint-planning` (運行一次)
+
+**每個史詩:**
+
+1. SM 運行 `epic-tech-context`
+2. SM 可選運行 `validate-epic-tech-context`
+
+**每個故事 (重複直到史詩完成):**
+
+1. SM 運行 `create-story`
+2. SM 可選運行 `validate-create-story`
+3. SM 運行 `story-context` 或 `story-ready-for-dev` (選擇一個)
+4. SM 可選運行 `validate-story-context` (如果使用了 story-context)
+5. DEV 運行 `develop-story`
+6. DEV 運行 `code-review`
+7. 如果代碼審查通過: DEV 運行 `story-done`
+8. 如果代碼審查發現問題: DEV 在 `develop-story` 中修復，然後回到代碼審查
+
+**史詩完成後:**
+
+- SM 運行 `epic-retrospective`
+- 移至下一個史詩 (從 `epic-tech-context` 重新開始)
+
+**根據需要:**
+
+- 隨時運行 `workflow-status` 以檢查進度
+- 如果需要重大變更，運行 `correct-course`
+
+---
+
+## 關鍵原則
+
+### 一次一個故事
+
+完成每個故事的完整生命週期後再開始下一個。這可以防止上下文切換並確保品質。
+
+### 史詩級別的技術上下文
+
+使用 `epic-tech-context` 為每個史詩 (不是每個故事) 生成詳細的技術指導。這在沒有前期過度規劃的情況下提供及時的架構。
+
+### 故事上下文 (可選)
+
+使用 `story-context` 為每個故事組合聚焦的上下文 XML，從 PRD、架構、史詩上下文和代碼庫文檔中提取。或者，使用 `story-ready-for-dev` 將故事標記為準備就緒，無需生成上下文 XML。
+
+### 品質門控
+
+每個故事在標記為完成前都要經過 `code-review`。沒有例外。
+
+### 連續追蹤
+
+`sprint-status.yaml` 文件是所有實現進度的唯一可信來源。
+
+---
+
+## 常見模式
+
+### 第 0-1 級 (快速流程)
 
 ```
-tech-spec (PM)
+技術規格 (PM)
   → sprint-planning (SM)
-  → story loop (SM/DEV)
+  → 故事循環 (SM/DEV)
 ```
 
-### Level 2-4 (BMad Method / Enterprise)
+### 第 2-4 級 (BMad 方法 / 企業級)
 
 ```
-PRD + Architecture (PM/Architect)
-  → solutioning-gate-check (Architect)
-  → sprint-planning (SM, once)
-  → [Per Epic]:
+PRD + 架構 (PM/架構師)
+  → solutioning-gate-check (架構師)
+  → sprint-planning (SM, 運行一次)
+  → [每個史詩]:
       epic-tech-context (SM)
-      → story loop (SM/DEV)
+      → 故事循環 (SM/DEV)
       → epic-retrospective (SM)
-  → [Next Epic]
+  → [下一個史詩]
 ```
 
 ---
 
-## Related Documentation
+## 相關文檔
 
-- [Phase 2: Planning Workflows](./workflows-planning.md)
-- [Phase 3: Solutioning Workflows](./workflows-solutioning.md)
-- [Quick Spec Flow](./quick-spec-flow.md) - Level 0-1 fast track
-- [Scale Adaptive System](./scale-adaptive-system.md) - Understanding project levels
-
----
-
-## Troubleshooting
-
-**Q: Which workflow should I run next?**
-A: Run `workflow-status` - it reads the sprint status file and tells you exactly what to do.
-
-**Q: Story needs significant changes mid-implementation?**
-A: Run `correct-course` to analyze impact and route appropriately.
-
-**Q: Do I run epic-tech-context for every story?**
-A: No! Run once per epic, not per story. Use `story-context` or `story-ready-for-dev` per story instead.
-
-**Q: Do I have to use story-context for every story?**
-A: No, it's optional. You can use `story-ready-for-dev` to mark a story ready without generating context XML.
-
-**Q: Can I work on multiple stories in parallel?**
-A: Not recommended. Complete one story's full lifecycle before starting the next. Prevents context switching and ensures quality.
-
-**Q: What if code review finds issues?**
-A: DEV runs `develop-story` to make fixes, re-runs tests, then runs `code-review` again until it passes.
-
-**Q: When do I run validations?**
-A: Validations are optional quality gates. Use them when you want independent review of epic tech specs, story drafts, or story context before proceeding.
+- [第 2 階段: 規劃工作流](./workflows-planning.md)
+- [第 3 階段: 解決方案工作流](./workflows-solutioning.md)
+- [快速規格流程](./quick-spec-flow.md) - 第 0-1 級快速通道
+- [規模自適應系統](./scale-adaptive-system.md) - 理解項目級別
 
 ---
 
-_Phase 4 Implementation - One story at a time, done right._
+## 故障排除
+
+**問: 我應該接下來運行哪個工作流?**
+答: 運行 `workflow-status` - 它讀取衝刺狀態文件並告訴你確切要做什麼。
+
+**問: 故事在實現中期需要重大變更?**
+答: 運行 `correct-course` 以分析影響並適當地路由。
+
+**問: 我需要為每個故事運行 epic-tech-context 嗎?**
+答: 不! 每個史詩運行一次，不是每個故事。使用 `story-context` 或 `story-ready-for-dev` 為每個故事代替。
+
+**問: 我必須為每個故事使用 story-context 嗎?**
+答: 不，這是可選的。你可以使用 `story-ready-for-dev` 將故事標記為準備就緒，無需生成上下文 XML。
+
+**問: 我可以並行處理多個故事嗎?**
+答: 不推薦。完成一個故事的完整生命週期後再開始下一個。防止上下文切換並確保品質。
+
+**問: 代碼審查發現問題怎麼辦?**
+答: DEV 運行 `develop-story` 進行修復，重新運行測試，然後再次運行 `code-review` 直到通過。
+
+**問: 我何時運行驗證?**
+答: 驗證是可選的品質門控。當你想在進行之前對史詩技術規格、故事草稿或故事上下文進行獨立審查時，使用它們。
+
+---
+
+_第 4 階段實現 - 一次一個故事，做得正確。_

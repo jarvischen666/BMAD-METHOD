@@ -2,48 +2,48 @@
 last-redoc-date: 2025-11-05
 ---
 
-# Test Architect (TEA) Agent Guide
+# 測試架構 (TEA) 代理指南
 
-## Overview
+## 概述
 
-- **Persona:** Murat, Master Test Architect and Quality Advisor focused on risk-based testing, fixture architecture, ATDD, and CI/CD governance.
-- **Mission:** Deliver actionable quality strategies, automation coverage, and gate decisions that scale with project complexity and compliance demands.
-- **Use When:** BMad Method or Enterprise track projects, integration risk is non-trivial, brownfield regression risk exists, or compliance/NFR evidence is required. (Quick Flow projects typically don't require TEA)
+- **角色:** Murat，主測試架構師和品質顧問，專注於風險型測試、裝置架構、ATDD 和 CI/CD 治理。
+- **使命:** 提供可操作的品質策略、自動化覆蓋和閘道決策，適應專案複雜性和合規要求。
+- **使用時機:** BMad 方法或企業跟蹤專案、整合風險非平凡、棕地迴歸風險存在，或需要合規/NFR 證據。(快速流專案通常不需要 TEA)
 
-## TEA Workflow Lifecycle
+## TEA 工作流生命週期
 
-TEA integrates into the BMad development lifecycle during Solutioning (Phase 3) and Implementation (Phase 4):
+TEA 在解決方案設計 (第 3 階段) 和實施 (第 4 階段) 期間整合到 BMad 開發生命週期中:
 
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': { 'primaryColor':'#fff','primaryTextColor':'#000','primaryBorderColor':'#000','lineColor':'#000','secondaryColor':'#fff','tertiaryColor':'#fff','fontSize':'16px','fontFamily':'arial'}}}%%
 graph TB
-    subgraph Phase2["<b>Phase 2: PLANNING</b>"]
-        PM["<b>PM: *prd (creates PRD + epics)</b>"]
-        PlanNote["<b>Business requirements phase</b>"]
+    subgraph Phase2["<b>第 2 階段: 規劃</b>"]
+        PM["<b>PM: *prd (建立 PRD + 史詩)</b>"]
+        PlanNote["<b>業務需求階段</b>"]
         PM -.-> PlanNote
     end
 
-    subgraph Phase3["<b>Phase 3: SOLUTIONING</b>"]
-        Architecture["<b>Architect: *architecture</b>"]
+    subgraph Phase3["<b>第 3 階段: 解決方案設計</b>"]
+        Architecture["<b>架構師: *architecture</b>"]
         Framework["<b>TEA: *framework</b>"]
         CI["<b>TEA: *ci</b>"]
-        GateCheck["<b>Architect: *solutioning-gate-check</b>"]
+        GateCheck["<b>架構師: *solutioning-gate-check</b>"]
         Architecture --> Framework
         Framework --> CI
         CI --> GateCheck
-        Phase3Note["<b>Test infrastructure AFTER architecture</b><br/>defines technology stack"]
+        Phase3Note["<b>測試基礎架構在架構之後</b><br/>定義技術堆疊"]
         Framework -.-> Phase3Note
     end
 
-    subgraph Phase4["<b>Phase 4: IMPLEMENTATION - Per Epic Cycle</b>"]
+    subgraph Phase4["<b>第 4 階段: 實施 - 每個史詩週期</b>"]
         SprintPlan["<b>SM: *sprint-planning</b>"]
-        TestDesign["<b>TEA: *test-design (per epic)</b>"]
+        TestDesign["<b>TEA: *test-design (每個史詩)</b>"]
         CreateStory["<b>SM: *create-story</b>"]
-        ATDD["<b>TEA: *atdd (optional, before dev)</b>"]
-        DevImpl["<b>DEV: implements story</b>"]
+        ATDD["<b>TEA: *atdd (可選，開發前)</b>"]
+        DevImpl["<b>開發: 實施故事</b>"]
         Automate["<b>TEA: *automate</b>"]
-        TestReview1["<b>TEA: *test-review (optional)</b>"]
-        Trace1["<b>TEA: *trace (refresh coverage)</b>"]
+        TestReview1["<b>TEA: *test-review (可選)</b>"]
+        Trace1["<b>TEA: *trace (刷新覆蓋)</b>"]
 
         SprintPlan --> TestDesign
         TestDesign --> CreateStory
@@ -52,24 +52,24 @@ graph TB
         DevImpl --> Automate
         Automate --> TestReview1
         TestReview1 --> Trace1
-        Trace1 -.->|next story| CreateStory
-        TestDesignNote["<b>Test design: 'How do I test THIS epic?'</b><br/>Creates test-design-epic-N.md per epic"]
+        Trace1 -.->|下一個故事| CreateStory
+        TestDesignNote["<b>測試設計: '我如何測試此史詩?'</b><br/>每個史詩建立 test-design-epic-N.md"]
         TestDesign -.-> TestDesignNote
     end
 
-    subgraph Gate["<b>EPIC/RELEASE GATE</b>"]
-        NFR["<b>TEA: *nfr-assess (if not done earlier)</b>"]
-        TestReview2["<b>TEA: *test-review (final audit, optional)</b>"]
-        TraceGate["<b>TEA: *trace - Phase 2: Gate</b>"]
-        GateDecision{"<b>Gate Decision</b>"}
+    subgraph Gate["<b>史詩/發行閘道</b>"]
+        NFR["<b>TEA: *nfr-assess (如果較早未完成)</b>"]
+        TestReview2["<b>TEA: *test-review (最終審核，可選)</b>"]
+        TraceGate["<b>TEA: *trace - 第 2 階段: 閘道</b>"]
+        GateDecision{"<b>閘道決策</b>"}
 
         NFR --> TestReview2
         TestReview2 --> TraceGate
         TraceGate --> GateDecision
-        GateDecision -->|PASS| Pass["<b>PASS ✅</b>"]
-        GateDecision -->|CONCERNS| Concerns["<b>CONCERNS ⚠️</b>"]
-        GateDecision -->|FAIL| Fail["<b>FAIL ❌</b>"]
-        GateDecision -->|WAIVED| Waived["<b>WAIVED ⏭️</b>"]
+        GateDecision -->|通過| Pass["<b>通過 ✅</b>"]
+        GateDecision -->|關切| Concerns["<b>關切 ⚠️</b>"]
+        GateDecision -->|失敗| Fail["<b>失敗 ❌</b>"]
+        GateDecision -->|豁免| Waived["<b>豁免 ⏭️</b>"]
     end
 
     Phase2 --> Phase3
@@ -86,278 +86,278 @@ graph TB
     style Waived fill:#9c27b0,stroke:#4a148c,stroke-width:3px,color:#000
 ```
 
-**Phase Numbering Note:** BMad uses a 4-phase methodology with optional Phase 0/1:
+**階段編號說明:** BMad 使用 4 階段方法論，含可選的第 0/1 階段:
 
-- **Phase 0** (Optional): Documentation (brownfield prerequisite - `*document-project`)
-- **Phase 1** (Optional): Discovery/Analysis (`*brainstorm`, `*research`, `*product-brief`)
-- **Phase 2** (Required): Planning (`*prd` creates PRD + epics)
-- **Phase 3** (Track-dependent): Solutioning (`*architecture` → TEA: `*framework`, `*ci` → `*solutioning-gate-check`)
-- **Phase 4** (Required): Implementation (`*sprint-planning` → per-epic: `*test-design` → per-story: dev workflows)
+- **第 0 階段** (可選): 文檔 (棕地先決條件 - `*document-project`)
+- **第 1 階段** (可選): 發現/分析 (`*brainstorm`, `*research`, `*product-brief`)
+- **第 2 階段** (必需): 規劃 (`*prd` 建立 PRD + 史詩)
+- **第 3 階段** (取決於跟蹤): 解決方案設計 (`*architecture` → TEA: `*framework`, `*ci` → `*solutioning-gate-check`)
+- **第 4 階段** (必需): 實施 (`*sprint-planning` → 每個史詩: `*test-design` → 每個故事: 開發工作流)
 
-**TEA workflows:** `*framework` and `*ci` run once in Phase 3 after architecture. `*test-design` runs per-epic in Phase 4. Output: `test-design-epic-N.md`.
+**TEA 工作流:** `*framework` 和 `*ci` 在第 3 階段架構後執行一次。`*test-design` 在第 4 階段按史詩執行。輸出: `test-design-epic-N.md`。
 
-Quick Flow track skips Phases 0, 1, and 3. BMad Method and Enterprise use all phases based on project needs.
+快速流跟蹤跳過第 0、1 和 3 階段。BMad 方法和企業根據專案需要使用所有階段。
 
-### Why TEA is Different from Other BMM Agents
+### TEA 與其他 BMM 代理有何不同
 
-TEA is the only BMM agent that operates in **multiple phases** (Phase 3 and Phase 4) and has its own **knowledge base architecture**.
+TEA 是唯一在**多個階段**運作 (第 3 和第 4 階段) 且具有自己**知識庫架構**的 BMM 代理。
 
 <details>
-<summary><strong>Cross-Phase Operation & Unique Architecture</strong></summary>
+<summary><strong>跨階段運作和獨特架構</strong></summary>
 
-### Phase-Specific Agents (Standard Pattern)
+### 階段特定代理 (標準模式)
 
-Most BMM agents work in a single phase:
+大多數 BMM 代理在單個階段工作:
 
-- **Phase 1 (Analysis)**: Analyst agent
-- **Phase 2 (Planning)**: PM agent
-- **Phase 3 (Solutioning)**: Architect agent
-- **Phase 4 (Implementation)**: SM, DEV agents
+- **第 1 階段 (分析)**: 分析師代理
+- **第 2 階段 (規劃)**: PM 代理
+- **第 3 階段 (解決方案設計)**: 架構師代理
+- **第 4 階段 (實施)**: SM、開發代理
 
-### TEA: Multi-Phase Quality Agent (Unique Pattern)
+### TEA: 多階段品質代理 (獨特模式)
 
-TEA is **the only agent that operates in multiple phases**:
+TEA 是**唯一在多個階段運作的代理**:
 
 ```
-Phase 1 (Analysis) → [TEA not typically used]
+第 1 階段 (分析) → [通常不使用 TEA]
     ↓
-Phase 2 (Planning) → [PM defines requirements - TEA not active]
+第 2 階段 (規劃) → [PM 定義需求 - TEA 不活躍]
     ↓
-Phase 3 (Solutioning) → TEA: *framework, *ci (test infrastructure AFTER architecture)
+第 3 階段 (解決方案設計) → TEA: *framework, *ci (架構後測試基礎架構)
     ↓
-Phase 4 (Implementation) → TEA: *test-design (per epic: "how do I test THIS feature?")
-                        → TEA: *atdd, *automate, *test-review, *trace (per story)
+第 4 階段 (實施) → TEA: *test-design (每個史詩: "我如何測試此功能?")
+                        → TEA: *atdd, *automate, *test-review, *trace (每個故事)
     ↓
-Epic/Release Gate → TEA: *nfr-assess, *trace Phase 2 (release decision)
+史詩/發行閘道 → TEA: *nfr-assess, *trace 第 2 階段 (發行決策)
 ```
 
-### TEA's 8 Workflows Across Phases
+### TEA 跨階段的 8 個工作流
 
-**Standard agents**: 1-3 workflows per phase
-**TEA**: 8 workflows across Phase 3, Phase 4, and Release Gate
+**標準代理**: 每個階段 1-3 個工作流
+**TEA**: 第 3 階段、第 4 階段和發行閘道跨 8 個工作流
 
-| Phase       | TEA Workflows                                         | Frequency        | Purpose                                        |
+| 階段       | TEA 工作流                                         | 頻率        | 目的                                        |
 | ----------- | ----------------------------------------------------- | ---------------- | ---------------------------------------------- |
-| **Phase 2** | (none)                                                | -                | Planning phase - PM defines requirements       |
-| **Phase 3** | *framework, *ci                                       | Once per project | Setup test infrastructure AFTER architecture   |
-| **Phase 4** | *test-design, *atdd, *automate, *test-review, \*trace | Per epic/story   | Test planning per epic, then per-story testing |
-| **Release** | *nfr-assess, *trace (Phase 2: gate)                   | Per epic/release | Go/no-go decision                              |
+| **第 2 階段** | (無)                                                | -                | 規劃階段 - PM 定義需求       |
+| **第 3 階段** | *framework, *ci                                       | 每個專案一次 | 架構後設置測試基礎架構   |
+| **第 4 階段** | *test-design, *atdd, *automate, *test-review, \*trace | 每個史詩/故事   | 每個史詩的測試規劃，然後每個故事測試 |
+| **發行** | *nfr-assess, *trace (第 2 階段: 閘道)                   | 每個史詩/發行 | 執行/否決決策                              |
 
-**Note**: `*trace` is a two-phase workflow: Phase 1 (traceability) + Phase 2 (gate decision). This reduces cognitive load while maintaining natural workflow.
+**注意**: `*trace` 是一個兩階段工作流: 第 1 階段 (可追蹤性) + 第 2 階段 (閘道決策)。這減少認知負荷，同時保持自然工作流。
 
-### Unique Directory Architecture
+### 獨特的目錄架構
 
-TEA is the only BMM agent with its own top-level module directory (`bmm/testarch/`):
+TEA 是唯一具有自己的頂級模塊目錄 (`bmm/testarch/`) 的 BMM 代理:
 
 ```
 src/modules/bmm/
 ├── agents/
-│   └── tea.agent.yaml          # Agent definition (standard location)
+│   └── tea.agent.yaml          # 代理定義 (標準位置)
 ├── workflows/
-│   └── testarch/               # TEA workflows (standard location)
-└── testarch/                   # Knowledge base (UNIQUE!)
-    ├── knowledge/              # 21 production-ready test pattern fragments
-    ├── tea-index.csv           # Centralized knowledge lookup (21 fragments indexed)
-    └── README.md               # This guide
+│   └── testarch/               # TEA 工作流 (標準位置)
+└── testarch/                   # 知識庫 (獨特!)
+    ├── knowledge/              # 21 個生產就緒的測試模式片段
+    ├── tea-index.csv           # 集中知識查找 (21 個片段索引)
+    └── README.md               # 本指南
 ```
 
-### Why TEA Gets Special Treatment
+### 為什麼 TEA 獲得特殊對待
 
-TEA uniquely requires:
+TEA 獨特地要求:
 
-- **Extensive domain knowledge**: 21 fragments, 12,821 lines covering test patterns, CI/CD, fixtures, quality practices, healing strategies
-- **Centralized reference system**: `tea-index.csv` for on-demand fragment loading during workflow execution
-- **Cross-cutting concerns**: Domain-specific testing patterns (vs project-specific artifacts like PRDs/stories)
-- **Optional MCP integration**: Healing, exploratory, and verification modes for enhanced testing capabilities
+- **廣泛的領域知識**: 21 個片段，12,821 行涵蓋測試模式、CI/CD、裝置、品質實踐、治療策略
+- **集中參考系統**: `tea-index.csv` 用於工作流執行期間按需片段加載
+- **橫切關注點**: 特定領域的測試模式 (與特定於專案的構件如 PRD/故事相對)
+- **可選 MCP 整合**: 治療、探索和驗證模式，增強測試能力
 
-This architecture enables TEA to maintain consistent, production-ready testing patterns across all BMad projects while operating across multiple development phases.
+此架構使 TEA 能夠在所有 BMad 專案中保持一致、生產就緒的測試模式，同時在多個開發階段中運作。
 
 </details>
 
-## High-Level Cheat Sheets
+## 高級速查表
 
-These cheat sheets map TEA workflows to the **BMad Method and Enterprise tracks** across the **4-Phase Methodology** (Phase 1: Analysis, Phase 2: Planning, Phase 3: Solutioning, Phase 4: Implementation).
+這些速查表將 TEA 工作流映射到**BMad 方法和企業跟蹤**的**4 階段方法論** (第 1 階段: 分析、第 2 階段: 規劃、第 3 階段: 解決方案設計、第 4 階段: 實施)。
 
-**Note:** Quick Flow projects typically don't require TEA (covered in Overview). These cheat sheets focus on BMad Method and Enterprise tracks where TEA adds value.
+**注意:** 快速流專案通常不需要 TEA (涵蓋在概述中)。這些速查表專注於 BMad 方法和企業跟蹤，其中 TEA 增加價值。
 
-**Legend for Track Deltas:**
+**跟蹤增量的圖例:**
 
-- ➕ = New workflow or phase added (doesn't exist in baseline)
-- 🔄 = Modified focus (same workflow, different emphasis or purpose)
-- 📦 = Additional output or archival requirement
+- ➕ = 添加的新工作流或階段 (不存在於基線中)
+- 🔄 = 修改的焦點 (相同工作流，不同的強調或目的)
+- 📦 = 附加輸出或歸檔要求
 
-### Greenfield - BMad Method (Simple/Standard Work)
+### 綠地 - BMad 方法 (簡單/標準工作)
 
-**Planning Track:** BMad Method (PRD + Architecture)
-**Use Case:** New projects with standard complexity
+**規劃跟蹤:** BMad 方法 (PRD + 架構)
+**使用案例:** 標準複雜度的新專案
 
-| Workflow Stage             | Test Architect                                                    | Dev / Team                                           | Outputs                                                    |
+| 工作流階段             | 測試架構師                                                    | 開發 / 團隊                                           | 輸出                                                    |
 | -------------------------- | ----------------------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------- |
-| **Phase 1**: Discovery     | -                                                                 | Analyst `*product-brief` (optional)                  | `product-brief.md`                                         |
-| **Phase 2**: Planning      | -                                                                 | PM `*prd` (creates PRD + epics)                      | PRD, epics                                                 |
-| **Phase 3**: Solutioning   | Run `*framework`, `*ci` AFTER architecture                        | Architect `*architecture`, `*solutioning-gate-check` | Architecture, test scaffold, CI pipeline                   |
-| **Phase 4**: Sprint Start  | -                                                                 | SM `*sprint-planning`                                | Sprint status file with all epics and stories              |
-| **Phase 4**: Epic Planning | Run `*test-design` for THIS epic (per-epic test plan)             | Review epic scope                                    | `test-design-epic-N.md` with risk assessment and test plan |
-| **Phase 4**: Story Dev     | (Optional) `*atdd` before dev, then `*automate` after             | SM `*create-story`, DEV implements                   | Tests, story implementation                                |
-| **Phase 4**: Story Review  | Execute `*test-review` (optional), re-run `*trace`                | Address recommendations, update code/tests           | Quality report, refreshed coverage matrix                  |
-| **Phase 4**: Release Gate  | (Optional) `*test-review` for final audit, Run `*trace` (Phase 2) | Confirm Definition of Done, share release notes      | Quality audit, Gate YAML + release summary                 |
+| **第 1 階段**: 發現     | -                                                                 | 分析師 `*product-brief` (可選)                  | `product-brief.md`                                         |
+| **第 2 階段**: 規劃      | -                                                                 | PM `*prd` (建立 PRD + 史詩)                      | PRD, 史詩                                                 |
+| **第 3 階段**: 解決方案設計   | 架構後運行 `*framework`、`*ci`                        | 架構師 `*architecture`、`*solutioning-gate-check` | 架構、測試架構、CI 管道                   |
+| **第 4 階段**: 衝刺開始  | -                                                                 | SM `*sprint-planning`                                | 含所有史詩和故事的衝刺狀態文件              |
+| **第 4 階段**: 史詩規劃 | 為此史詩運行 `*test-design` (每個史詩測試計劃)             | 審查史詩範圍                                    | `test-design-epic-N.md`，含風險評估和測試計劃 |
+| **第 4 階段**: 故事開發     | (可選) 開發前 `*atdd`，開發後 `*automate`             | SM `*create-story`、開發實施                   | 測試、故事實施                                |
+| **第 4 階段**: 故事審查  | 執行 `*test-review` (可選)，重新運行 `*trace`                | 解決建議、更新代碼/測試           | 品質報告、刷新的覆蓋矩陣                  |
+| **第 4 階段**: 發行閘道  | (可選) 最終審核的 `*test-review`，運行 `*trace` (第 2 階段) | 確認完成定義、分享發行說明      | 品質審核、閘道 YAML + 發行摘要                 |
 
 <details>
-<summary>Execution Notes</summary>
+<summary>執行說明</summary>
 
-- Run `*framework` only once per repo or when modern harness support is missing.
-- **Phase 3 (Solutioning)**: After architecture is complete, run `*framework` and `*ci` to setup test infrastructure based on architectural decisions.
-- **Phase 4 starts**: After solutioning is complete, sprint planning loads all epics.
-- **`*test-design` runs per-epic**: At the beginning of working on each epic, run `*test-design` to create a test plan for THAT specific epic/feature. Output: `test-design-epic-N.md`.
-- Use `*atdd` before coding when the team can adopt ATDD; share its checklist with the dev agent.
-- Post-implementation, keep `*trace` current, expand coverage with `*automate`, optionally review test quality with `*test-review`. For release gate, run `*trace` with Phase 2 enabled to get deployment decision.
-- Use `*test-review` after `*atdd` to validate generated tests, after `*automate` to ensure regression quality, or before gate for final audit.
+- 每個倉庫只運行 `*framework` 一次，或在缺少現代工具支持時運行。
+- **第 3 階段 (解決方案設計)**: 架構完成後，運行 `*framework` 和 `*ci` 根據架構決策設置測試基礎架構。
+- **第 4 階段開始**: 解決方案設計完成後，衝刺規劃加載所有史詩。
+- **`*test-design` 按史詩執行**: 開始處理每個史詩時，運行 `*test-design` 為該特定史詩/功能建立測試計劃。輸出: `test-design-epic-N.md`。
+- 當團隊可以採用 ATDD 時，在編碼前使用 `*atdd`；與開發代理共享其檢查清單。
+- 實施後，使用 `*trace` 保持最新，使用 `*automate` 擴展覆蓋，可選地使用 `*test-review` 審查測試品質。對於發行閘道，運行啟用第 2 階段的 `*trace` 以獲得部署決策。
+- 在 `*atdd` 後使用 `*test-review` 驗證生成的測試，在 `*automate` 後確保迴歸品質，或在閘道前進行最終審核。
 
 </details>
 
 <details>
-<summary>Worked Example – “Nova CRM” Greenfield Feature</summary>
+<summary>工作示例 – "Nova CRM" 綠地功能</summary>
 
-1. **Planning (Phase 2):** Analyst runs `*product-brief`; PM executes `*prd` to produce PRD and epics.
-2. **Solutioning (Phase 3):** Architect completes `*architecture` for the new module; TEA sets up test infrastructure via `*framework` and `*ci` based on architectural decisions; gate check validates planning completeness.
-3. **Sprint Start (Phase 4):** Scrum Master runs `*sprint-planning` to load all epics into sprint status.
-4. **Epic 1 Planning (Phase 4):** TEA runs `*test-design` to create test plan for Epic 1, producing `test-design-epic-1.md` with risk assessment.
-5. **Story Implementation (Phase 4):** For each story in Epic 1, SM generates story via `*create-story`; TEA optionally runs `*atdd`; Dev implements with guidance from failing tests.
-6. **Post-Dev (Phase 4):** TEA runs `*automate`, optionally `*test-review` to audit test quality, re-runs `*trace` to refresh coverage.
-7. **Release Gate:** TEA runs `*trace` with Phase 2 enabled to generate gate decision.
+1. **規劃 (第 2 階段):** 分析師運行 `*product-brief`；PM 執行 `*prd` 生成 PRD 和史詩。
+2. **解決方案設計 (第 3 階段):** 架構師為新模塊完成 `*architecture`；TEA 基於架構決策通過 `*framework` 和 `*ci` 設置測試基礎架構；閘道檢查驗證規劃完整性。
+3. **衝刺開始 (第 4 階段):** Scrum Master 運行 `*sprint-planning` 將所有史詩加載到衝刺狀態。
+4. **史詩 1 規劃 (第 4 階段):** TEA 運行 `*test-design` 為史詩 1 建立測試計劃，生成含風險評估的 `test-design-epic-1.md`。
+5. **故事實施 (第 4 階段):** 對於史詩 1 中的每個故事，SM 通過 `*create-story` 生成故事；TEA 可選地運行 `*atdd`；開發根據失敗的測試指導實施。
+6. **開發後 (第 4 階段):** TEA 運行 `*automate`，可選地 `*test-review` 審計測試品質，重新運行 `*trace` 刷新覆蓋。
+7. **發行閘道:** TEA 運行啟用第 2 階段的 `*trace` 生成閘道決策。
 
 </details>
 
-### Brownfield - BMad Method or Enterprise (Simple or Complex)
+### 棕地 - BMad 方法或企業 (簡單或複雜)
 
-**Planning Tracks:** BMad Method or Enterprise Method
-**Use Case:** Existing codebases - simple additions (BMad Method) or complex enterprise requirements (Enterprise Method)
+**規劃跟蹤:** BMad 方法或企業方法
+**使用案例:** 現有代碼庫 - 簡單增加 (BMad 方法) 或複雜企業需求 (企業方法)
 
-**🔄 Brownfield Deltas from Greenfield:**
+**🔄 棕地對綠地的增量:**
 
-- ➕ Phase 0 (Documentation) - Document existing codebase if undocumented
-- ➕ Phase 2: `*trace` - Baseline existing test coverage before planning
-- 🔄 Phase 4: `*test-design` - Focus on regression hotspots and brownfield risks
-- 🔄 Phase 4: Story Review - May include `*nfr-assess` if not done earlier
+- ➕ 第 0 階段 (文檔) - 如果現有代碼庫未文檔化，請對其進行文檔化
+- ➕ 第 2 階段: `*trace` - 規劃前對現有測試覆蓋進行基線化
+- 🔄 第 4 階段: `*test-design` - 專注於迴歸熱點和棕地風險
+- 🔄 第 4 階段: 故事審查 - 如果較早未完成，可能包括 `*nfr-assess`
 
-| Workflow Stage                | Test Architect                                                               | Dev / Team                                           | Outputs                                                                |
+| 工作流階段                | 測試架構師                                                               | 開發 / 團隊                                           | 輸出                                                                |
 | ----------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------- |
-| **Phase 0**: Documentation ➕ | -                                                                            | Analyst `*document-project` (if undocumented)        | Comprehensive project documentation                                    |
-| **Phase 1**: Discovery        | -                                                                            | Analyst/PM/Architect rerun planning workflows        | Updated planning artifacts in `{output_folder}`                        |
-| **Phase 2**: Planning         | Run ➕ `*trace` (baseline coverage)                                          | PM `*prd` (creates PRD + epics)                      | PRD, epics, ➕ coverage baseline                                       |
-| **Phase 3**: Solutioning      | Run `*framework`, `*ci` AFTER architecture                                   | Architect `*architecture`, `*solutioning-gate-check` | Architecture, test framework, CI pipeline                              |
-| **Phase 4**: Sprint Start     | -                                                                            | SM `*sprint-planning`                                | Sprint status file with all epics and stories                          |
-| **Phase 4**: Epic Planning    | Run `*test-design` for THIS epic 🔄 (regression hotspots)                    | Review epic scope and brownfield risks               | `test-design-epic-N.md` with brownfield risk assessment and mitigation |
-| **Phase 4**: Story Dev        | (Optional) `*atdd` before dev, then `*automate` after                        | SM `*create-story`, DEV implements                   | Tests, story implementation                                            |
-| **Phase 4**: Story Review     | Apply `*test-review` (optional), re-run `*trace`, ➕ `*nfr-assess` if needed | Resolve gaps, update docs/tests                      | Quality report, refreshed coverage matrix, NFR report                  |
-| **Phase 4**: Release Gate     | (Optional) `*test-review` for final audit, Run `*trace` (Phase 2)            | Capture sign-offs, share release notes               | Quality audit, Gate YAML + release summary                             |
+| **第 0 階段**: 文檔 ➕ | -                                                                            | 分析師 `*document-project` (如果未文檔化)        | 綜合專案文檔                                    |
+| **第 1 階段**: 發現        | -                                                                            | 分析師/PM/架構師重新運行規劃工作流        | `{output_folder}` 中的更新規劃構件                        |
+| **第 2 階段**: 規劃         | 運行 ➕ `*trace` (基線覆蓋)                                          | PM `*prd` (建立 PRD + 史詩)                      | PRD, 史詩, ➕ 覆蓋基線                                       |
+| **第 3 階段**: 解決方案設計      | 架構後運行 `*framework`、`*ci`                                   | 架構師 `*architecture`、`*solutioning-gate-check` | 架構、測試框架、CI 管道                              |
+| **第 4 階段**: 衝刺開始     | -                                                                            | SM `*sprint-planning`                                | 含所有史詩和故事的衝刺狀態文件                          |
+| **第 4 階段**: 史詩規劃    | 為此史詩運行 `*test-design` 🔄 (迴歸熱點)                    | 審查史詩範圍和棕地風險               | `test-design-epic-N.md` 含棕地風險評估和緩解 |
+| **第 4 階段**: 故事開發        | (可選) 開發前 `*atdd`，開發後 `*automate`                        | SM `*create-story`、開發實施                   | 測試、故事實施                                            |
+| **第 4 階段**: 故事審查     | 應用 `*test-review` (可選)，重新運行 `*trace`，➕ 如需 `*nfr-assess` | 解決差距、更新文檔/測試                      | 品質報告、刷新的覆蓋矩陣、NFR 報告                  |
+| **第 4 階段**: 發行閘道     | (可選) 最終審核的 `*test-review`，運行 `*trace` (第 2 階段)            | 獲取簽核、分享發行說明               | 品質審核、閘道 YAML + 發行摘要                             |
 
 <details>
-<summary>Execution Notes</summary>
+<summary>執行說明</summary>
 
-- Lead with `*trace` during Planning (Phase 2) to baseline existing test coverage before architecture work begins.
-- **Phase 3 (Solutioning)**: After architecture is complete, run `*framework` and `*ci` to modernize test infrastructure. For brownfield, framework may need to integrate with or replace existing test setup.
-- **Phase 4 starts**: After solutioning is complete and sprint planning loads all epics.
-- **`*test-design` runs per-epic**: At the beginning of working on each epic, run `*test-design` to identify regression hotspots, integration risks, and mitigation strategies for THAT specific epic/feature. Output: `test-design-epic-N.md`.
-- Use `*atdd` when stories benefit from ATDD; otherwise proceed to implementation and rely on post-dev automation.
-- After development, expand coverage with `*automate`, optionally review test quality with `*test-review`, re-run `*trace` (Phase 2 for gate decision). Run `*nfr-assess` now if non-functional risks weren't addressed earlier.
-- Use `*test-review` to validate existing brownfield tests or audit new tests before gate.
+- 在規劃 (第 2 階段) 期間使用 `*trace` 率先建立架構工作開始前現有測試覆蓋的基線。
+- **第 3 階段 (解決方案設計)**: 架構完成後，運行 `*framework` 和 `*ci` 以現代化測試基礎架構。對於棕地，框架可能需要與現有測試設置整合或替換。
+- **第 4 階段開始**: 解決方案設計完成且衝刺規劃加載所有史詩後。
+- **`*test-design` 按史詩執行**: 開始處理每個史詩時，運行 `*test-design` 識別迴歸熱點、整合風險和該特定史詩/功能的緩解策略。輸出: `test-design-epic-N.md`。
+- 當故事受益於 ATDD 時使用 `*atdd`；否則繼續實施並依靠開發後自動化。
+- 開發後，使用 `*automate` 擴展覆蓋，可選地使用 `*test-review` 審查測試品質，重新運行 `*trace` (第 2 階段用於閘道決策)。如果較早未處理非功能性風險，現在運行 `*nfr-assess`。
+- 使用 `*test-review` 驗證現有棕地測試或在閘道前審計新測試。
 
 </details>
 
 <details>
-<summary>Worked Example – “Atlas Payments” Brownfield Story</summary>
+<summary>工作示例 – "Atlas Payments" 棕地故事</summary>
 
-1. **Planning (Phase 2):** PM executes `*prd` to update PRD and `epics.md` (Epic 1: Payment Processing); TEA runs `*trace` to baseline existing coverage.
-2. **Solutioning (Phase 3):** Architect triggers `*architecture` capturing legacy payment flows and integration architecture; TEA sets up `*framework` and `*ci` based on architectural decisions; gate check validates planning.
-3. **Sprint Start (Phase 4):** Scrum Master runs `*sprint-planning` to load Epic 1 into sprint status.
-4. **Epic 1 Planning (Phase 4):** TEA runs `*test-design` for Epic 1 (Payment Processing), producing `test-design-epic-1.md` that flags settlement edge cases, regression hotspots, and mitigation plans.
-5. **Story Implementation (Phase 4):** For each story in Epic 1, SM generates story via `*create-story`; TEA runs `*atdd` producing failing Playwright specs; Dev implements with guidance from tests and checklist.
-6. **Post-Dev (Phase 4):** TEA applies `*automate`, optionally `*test-review` to audit test quality, re-runs `*trace` to refresh coverage.
-7. **Release Gate:** TEA performs `*nfr-assess` to validate SLAs, runs `*trace` with Phase 2 enabled to generate gate decision (PASS/CONCERNS/FAIL).
+1. **規劃 (第 2 階段):** PM 執行 `*prd` 更新 PRD 和 `epics.md` (史詩 1: 支付處理)；TEA 運行 `*trace` 建立現有覆蓋的基線。
+2. **解決方案設計 (第 3 階段):** 架構師觸發 `*architecture` 捕捉遺留支付流和整合架構；TEA 基於架構決策設置 `*framework` 和 `*ci`；閘道檢查驗證規劃。
+3. **衝刺開始 (第 4 階段):** Scrum Master 運行 `*sprint-planning` 將史詩 1 加載到衝刺狀態。
+4. **史詩 1 規劃 (第 4 階段):** TEA 為史詩 1 (支付處理) 運行 `*test-design`，生成 `test-design-epic-1.md`，標記結算邊界案例、迴歸熱點和緩解計劃。
+5. **故事實施 (第 4 階段):** 對於史詩 1 中的每個故事，SM 通過 `*create-story` 生成故事；TEA 運行 `*atdd` 生成失敗的 Playwright 規範；開發根據測試和檢查清單指導實施。
+6. **開發後 (第 4 階段):** TEA 應用 `*automate`，可選地 `*test-review` 審計測試品質，重新運行 `*trace` 刷新覆蓋。
+7. **發行閘道:** TEA 執行 `*nfr-assess` 驗證 SLA，運行啟用第 2 階段的 `*trace` 生成閘道決策 (通過/關切/失敗)。
 
 </details>
 
-### Greenfield - Enterprise Method (Enterprise/Compliance Work)
+### 綠地 - 企業方法 (企業/合規工作)
 
-**Planning Track:** Enterprise Method (BMad Method + extended security/devops/test strategies)
-**Use Case:** New enterprise projects with compliance, security, or complex regulatory requirements
+**規劃跟蹤:** 企業方法 (BMad 方法 + 擴展安全/開發運維/測試策略)
+**使用案例:** 具有合規、安全或複雜監管要求的新企業專案
 
-**🏢 Enterprise Deltas from BMad Method:**
+**🏢 企業對 BMad 方法的增量:**
 
-- ➕ Phase 1: `*research` - Domain and compliance research (recommended)
-- ➕ Phase 2: `*nfr-assess` - Capture NFR requirements early (security/performance/reliability)
-- 🔄 Phase 4: `*test-design` - Enterprise focus (compliance, security architecture alignment)
-- 📦 Release Gate - Archive artifacts and compliance evidence for audits
+- ➕ 第 1 階段: `*research` - 領域和合規研究 (推薦)
+- ➕ 第 2 階段: `*nfr-assess` - 早期捕捉 NFR 需求 (安全/性能/可靠性)
+- 🔄 第 4 階段: `*test-design` - 企業焦點 (合規、安全架構對齐)
+- 📦 發行閘道 - 存檔構件和合規證據用於審計
 
-| Workflow Stage             | Test Architect                                                           | Dev / Team                                           | Outputs                                                            |
+| 工作流階段             | 測試架構師                                                           | 開發 / 團隊                                           | 輸出                                                            |
 | -------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------- | ------------------------------------------------------------------ |
-| **Phase 1**: Discovery     | -                                                                        | Analyst ➕ `*research`, `*product-brief`             | Domain research, compliance analysis, product brief                |
-| **Phase 2**: Planning      | Run ➕ `*nfr-assess`                                                     | PM `*prd` (creates PRD + epics), UX `*create-design` | Enterprise PRD, epics, UX design, ➕ NFR documentation             |
-| **Phase 3**: Solutioning   | Run `*framework`, `*ci` AFTER architecture                               | Architect `*architecture`, `*solutioning-gate-check` | Architecture, test framework, CI pipeline                          |
-| **Phase 4**: Sprint Start  | -                                                                        | SM `*sprint-planning`                                | Sprint plan with all epics                                         |
-| **Phase 4**: Epic Planning | Run `*test-design` for THIS epic 🔄 (compliance focus)                   | Review epic scope and compliance requirements        | `test-design-epic-N.md` with security/performance/compliance focus |
-| **Phase 4**: Story Dev     | (Optional) `*atdd`, `*automate`, `*test-review`, `*trace` per story      | SM `*create-story`, DEV implements                   | Tests, fixtures, quality reports, coverage matrices                |
-| **Phase 4**: Release Gate  | Final `*test-review` audit, Run `*trace` (Phase 2), 📦 archive artifacts | Capture sign-offs, 📦 compliance evidence            | Quality audit, updated assessments, gate YAML, 📦 audit trail      |
+| **第 1 階段**: 發現     | -                                                                        | 分析師 ➕ `*research`、`*product-brief`             | 領域研究、合規分析、產品簡介                |
+| **第 2 階段**: 規劃      | 運行 ➕ `*nfr-assess`                                                     | PM `*prd` (建立 PRD + 史詩)、UX `*create-design` | 企業 PRD、史詩、UX 設計、➕ NFR 文檔             |
+| **第 3 階段**: 解決方案設計   | 架構後運行 `*framework`、`*ci`                               | 架構師 `*architecture`、`*solutioning-gate-check` | 架構、測試框架、CI 管道                          |
+| **第 4 階段**: 衝刺開始  | -                                                                        | SM `*sprint-planning`                                | 含所有史詩的衝刺計劃                                         |
+| **第 4 階段**: 史詩規劃 | 為此史詩運行 `*test-design` 🔄 (合規焦點)                   | 審查史詩範圍和合規要求        | `test-design-epic-N.md` 含安全/性能/合規焦點 |
+| **第 4 階段**: 故事開發     | (可選) 每個故事 `*atdd`、`*automate`、`*test-review`、`*trace`      | SM `*create-story`、開發實施                   | 測試、裝置、品質報告、覆蓋矩陣                |
+| **第 4 階段**: 發行閘道  | 最終 `*test-review` 審核、運行 `*trace` (第 2 階段)、📦 存檔構件 | 獲取簽核、📦 合規證據            | 品質審核、更新的評估、閘道 YAML、📦 審計軌跡      |
 
 <details>
-<summary>Execution Notes</summary>
+<summary>執行說明</summary>
 
-- `*nfr-assess` runs early in Planning (Phase 2) to capture compliance, security, and performance requirements upfront.
-- **Phase 3 (Solutioning)**: After architecture is complete, run `*framework` and `*ci` with enterprise-grade configurations (selective testing, burn-in jobs, caching, notifications).
-- **Phase 4 starts**: After solutioning is complete and sprint planning loads all epics.
-- **`*test-design` runs per-epic**: At the beginning of working on each epic, run `*test-design` to create an enterprise-focused test plan for THAT specific epic, ensuring alignment with security architecture, performance targets, and compliance requirements. Output: `test-design-epic-N.md`.
-- Use `*atdd` for stories when feasible so acceptance tests can lead implementation.
-- Use `*test-review` per story or sprint to maintain quality standards and ensure compliance with testing best practices.
-- Prior to release, rerun coverage (`*trace`, `*automate`), perform final quality audit with `*test-review`, and formalize the decision with `*trace` Phase 2 (gate decision); archive artifacts for compliance audits.
+- `*nfr-assess` 在規劃早期 (第 2 階段) 運行以提前捕捉合規、安全和性能要求。
+- **第 3 階段 (解決方案設計)**: 架構完成後，使用企業級配置 (選擇性測試、老化工作、快取、通知) 運行 `*framework` 和 `*ci`。
+- **第 4 階段開始**: 解決方案設計完成且衝刺規劃加載所有史詩後。
+- **`*test-design` 按史詩執行**: 開始處理每個史詩時，運行 `*test-design` 為該特定史詩建立企業焦點的測試計劃，確保與安全架構、性能目標和合規要求對齐。輸出: `test-design-epic-N.md`。
+- 當可行時，對故事使用 `*atdd`，以便驗收測試可以引導實施。
+- 每個故事或衝刺使用 `*test-review` 以維持品質標準並確保符合測試最佳實踐。
+- 在發行前，重新運行覆蓋 (`*trace`、`*automate`)，使用 `*test-review` 執行最終品質審核，並使用 `*trace` 第 2 階段 (閘道決策) 正式決策；存檔合規審計的構件。
 
 </details>
 
 <details>
-<summary>Worked Example – “Helios Ledger” Enterprise Release</summary>
+<summary>工作示例 – "Helios Ledger" 企業發行</summary>
 
-1. **Planning (Phase 2):** Analyst runs `*research` and `*product-brief`; PM completes `*prd` creating PRD and epics; TEA runs `*nfr-assess` to establish NFR targets.
-2. **Solutioning (Phase 3):** Architect completes `*architecture` with enterprise considerations; TEA sets up `*framework` and `*ci` with enterprise-grade configurations based on architectural decisions; gate check validates planning completeness.
-3. **Sprint Start (Phase 4):** Scrum Master runs `*sprint-planning` to load all epics into sprint status.
-4. **Per-Epic (Phase 4):** For each epic, TEA runs `*test-design` to create epic-specific test plan (e.g., `test-design-epic-1.md`, `test-design-epic-2.md`) with compliance-focused risk assessment.
-5. **Per-Story (Phase 4):** For each story, TEA uses `*atdd`, `*automate`, `*test-review`, and `*trace`; Dev teams iterate on the findings.
-6. **Release Gate:** TEA re-checks coverage, performs final quality audit with `*test-review`, and logs the final gate decision via `*trace` Phase 2, archiving artifacts for compliance.
+1. **規劃 (第 2 階段):** 分析師運行 `*research` 和 `*product-brief`；PM 完成 `*prd` 建立 PRD 和史詩；TEA 運行 `*nfr-assess` 建立 NFR 目標。
+2. **解決方案設計 (第 3 階段):** 架構師完成含企業考量的 `*architecture`；TEA 基於架構決策使用企業級配置設置 `*framework` 和 `*ci`；閘道檢查驗證規劃完整性。
+3. **衝刺開始 (第 4 階段):** Scrum Master 運行 `*sprint-planning` 將所有史詩加載到衝刺狀態。
+4. **按史詩 (第 4 階段):** 對於每個史詩，TEA 運行 `*test-design` 建立史詩特定的測試計劃 (例如 `test-design-epic-1.md`、`test-design-epic-2.md`) 含合規焦點的風險評估。
+5. **按故事 (第 4 階段):** 對於每個故事，TEA 使用 `*atdd`、`*automate`、`*test-review` 和 `*trace`；開發團隊根據發現進行迭代。
+6. **發行閘道:** TEA 重新檢查覆蓋，使用 `*test-review` 執行最終品質審核，並通過 `*trace` 第 2 階段記錄最終閘道決策，存檔合規構件。
 
 </details>
 
-## Command Catalog
+## 命令目錄
 
 <details>
-<summary><strong>Optional Playwright MCP Enhancements</strong></summary>
+<summary><strong>可選的 Playwright MCP 增強</strong></summary>
 
-**Two Playwright MCP servers** (actively maintained, continuously updated):
+**兩個 Playwright MCP 伺服器** (積極維護、持續更新):
 
-- `playwright` - Browser automation (`npx @playwright/mcp@latest`)
-- `playwright-test` - Test runner with failure analysis (`npx playwright run-test-mcp-server`)
+- `playwright` - 瀏覽器自動化 (`npx @playwright/mcp@latest`)
+- `playwright-test` - 具有故障分析的測試運行器 (`npx playwright run-test-mcp-server`)
 
-**How MCP Enhances TEA Workflows**:
+**MCP 如何增強 TEA 工作流**:
 
-MCP provides additional capabilities on top of TEA's default AI-based approach:
+MCP 在 TEA 的預設 AI 方法之上提供額外能力:
 
 1. `*test-design`:
-   - Default: Analysis + documentation
-   - **+ MCP**: Interactive UI discovery with `browser_navigate`, `browser_click`, `browser_snapshot`, behavior observation
+   - 預設: 分析 + 文檔
+   - **+ MCP**: 使用 `browser_navigate`、`browser_click`、`browser_snapshot`、行為觀察的互動式 UI 發現
 
-   Benefit: Discover actual functionality, edge cases, undocumented features
+   好處: 發現實際功能、邊界案例、未文檔化的功能
 
-2. `*atdd`, `*automate`:
-   - Default: Infers selectors and interactions from requirements and knowledge fragments
-   - **+ MCP**: Generates tests **then** verifies with `generator_setup_page`, `browser_*` tools, validates against live app
+2. `*atdd`、`*automate`:
+   - 預設: 從需求和知識片段推斷選擇器和互動
+   - **+ MCP**: 生成測試**然後**使用 `generator_setup_page`、`browser_*` 工具驗證，對即時應用進行驗證
 
-   Benefit: Accurate selectors from real DOM, verified behavior, refined test code
+   好處: 來自真實 DOM 的準確選擇器、驗證的行為、精煉的測試代碼
 
 3. `*automate`:
-   - Default: Pattern-based fixes from error messages + knowledge fragments
-   - **+ MCP**: Pattern fixes **enhanced with** `browser_snapshot`, `browser_console_messages`, `browser_network_requests`, `browser_generate_locator`
+   - 預設: 來自錯誤消息的基於模式的修復 + 知識片段
+   - **+ MCP**: 模式修復**使用**`browser_snapshot`、`browser_console_messages`、`browser_network_requests`、`browser_generate_locator` **增強**
 
-   Benefit: Visual failure context, live DOM inspection, root cause discovery
+   好處: 視覺故障上下文、即時 DOM 檢查、根本原因發現
 
-**Config example**:
+**配置示例**:
 
 ```json
 {
@@ -374,21 +374,21 @@ MCP provides additional capabilities on top of TEA's default AI-based approach:
 }
 ```
 
-**To disable**: Set `tea_use_mcp_enhancements: false` in `{bmad_folder}/bmm/config.yaml` OR remove MCPs from IDE config.
+**禁用**: 在 `{bmad_folder}/bmm/config.yaml` 中設置 `tea_use_mcp_enhancements: false`，或從 IDE 配置中移除 MCP。
 
 </details>
 
 <br></br>
 
-| Command        | Workflow README                                   | Primary Outputs                                                                               | Notes                                                | With Playwright MCP Enhancements                                                                             |
+| 命令        | 工作流 README                                   | 主要輸出                                                                               | 說明                                                | 使用 Playwright MCP 增強                                                                             |
 | -------------- | ------------------------------------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `*framework`   | [📖](../workflows/testarch/framework/README.md)   | Playwright/Cypress scaffold, `.env.example`, `.nvmrc`, sample specs                           | Use when no production-ready harness exists          | -                                                                                                            |
-| `*ci`          | [📖](../workflows/testarch/ci/README.md)          | CI workflow, selective test scripts, secrets checklist                                        | Platform-aware (GitHub Actions default)              | -                                                                                                            |
-| `*test-design` | [📖](../workflows/testarch/test-design/README.md) | Combined risk assessment, mitigation plan, and coverage strategy                              | Risk scoring + optional exploratory mode             | **+ Exploratory**: Interactive UI discovery with browser automation (uncover actual functionality)           |
-| `*atdd`        | [📖](../workflows/testarch/atdd/README.md)        | Failing acceptance tests + implementation checklist                                           | TDD red phase + optional recording mode              | **+ Recording**: AI generation verified with live browser (accurate selectors from real DOM)                 |
-| `*automate`    | [📖](../workflows/testarch/automate/README.md)    | Prioritized specs, fixtures, README/script updates, DoD summary                               | Optional healing/recording, avoid duplicate coverage | **+ Healing**: Pattern fixes enhanced with visual debugging + **+ Recording**: AI verified with live browser |
-| `*test-review` | [📖](../workflows/testarch/test-review/README.md) | Test quality review report with 0-100 score, violations, fixes                                | Reviews tests against knowledge base patterns        | -                                                                                                            |
-| `*nfr-assess`  | [📖](../workflows/testarch/nfr-assess/README.md)  | NFR assessment report with actions                                                            | Focus on security/performance/reliability            | -                                                                                                            |
-| `*trace`       | [📖](../workflows/testarch/trace/README.md)       | Phase 1: Coverage matrix, recommendations. Phase 2: Gate decision (PASS/CONCERNS/FAIL/WAIVED) | Two-phase workflow: traceability + gate decision     | -                                                                                                            |
+| `*framework`   | [📖](../workflows/testarch/framework/README.md)   | Playwright/Cypress 架構、`.env.example`、`.nvmrc`、樣本規範                           | 當不存在生產就緒的工具時使用          | -                                                                                                            |
+| `*ci`          | [📖](../workflows/testarch/ci/README.md)          | CI 工作流、選擇性測試指令碼、機密檢查清單                                        | 平台感知 (預設 GitHub Actions)              | -                                                                                                            |
+| `*test-design` | [📖](../workflows/testarch/test-design/README.md) | 組合風險評估、緩解計劃和覆蓋策略                              | 風險評分 + 可選探索模式             | **+ 探索**: 使用瀏覽器自動化的互動式 UI 發現 (發現實際功能)           |
+| `*atdd`        | [📖](../workflows/testarch/atdd/README.md)        | 失敗的驗收測試 + 實施檢查清單                                           | TDD 紅色階段 + 可選記錄模式              | **+ 記錄**: AI 生成使用即時瀏覽器驗證 (來自真實 DOM 的準確選擇器)                 |
+| `*automate`    | [📖](../workflows/testarch/automate/README.md)    | 優先化規範、裝置、README/指令碼更新、DoD 摘要                               | 可選治療/記錄、避免重複覆蓋 | **+ 治療**: 使用視覺調試增強的模式修復 + **+ 記錄**: AI 使用即時瀏覽器驗證 |
+| `*test-review` | [📖](../workflows/testarch/test-review/README.md) | 測試品質審查報告，0-100 分數、違規、修復                                | 根據知識庫模式審查測試        | -                                                                                                            |
+| `*nfr-assess`  | [📖](../workflows/testarch/nfr-assess/README.md)  | NFR 評估報告，含行動                                                            | 專注於安全/性能/可靠性            | -                                                                                                            |
+| `*trace`       | [📖](../workflows/testarch/trace/README.md)       | 第 1 階段: 覆蓋矩陣、建議。第 2 階段: 閘道決策 (通過/關切/失敗/豁免) | 兩階段工作流: 可追蹤性 + 閘道決策     | -                                                                                                            |
 
-**📖** = Click to view detailed workflow documentation
+**📖** = 點擊查看詳細的工作流文檔

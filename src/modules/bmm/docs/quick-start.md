@@ -1,320 +1,320 @@
-# BMad Method V6 Quick Start Guide
+# BMad Method V6 快速入門指南
 
-Get started with BMad Method v6 for your new greenfield project. This guide walks you through building software from scratch using AI-powered workflows.
+開始使用 BMad Method v6 進行您的新綠地項目。本指南引導您通過 AI 驅動的工作流程從頭開始構建軟體。
 
-## TL;DR - The Quick Path
+## TL;DR - 快速路徑
 
-1. **Install**: `npx bmad-method@alpha install`
-2. **Initialize**: Load Analyst agent → Run "workflow-init"
-3. **Plan**: Load PM agent → Run "prd" (or "tech-spec" for small projects)
-4. **Architect**: Load Architect agent → Run "create-architecture" (10+ stories only)
-5. **Build**: Load SM agent → Run workflows for each story → Load DEV agent → Implement
-6. **Always use fresh chats** for each workflow to avoid hallucinations
+1. **安裝**: `npx bmad-method@alpha install`
+2. **初始化**: 加載分析師代理 → 執行 "workflow-init"
+3. **計劃**: 加載 PM 代理 → 執行 "prd"（或用於小項目的 "tech-spec"）
+4. **架構**: 加載架構師代理 → 執行 "create-architecture"（僅 10+ 故事）
+5. **構建**: 加載 SM 代理 → 為每個故事執行工作流程 → 加載 DEV 代理 → 實現
+6. **始終使用新聊天** 為每個工作流程使用新聊天以避免幻覺
 
 ---
 
-## What is BMad Method?
+## 什麼是 BMad Method？
 
-BMad Method (BMM) helps you build software through guided workflows with specialized AI agents. The process follows four phases:
+BMad Method (BMM) 幫助您通過與專門 AI 代理的引導工作流程構建軟體。該過程遵循四個階段：
 
-1. **Phase 1: Analysis** (Optional) - Brainstorming, Research, Product Brief
-2. **Phase 2: Planning** (Required) - Create your requirements (tech-spec or PRD)
-3. **Phase 3: Solutioning** (Track-dependent) - Design the architecture for BMad Method and Enterprise tracks
-4. **Phase 4: Implementation** (Required) - Build your software Epic by Epic, Story by Story
+1. **階段 1: 分析**（可選）- 頭腦風暴、研究、產品簡報
+2. **階段 2: 計劃**（必需）- 建立您的需求（技術規格或 PRD）
+3. **階段 3: 解決方案**（取決於軌道）- 為 BMad Method 和企業軌道設計架構
+4. **階段 4: 實現**（必需）- 按 Epic 逐個故事構建您的軟體
 
-## Installation
+## 安裝
 
 ```bash
-# Install v6 Alpha to your project
+# 將 v6 Alpha 安裝到您的項目
 npx bmad-method@alpha install
 ```
 
-The interactive installer will guide you through setup and create a `{bmad_folder}/` folder with all agents and workflows.
+互動式安裝程式將引導您完成設置，並創建一個 `{bmad_folder}/` 文件夾，其中包含所有代理和工作流程。
 
 ---
 
-## Getting Started
+## 開始使用
 
-### Step 1: Initialize Your Workflow
+### 步驟 1: 初始化您的工作流程
 
-1. **Load the Analyst agent** in your IDE - See your IDE-specific instructions in [docs/ide-info](https://github.com/bmad-code-org/BMAD-METHOD/tree/main/docs/ide-info) for how to activate agents:
+1. **在您的 IDE 中加載分析師代理** - 查看 [docs/ide-info](https://github.com/bmad-code-org/BMAD-METHOD/tree/main/docs/ide-info) 中的 IDE 特定說明以了解如何激活代理：
    - [Claude Code](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/ide-info/claude-code.md)
-   - [VS Code/Cursor/Windsurf](https://github.com/bmad-code-org/BMAD-METHOD/tree/main/docs/ide-info) - Check your IDE folder
-   - Other IDEs also supported
-2. **Wait for the agent's menu** to appear
-3. **Tell the agent**: "Run workflow-init" or type "\*workflow-init" or select the menu item number
+   - [VS Code/Cursor/Windsurf](https://github.com/bmad-code-org/BMAD-METHOD/tree/main/docs/ide-info) - 檢查您的 IDE 文件夾
+   - 也支持其他 IDE
+2. **等待代理的菜單** 出現
+3. **告訴代理**: "Run workflow-init" 或輸入 "\*workflow-init" 或選擇菜單項目編號
 
-#### What happens during workflow-init?
+#### workflow-init 期間發生什麼？
 
-Workflows are interactive processes in V6 that replaced tasks and templates from prior versions. There are many types of workflows, and you can even create your own with the BMad Builder module. For the BMad Method, you'll be interacting with expert-designed workflows crafted to work with you to get the best out of both you and the LLM.
+工作流程是 V6 中的互動過程，取代了之前版本的任務和模板。工作流程有許多類型，您甚至可以使用 BMad Builder 模塊創建自己的工作流程。對於 BMad Method，您將與專家設計的工作流程互動，旨在與您協作以從您和 LLM 中獲得最佳結果。
 
-During workflow-init, you'll describe:
+在 workflow-init 期間，您將描述：
 
-- Your project and its goals
-- Whether there's an existing codebase or this is a new project
-- The general size and complexity (you can adjust this later)
+- 您的項目及其目標
+- 是否存在現有程式碼庫或這是一個新項目
+- 一般大小和複雜度（您可以稍後調整這個）
 
-#### Planning Tracks
+#### 計劃軌道
 
-Based on your description, the workflow will suggest a track and let you choose from:
+根據您的描述，工作流程將建議一個軌道，您可以從以下選項中選擇：
 
-**Three Planning Tracks:**
+**三個計劃軌道：**
 
-- **Quick Flow** - Fast implementation (tech-spec only) - bug fixes, simple features, clear scope (typically 1-15 stories)
-- **BMad Method** - Full planning (PRD + Architecture + UX) - products, platforms, complex features (typically 10-50+ stories)
-- **Enterprise Method** - Extended planning (BMad Method + Security/DevOps/Test) - enterprise requirements, compliance, multi-tenant (typically 30+ stories)
+- **快速流程** - 快速實現（僅技術規格）- 錯誤修復、簡單功能、清晰範圍（通常 1-15 個故事）
+- **BMad Method** - 完整計劃（PRD + 架構 + UX）- 產品、平台、複雜功能（通常 10-50+ 個故事）
+- **企業方法** - 擴展計劃（BMad Method + 安全性/DevOps/測試）- 企業需求、合規性、多租戶（通常 30+ 個故事）
 
-**Note**: Story counts are guidance, not definitions. Tracks are chosen based on planning needs, not story math.
+**注意**：故事計數是指導，而不是定義。軌道根據計劃需求選擇，而不是故事數學。
 
-#### What gets created?
+#### 創建什麼？
 
-Once you confirm your track, the `bmm-workflow-status.yaml` file will be created in your project's docs folder (assuming default install location). This file tracks your progress through all phases.
+確認您的軌道後，`bmm-workflow-status.yaml` 文件將在您的項目文檔文件夾中創建（假設默認安裝位置）。此文件跟蹤您通過所有階段的進度。
 
-**Important notes:**
+**重要注意：**
 
-- Every track has different paths through the phases
-- Story counts can still change based on overall complexity as you work
-- For this guide, we'll assume a BMad Method track project
-- This workflow will guide you through Phase 1 (optional), Phase 2 (required), and Phase 3 (required for BMad Method and Enterprise tracks)
+- 每個軌道都有通過各階段的不同路徑
+- 當您工作時，故事計數仍然可以根據整體複雜度改變
+- 對於本指南，我們將假設一個 BMad Method 軌道項目
+- 此工作流程將引導您完成階段 1（可選）、階段 2（必需）和階段 3（BMad Method 和企業軌道必需）
 
-### Step 2: Work Through Phases 1-3
+### 步驟 2: 完成階段 1-3
 
-After workflow-init completes, you'll work through the planning phases. **Important: Use fresh chats for each workflow to avoid context limitations.**
+workflow-init 完成後，您將完成計劃階段。**重要：為每個工作流程使用新聊天以避免上下文限制。**
 
-#### Checking Your Status
+#### 檢查您的狀態
 
-If you're unsure what to do next:
+如果您不確定下一步該做什麼：
 
-1. Load any agent in a new chat
-2. Ask for "workflow-status"
-3. The agent will tell you the next recommended or required workflow
+1. 在新聊天中加載任何代理
+2. 要求 "workflow-status"
+3. 代理將告訴您下一個建議或必需的工作流程
 
-**Example response:**
+**示例回應：**
 
 ```
-Phase 1 (Analysis) is entirely optional. All workflows are optional or recommended:
-  - brainstorm-project - optional
-  - research - optional
-  - product-brief - RECOMMENDED (but not required)
+階段 1（分析）完全可選。所有工作流程都是可選的或建議的：
+  - brainstorm-project - 可選
+  - research - 可選
+  - product-brief - 建議（但非必需）
 
-The next TRULY REQUIRED step is:
-  - PRD (Product Requirements Document) in Phase 2 - Planning
-  - Agent: pm
-  - Command: prd
+下一個真正必需的步驟是：
+  - PRD（產品需求文檔）在階段 2 - 計劃
+  - 代理: pm
+  - 命令: prd
 ```
 
-#### How to Run Workflows in Phases 1-3
+#### 如何在階段 1-3 中運行工作流程
 
-When an agent tells you to run a workflow (like `prd`):
+當代理告訴您運行工作流程（如 `prd`）時：
 
-1. **Start a new chat** with the specified agent (e.g., PM) - See [docs/ide-info](https://github.com/bmad-code-org/BMAD-METHOD/tree/main/docs/ide-info) for your IDE's specific instructions
-2. **Wait for the menu** to appear
-3. **Tell the agent** to run it using any of these formats:
-   - Type the shorthand: `*prd`
-   - Say it naturally: "Let's create a new PRD"
-   - Select the menu number for "create-prd"
+1. **啟動新聊天** 與指定的代理（例如 PM）- 查看 [docs/ide-info](https://github.com/bmad-code-org/BMAD-METHOD/tree/main/docs/ide-info) 以獲取您的 IDE 的特定說明
+2. **等待菜單** 出現
+3. **告訴代理** 使用以下任一格式運行它：
+   - 輸入速記: `*prd`
+   - 自然說出: "Let's create a new PRD"
+   - 為 "create-prd" 選擇菜單編號
 
-The agents in V6 are very good with fuzzy menu matching!
+V6 中的代理對模糊菜單匹配非常擅長！
 
-#### Quick Reference: Agent → Document Mapping
+#### 快速參考：代理 → 文檔映射
 
-For v4 users or those who prefer to skip workflow-status guidance:
+對於 v4 用戶或那些想跳過 workflow-status 指導的人：
 
-- **Analyst** → Brainstorming, Product Brief
-- **PM** → PRD (BMad Method/Enterprise tracks) OR tech-spec (Quick Flow track)
-- **UX-Designer** → UX Design Document (if UI-heavy)
-- **Architect** → Architecture (BMad Method/Enterprise tracks)
+- **分析師** → 頭腦風暴、產品簡報
+- **PM** → PRD（BMad Method/企業軌道）或技術規格（快速流程軌道）
+- **UX 設計師** → UX 設計文檔（如果是 UI 重型）
+- **架構師** → 架構（BMad Method/企業軌道）
 
-#### Phase 2: Planning - Creating the PRD
+#### 階段 2: 計劃 - 創建 PRD
 
-**For BMad Method and Enterprise tracks:**
+**對於 BMad Method 和企業軌道：**
 
-1. Load the **PM agent** in a new chat
-2. Tell it to run the PRD workflow
-3. Once complete, you'll have:
-   - **PRD.md** - Your Product Requirements Document
-   - Epic breakdown
+1. 在新聊天中加載 **PM 代理**
+2. 告訴它運行 PRD 工作流程
+3. 完成後，您將有：
+   - **PRD.md** - 您的產品需求文檔
+   - Epic 細分
 
-**For Quick Flow track:**
+**對於快速流程軌道：**
 
-- Use **tech-spec** instead of PRD (no architecture needed)
+- 改用 **tech-spec** 代替 PRD（不需要架構）
 
-#### Phase 2 (Optional): UX Design
+#### 階段 2（可選）: UX 設計
 
-If your project has a user interface:
+如果您的項目有用戶界面：
 
-1. Load the **UX-Designer agent** in a new chat
-2. Tell it to run the UX design workflow
-3. After completion, run validations to ensure the Epics file stays updated
+1. 在新聊天中加載 **UX 設計師代理**
+2. 告訴它運行 UX 設計工作流程
+3. 完成後，運行驗證以確保 Epics 文件保持更新
 
-#### Phase 3: Architecture
+#### 階段 3: 架構
 
-**For BMad Method and Enterprise tracks:**
+**對於 BMad Method 和企業軌道：**
 
-1. Load the **Architect agent** in a new chat
-2. Tell it to run the create-architecture workflow
-3. After completion, run validations to ensure the Epics file stays updated
+1. 在新聊天中加載 **架構師代理**
+2. 告訴它運行 create-architecture 工作流程
+3. 完成後，運行驗證以確保 Epics 文件保持更新
 
-#### Phase 3: Solutioning Gate Check (Highly Recommended)
+#### 階段 3: 解決方案門控檢查（強烈建議）
 
-Once architecture is complete:
+一旦架構完成：
 
-1. Load the **Architect agent** in a new chat
-2. Tell it to run "solutioning-gate-check"
-3. This validates cohesion across all your planning documents (PRD, UX, Architecture, Epics)
-4. This was called the "PO Master Checklist" in v4
+1. 在新聊天中加載 **架構師代理**
+2. 告訴它運行 "solutioning-gate-check"
+3. 這驗證了所有計劃文檔的連貫性（PRD、UX、架構、Epics）
+4. 這在 v4 中被稱為 "PO Master Checklist"
 
-**Why run this?** It ensures all your planning assets align properly before you start building.
+**為什麼運行這個？** 它確保在您開始構建之前所有計劃資產都正確對齊。
 
-#### Context Management Tips
+#### 上下文管理提示
 
-- **Use 200k+ context models** for best results (Claude Sonnet 4.5, GPT-4, etc.)
-- **Fresh chat for each workflow** - Brainstorming, Briefs, Research, and PRD generation are all context-intensive
-- **No document sharding needed** - Unlike v4, you don't need to split documents
-- **Web Bundles coming soon** - Will help save LLM tokens for users with limited plans
+- **使用 200k+ 上下文模型** 以獲得最佳結果（Claude Sonnet 4.5、GPT-4 等）
+- **每個工作流程使用新聊天** - 頭腦風暴、簡報、研究和 PRD 生成都是上下文密集的
+- **不需要文檔分片** - 與 v4 不同，您無需分割文檔
+- **Web Bundles 即將推出** - 將幫助為具有有限計畫的用戶節省 LLM 令牌
 
-### Step 3: Start Building (Phase 4 - Implementation)
+### 步驟 3: 開始構建（階段 4 - 實現）
 
-Once planning and architecture are complete, you'll move to Phase 4. **Important: Each workflow below should be run in a fresh chat to avoid context limitations and hallucinations.**
+計劃和架構完成後，您將移至階段 4。**重要：以下每個工作流程都應在新聊天中運行以避免上下文限制和幻覺。**
 
-#### 3.1 Initialize Sprint Planning
+#### 3.1 初始化衝刺計劃
 
-1. **Start a new chat** with the **SM (Scrum Master) agent**
-2. Wait for the menu to appear
-3. Tell the agent: "Run sprint-planning"
-4. This creates your `sprint-status.yaml` file that tracks all epics and stories
+1. **啟動新聊天** 與 **SM（Scrum Master）代理**
+2. 等待菜單出現
+3. 告訴代理："Run sprint-planning"
+4. 這將創建您的 `sprint-status.yaml` 文件，該文件跟蹤所有 epics 和故事
 
-#### 3.2 Create Epic Context (Optional but Recommended)
+#### 3.2 創建 Epic 上下文（可選但建議）
 
-1. **Start a new chat** with the **SM agent**
-2. Wait for the menu
-3. Tell the agent: "Run epic-tech-context"
-4. This creates technical context for the current epic before drafting stories
+1. **啟動新聊天** 與 **SM 代理**
+2. 等待菜單
+3. 告訴代理："Run epic-tech-context"
+4. 這為當前 epic 創建技術上下文，然後再起草故事
 
-#### 3.3 Draft Your First Story
+#### 3.3 起草您的第一個故事
 
-1. **Start a new chat** with the **SM agent**
-2. Wait for the menu
-3. Tell the agent: "Run create-story"
-4. This drafts the story file from the epic
+1. **啟動新聊天** 與 **SM 代理**
+2. 等待菜單
+3. 告訴代理："Run create-story"
+4. 這從 epic 起草故事文件
 
-#### 3.4 Add Story Context (Optional but Recommended)
+#### 3.4 添加故事上下文（可選但建議）
 
-1. **Start a new chat** with the **SM agent**
-2. Wait for the menu
-3. Tell the agent: "Run story-context"
-4. This creates implementation-specific technical context for the story
+1. **啟動新聊天** 與 **SM 代理**
+2. 等待菜單
+3. 告訴代理："Run story-context"
+4. 這為故事創建實現特定的技術上下文
 
-#### 3.5 Implement the Story
+#### 3.5 實現故事
 
-1. **Start a new chat** with the **DEV agent**
-2. Wait for the menu
-3. Tell the agent: "Run dev-story"
-4. The DEV agent will implement the story and update the sprint status
+1. **啟動新聊天** 與 **DEV 代理**
+2. 等待菜單
+3. 告訴代理："Run dev-story"
+4. DEV 代理將實現故事並更新衝刺狀態
 
-#### 3.6 Review the Code (Optional but Recommended)
+#### 3.6 檢查代碼（可選但建議）
 
-1. **Start a new chat** with the **DEV agent**
-2. Wait for the menu
-3. Tell the agent: "Run code-review"
-4. The DEV agent performs quality validation (this was called QA in v4)
+1. **啟動新聊天** 與 **DEV 代理**
+2. 等待菜單
+3. 告訴代理："Run code-review"
+4. DEV 代理執行質量驗證（這在 v4 中被稱為 QA）
 
-### Step 4: Keep Going
+### 步驟 4: 繼續進行
 
-For each subsequent story, repeat the cycle using **fresh chats** for each workflow:
+對於每個後續故事，使用 **新聊天** 重複以下週期進行每個工作流程：
 
-1. **New chat** → SM agent → "Run create-story"
-2. **New chat** → SM agent → "Run story-context"
-3. **New chat** → DEV agent → "Run dev-story"
-4. **New chat** → DEV agent → "Run code-review" (optional but recommended)
+1. **新聊天** → SM 代理 → "Run create-story"
+2. **新聊天** → SM 代理 → "Run story-context"
+3. **新聊天** → DEV 代理 → "Run dev-story"
+4. **新聊天** → DEV 代理 → "Run code-review"（可選但建議）
 
-After completing all stories in an epic:
+完成 epic 中的所有故事後：
 
-1. **Start a new chat** with the **SM agent**
-2. Tell the agent: "Run retrospective"
+1. **啟動新聊天** 與 **SM 代理**
+2. 告訴代理："Run retrospective"
 
-**Why fresh chats?** Context-intensive workflows can cause hallucinations if you keep issuing commands in the same chat. Starting fresh ensures the agent has maximum context capacity for each workflow.
+**為什麼使用新聊天？** 上下文密集的工作流程如果您在同一聊天中繼續發送命令可能會導致幻覺。開始新聊天可確保代理對每個工作流程具有最大的上下文容量。
 
 ---
 
-## Understanding the Agents
+## 理解代理
 
-Each agent is a specialized AI persona:
+每個代理是一個專門的 AI 角色：
 
-- **Analyst** - Initializes workflows and tracks progress
-- **PM** - Creates requirements and specifications
-- **UX-Designer** - If your project has a front end - this designer will help produce artifacts, come up with mock updates, and design a great look and feel with you giving it guidance.
-- **Architect** - Designs system architecture
-- **SM (Scrum Master)** - Manages sprints and creates stories
-- **DEV** - Implements code and reviews work
+- **分析師** - 初始化工作流程並跟蹤進度
+- **PM** - 建立需求和規格
+- **UX 設計師** - 如果您的項目有前端 - 此設計師將幫助生成工件、提出模擬更新，並與您一起設計出色的外觀和感覺，您可以指導它。
+- **架構師** - 設計系統架構
+- **SM（Scrum Master）** - 管理衝刺並建立故事
+- **DEV** - 實現代碼並檢查工作
 
-## How Workflows Work
+## 工作流程如何工作
 
-1. **Load an agent** - Open the agent file in your IDE to activate it
-2. **Wait for the menu** - The agent will present its available workflows
-3. **Tell the agent what to run** - Say "Run [workflow-name]"
-4. **Follow the prompts** - The agent guides you through each step
+1. **加載代理** - 在您的 IDE 中打開代理文件以激活它
+2. **等待菜單** - 代理將呈現其可用的工作流程
+3. **告訴代理要運行什麼** - 說 "Run [workflow-name]"
+4. **遵循提示** - 代理在每一步指導您
 
-The agent creates documents, asks questions, and helps you make decisions throughout the process.
+代理創建文檔，提出問題，並在整個過程中幫助您做出決定。
 
-## Project Tracking Files
+## 項目跟蹤文件
 
-BMad creates two files to track your progress:
+BMad 創建兩個文件來跟蹤您的進度：
 
 **1. bmm-workflow-status.yaml**
 
-- Shows which phase you're in and what's next
-- Created by workflow-init
-- Updated automatically as you progress through phases
+- 顯示您所在的階段以及下一步是什麼
+- 由 workflow-init 創建
+- 當您通過階段時自動更新
 
-**2. sprint-status.yaml** (Phase 4 only)
+**2. sprint-status.yaml**（僅限階段 4）
 
-- Tracks all your epics and stories during implementation
-- Critical for SM and DEV agents to know what to work on next
-- Created by sprint-planning workflow
-- Updated automatically as stories progress
+- 在實現期間跟蹤所有您的 epics 和故事
+- 對於 SM 和 DEV 代理了解接下來要處理的內容至關重要
+- 由 sprint-planning 工作流程創建
+- 當故事進展時自動更新
 
-**You don't need to edit these manually** - agents update them as you work.
+**您無需手動編輯這些** - 代理在您工作時更新它們。
 
 ---
 
-## The Complete Flow Visualized
+## 完整流程可視化
 
 ```mermaid
 flowchart LR
-    subgraph P1["Phase 1 (Optional)<br/>Analysis"]
+    subgraph P1["階段 1（可選）<br/>分析"]
         direction TB
-        A1[Brainstorm]
-        A2[Research]
-        A3[Brief]
-        A4[Analyst]
+        A1[頭腦風暴]
+        A2[研究]
+        A3[簡報]
+        A4[分析師]
         A1 ~~~ A2 ~~~ A3 ~~~ A4
     end
 
-    subgraph P2["Phase 2 (Required)<br/>Planning"]
+    subgraph P2["階段 2（必需）<br/>計劃"]
         direction TB
-        B1[Quick Flow:<br/>tech-spec]
-        B2[Method/Enterprise:<br/>PRD]
-        B3[UX opt]
+        B1[快速流程:<br/>技術規格]
+        B2[Method/企業:<br/>PRD]
+        B3[UX 可選]
         B4[PM, UX]
         B1 ~~~ B2 ~~~ B3 ~~~ B4
     end
 
-    subgraph P3["Phase 3 (Track-dependent)<br/>Solutioning"]
+    subgraph P3["階段 3（軌道相關）<br/>解決方案"]
         direction TB
-        C1[Method/Enterprise:<br/>architecture]
-        C2[gate-check]
-        C3[Architect]
+        C1[Method/企業:<br/>架構]
+        C2[門控檢查]
+        C3[架構師]
         C1 ~~~ C2 ~~~ C3
     end
 
-    subgraph P4["Phase 4 (Required)<br/>Implementation"]
+    subgraph P4["階段 4（必需）<br/>實現"]
         direction TB
-        D1[Per Epic:<br/>epic context]
-        D2[Per Story:<br/>create-story]
-        D3[story-context]
-        D4[dev-story]
-        D5[code-review]
+        D1[每個 Epic:<br/>epic 上下文]
+        D2[每個故事:<br/>建立故事]
+        D3[故事上下文]
+        D4[開發故事]
+        D5[代碼檢查]
         D6[SM, DEV]
         D1 ~~~ D2 ~~~ D3 ~~~ D4 ~~~ D5 ~~~ D6
     end
@@ -329,38 +329,38 @@ flowchart LR
     style P4 fill:#fbf,stroke:#333,stroke-width:2px,color:#000
 ```
 
-## Common Questions
+## 常見問題
 
-**Q: Do I always need architecture?**
-A: Only for BMad Method and Enterprise tracks. Quick Flow projects skip straight from tech-spec to implementation.
+**Q: 我總是需要架構嗎？**
+A: 僅適用於 BMad Method 和企業軌道。快速流程項目直接從技術規格跳到實現。
 
-**Q: Can I change my plan later?**
-A: Yes! The SM agent has a "correct-course" workflow for handling scope changes.
+**Q: 我以後可以改變我的計劃嗎？**
+A: 是的！SM 代理有一個 "correct-course" 工作流程用於處理範圍變化。
 
-**Q: What if I want to brainstorm first?**
-A: Load the Analyst agent and tell it to "Run brainstorm-project" before running workflow-init.
+**Q: 如果我想先進行頭腦風暴怎麼辦？**
+A: 在運行 workflow-init 之前加載分析師代理並告訴它 "Run brainstorm-project"。
 
-**Q: Why do I need fresh chats for each workflow?**
-A: Context-intensive workflows can cause hallucinations if run in sequence. Fresh chats ensure maximum context capacity.
+**Q: 為什麼我需要為每個工作流程使用新聊天？**
+A: 上下文密集的工作流程如果連續運行可能會導致幻覺。新聊天可確保最大的上下文容量。
 
-**Q: Can I skip workflow-init and workflow-status?**
-A: Yes, once you learn the flow. Use the Quick Reference in Step 2 to go directly to the workflows you need.
+**Q: 我可以跳過 workflow-init 和 workflow-status 嗎？**
+A: 是的，一旦您學習了流程。使用步驟 2 中的快速參考直接進入您需要的工作流程。
 
-## Getting Help
+## 獲取幫助
 
-- **During workflows**: Agents guide you with questions and explanations
-- **Community**: [Discord](https://discord.gg/gk8jAdXWmj) - #general-dev, #bugs-issues
-- **Complete guide**: [BMM Workflow Documentation](./README.md#-workflow-guides)
-- **YouTube tutorials**: [BMad Code Channel](https://www.youtube.com/@BMadCode)
+- **在工作流程期間**: 代理用問題和解釋指導您
+- **社區**: [Discord](https://discord.gg/gk8jAdXWmj) - #general-dev, #bugs-issues
+- **完整指南**: [BMM Workflow Documentation](./README.md#-workflow-guides)
+- **YouTube 教程**: [BMad Code Channel](https://www.youtube.com/@BMadCode)
 
 ---
 
-## Key Takeaways
+## 關鍵要點
 
-✅ **Always use fresh chats** - Load agents in new chats for each workflow to avoid context issues
-✅ **Let workflow-status guide you** - Load any agent and ask for status when unsure what's next
-✅ **Track matters** - Quick Flow uses tech-spec, BMad Method/Enterprise need PRD and architecture
-✅ **Tracking is automatic** - The status files update themselves, no manual editing needed
-✅ **Agents are flexible** - Use menu numbers, shortcuts (\*prd), or natural language
+✅ **始終使用新聊天** - 為每個工作流程在新聊天中加載代理以避免上下文問題
+✅ **讓 workflow-status 指導您** - 加載任何代理並在不確定下一步是什麼時要求狀態
+✅ **軌道很重要** - 快速流程使用技術規格，BMad Method/企業需要 PRD 和架構
+✅ **跟蹤是自動的** - 狀態文件自動更新，無需手動編輯
+✅ **代理很靈活** - 使用菜單編號、快速鍵（\*prd）或自然語言
 
-**Ready to start building?** Install BMad, load the Analyst, run workflow-init, and let the agents guide you!
+**準備開始構建？** 安裝 BMad，加載分析師，運行 workflow-init，讓代理指導您！

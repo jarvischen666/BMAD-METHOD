@@ -1,53 +1,53 @@
-# BMad Quick Spec Flow
+# BMad 快速規格流程
 
-**Perfect for:** Bug fixes, small features, rapid prototyping, and quick enhancements
+**最適用於：** 錯誤修復、小型功能、快速原型設計和快速增強
 
-**Time to implementation:** Minutes, not hours
-
----
-
-## What is Quick Spec Flow?
-
-Quick Spec Flow is a **streamlined alternative** to the full BMad Method for Quick Flow track projects. Instead of going through Product Brief → PRD → Architecture, you go **straight to a context-aware technical specification** and start coding.
-
-### When to Use Quick Spec Flow
-
-✅ **Use Quick Flow track when:**
-
-- Single bug fix or small enhancement
-- Small feature with clear scope (typically 1-15 stories)
-- Rapid prototyping or experimentation
-- Adding to existing brownfield codebase
-- You know exactly what you want to build
-
-❌ **Use BMad Method or Enterprise tracks when:**
-
-- Building new products or major features
-- Need stakeholder alignment
-- Complex multi-team coordination
-- Requires extensive planning and architecture
-
-💡 **Not sure?** Run `workflow-init` to get a recommendation based on your project's needs!
+**實施時間：** 幾分鐘，而不是幾小時
 
 ---
 
-## Quick Spec Flow Overview
+## 什麼是快速規格流程？
+
+快速規格流程是針對快速流程軌道項目的 BMad 方法的**精簡替代方案**。與其通過產品簡報 → PRD → 架構的流程，您可以**直接進入上下文感知的技術規格**並開始編碼。
+
+### 何時使用快速規格流程
+
+✅ **在以下情況使用快速流程軌道：**
+
+- 單個錯誤修復或小型增強
+- 範圍清晰的小型功能（通常 1-15 個故事）
+- 快速原型設計或實驗
+- 添加到現有的棕地代碼庫
+- 您確切知道想要構建什麼
+
+❌ **在以下情況使用 BMad 方法或企業軌道：**
+
+- 構建新產品或主要功能
+- 需要利益相關者協調
+- 複雜的多團隊協調
+- 需要廣泛的規劃和架構設計
+
+💡 **不確定嗎？** 執行 `workflow-init` 以根據您的項目需求獲得建議！
+
+---
+
+## 快速規格流程概覽
 
 ```mermaid
 flowchart TD
-    START[Step 1: Run Tech-Spec Workflow]
-    DETECT[Detects project stack<br/>package.json, requirements.txt, etc.]
-    ANALYZE[Analyzes brownfield codebase<br/>if exists]
-    TEST[Detects test frameworks<br/>and conventions]
-    CONFIRM[Confirms conventions<br/>with you]
-    GENERATE[Generates context-rich<br/>tech-spec]
-    STORIES[Creates ready-to-implement<br/>stories]
+    START[步驟 1: 執行技術規格工作流程]
+    DETECT[檢測項目堆棧<br/>package.json、requirements.txt 等]
+    ANALYZE[分析棕地代碼庫<br/>如果存在]
+    TEST[檢測測試框架<br/>和約定]
+    CONFIRM[與您確認<br/>約定]
+    GENERATE[生成上下文豐富的<br/>技術規格]
+    STORIES[創建可實施的<br/>故事]
 
-    OPTIONAL[Step 2: Optional<br/>Generate Story Context<br/>SM Agent<br/>For complex scenarios only]
+    OPTIONAL[步驟 2: 可選<br/>生成故事上下文<br/>SM 代理<br/>僅在複雜場景中]
 
-    IMPL[Step 3: Implement<br/>DEV Agent<br/>Code, test, commit]
+    IMPL[步驟 3: 實施<br/>DEV 代理<br/>編碼、測試、提交]
 
-    DONE[DONE! 🚀]
+    DONE[完成！🚀]
 
     START --> DETECT
     DETECT --> ANALYZE
@@ -56,7 +56,7 @@ flowchart TD
     CONFIRM --> GENERATE
     GENERATE --> STORIES
     STORIES --> OPTIONAL
-    OPTIONAL -.->|Optional| IMPL
+    OPTIONAL -.->|可選| IMPL
     STORIES --> IMPL
     IMPL --> DONE
 
@@ -68,585 +68,585 @@ flowchart TD
 
 ---
 
-## Single Atomic Change
+## 單個原子化變更
 
-**Best for:** Bug fixes, single file changes, isolated improvements
+**最適合：** 錯誤修復、單個文件更改、隔離的改進
 
-### What You Get
+### 您獲得的內容
 
-1. **tech-spec.md** - Comprehensive technical specification with:
-   - Problem statement and solution
-   - Detected framework versions and dependencies
-   - Brownfield code patterns (if applicable)
-   - Existing test patterns to follow
-   - Specific file paths to modify
-   - Complete implementation guidance
+1. **tech-spec.md** - 包含以下內容的綜合技術規格：
+   - 問題陳述和解決方案
+   - 檢測到的框架版本和依賴項
+   - 棕地代碼模式（如適用）
+   - 現有測試模式以供遵循
+   - 特定的文件路徑以修改
+   - 完整的實施指導
 
-2. **story-[slug].md** - Single user story ready for development
+2. **story-[slug].md** - 準備好開發的單個用戶故事
 
-### Quick Spec Flow Commands
-
-```bash
-# Start Quick Spec Flow (no workflow-init needed!)
-# Load PM agent and run tech-spec
-
-# When complete, implement directly:
-# Load DEV agent and run dev-story
-```
-
-### What Makes It Quick
-
-- ✅ No Product Brief needed
-- ✅ No PRD needed
-- ✅ No Architecture doc needed
-- ✅ Auto-detects your stack
-- ✅ Auto-analyzes brownfield code
-- ✅ Auto-validates quality
-- ✅ Story context optional (tech-spec is comprehensive!)
-
-### Example Single Change Scenarios
-
-- "Fix the login validation bug"
-- "Add email field to user registration form"
-- "Update API endpoint to return additional field"
-- "Improve error handling in payment processing"
-
----
-
-## Coherent Small Feature
-
-**Best for:** Small features with 2-3 related user stories
-
-### What You Get
-
-1. **tech-spec.md** - Same comprehensive spec as single change projects
-2. **epics.md** - Epic organization with story breakdown
-3. **story-[epic-slug]-1.md** - First story
-4. **story-[epic-slug]-2.md** - Second story
-5. **story-[epic-slug]-3.md** - Third story (if needed)
-
-### Quick Spec Flow Commands
+### 快速規格流程命令
 
 ```bash
-# Start Quick Spec Flow
-# Load PM agent and run tech-spec
+# 啟動快速規格流程（不需要 workflow-init！）
+# 加載 PM 代理並執行 tech-spec
 
-# Optional: Organize stories as a sprint
-# Load SM agent and run sprint-planning
-
-# Implement story-by-story:
-# Load DEV agent and run dev-story for each story
+# 完成後，直接實施：
+# 加載 DEV 代理並執行 dev-story
 ```
 
-### Story Sequencing
+### 為什麼它很快
 
-Stories are **automatically validated** to ensure proper sequence:
+- ✅ 不需要產品簡報
+- ✅ 不需要 PRD
+- ✅ 不需要架構文檔
+- ✅ 自動檢測您的堆棧
+- ✅ 自動分析棕地代碼
+- ✅ 自動驗證品質
+- ✅ 故事上下文可選（技術規格很全面！）
 
-- ✅ No forward dependencies (Story 2 can't depend on Story 3)
-- ✅ Clear dependency documentation
-- ✅ Infrastructure → Features → Polish order
-- ✅ Backend → Frontend flow
+### 單個變更場景示例
 
-### Example Small Feature Scenarios
-
-- "Add OAuth social login (Google, GitHub, Twitter)"
-- "Build user profile page with avatar upload"
-- "Implement basic search with filters"
-- "Add dark mode toggle to application"
+- "修復登錄驗證錯誤"
+- "在用戶註冊表單中添加電子郵件字段"
+- "更新 API 端點以返回其他字段"
+- "改進支付處理中的錯誤處理"
 
 ---
 
-## Smart Context Discovery
+## 連貫的小型功能
 
-Quick Spec Flow automatically discovers and uses:
+**最適合：** 具有 2-3 個相關用戶故事的小型功能
 
-### 1. Existing Documentation
+### 您獲得的內容
 
-- Product briefs (if they exist)
-- Research documents
-- `document-project` output (brownfield codebase map)
+1. **tech-spec.md** - 與單個變更項目相同的綜合規格
+2. **epics.md** - 包含故事細目的史詩組織
+3. **story-[epic-slug]-1.md** - 第一個故事
+4. **story-[epic-slug]-2.md** - 第二個故事
+5. **story-[epic-slug]-3.md** - 第三個故事（如需要）
 
-### 2. Project Stack
+### 快速規格流程命令
 
-- **Node.js:** package.json → frameworks, dependencies, scripts, test framework
-- **Python:** requirements.txt, pyproject.toml → packages, tools
-- **Ruby:** Gemfile → gems and versions
-- **Java:** pom.xml, build.gradle → Maven/Gradle dependencies
-- **Go:** go.mod → modules
-- **Rust:** Cargo.toml → crates
-- **PHP:** composer.json → packages
+```bash
+# 啟動快速規格流程
+# 加載 PM 代理並執行 tech-spec
 
-### 3. Brownfield Code Patterns
+# 可選：將故事組織為衝刺
+# 加載 SM 代理並執行 sprint-planning
 
-- Directory structure and organization
-- Existing code patterns (class-based, functional, MVC)
-- Naming conventions (camelCase, snake_case, PascalCase)
-- Test frameworks and patterns
-- Code style (semicolons, quotes, indentation)
-- Linter/formatter configs
-- Error handling patterns
-- Logging conventions
-- Documentation style
-
-### 4. Convention Confirmation
-
-**IMPORTANT:** Quick Spec Flow detects your conventions and **asks for confirmation**:
-
-```
-I've detected these conventions in your codebase:
-
-Code Style:
-- ESLint with Airbnb config
-- Prettier with single quotes, 2-space indent
-- No semicolons
-
-Test Patterns:
-- Jest test framework
-- .test.js file naming
-- expect() assertion style
-
-Should I follow these existing conventions? (yes/no)
+# 逐個故事實施：
+# 為每個故事加載 DEV 代理並執行 dev-story
 ```
 
-**You decide:** Conform to existing patterns or establish new standards!
+### 故事序列
+
+故事被**自動驗證**以確保正確的順序：
+
+- ✅ 沒有前向依賴（故事 2 不能依賴故事 3）
+- ✅ 清晰的依賴文檔
+- ✅ 基礎設施 → 功能 → 完善順序
+- ✅ 後端 → 前端流
+
+### 小型功能場景示例
+
+- "添加 OAuth 社交登錄（Google、GitHub、Twitter）"
+- "構建包含頭像上傳的用戶個人資料頁面"
+- "實施包含篩選器的基本搜索"
+- "向應用添加暗色模式切換"
 
 ---
 
-## Modern Best Practices via WebSearch
+## 智能上下文發現
 
-Quick Spec Flow stays current by using WebSearch when appropriate:
+快速規格流程自動發現並使用：
 
-### For Greenfield Projects
+### 1. 現有文檔
 
-- Searches for latest framework versions
-- Recommends official starter templates
-- Suggests modern best practices
+- 產品簡報（如果存在）
+- 研究文檔
+- `document-project` 輸出（棕地代碼庫地圖）
 
-### For Outdated Dependencies
+### 2. 項目堆棧
 
-- Detects if your dependencies are >2 years old
-- Searches for migration guides
-- Notes upgrade complexity
+- **Node.js：** package.json → 框架、依賴項、腳本、測試框架
+- **Python：** requirements.txt、pyproject.toml → 包、工具
+- **Ruby：** Gemfile → gem 和版本
+- **Java：** pom.xml、build.gradle → Maven/Gradle 依賴項
+- **Go：** go.mod → 模塊
+- **Rust：** Cargo.toml → crate
+- **PHP：** composer.json → 包
 
-### Starter Template Recommendations
+### 3. 棕地代碼模式
 
-For greenfield projects, Quick Spec Flow recommends:
+- 目錄結構和組織
+- 現有代碼模式（基於類、函數式、MVC）
+- 命名約定（camelCase、snake_case、PascalCase）
+- 測試框架和模式
+- 代碼風格（分號、引號、縮進）
+- linter/格式化程序配置
+- 錯誤處理模式
+- 日誌記錄約定
+- 文檔風格
 
-**React:**
+### 4. 約定確認
 
-- Vite (modern, fast)
-- Next.js (full-stack)
+**重要：** 快速規格流程檢測您的約定並**要求確認**：
 
-**Python:**
+```
+我在您的代碼庫中檢測到了這些約定：
 
-- cookiecutter templates
-- FastAPI starter
+代碼風格：
+- ESLint 使用 Airbnb 配置
+- Prettier 使用單引號、2 空格縮進
+- 無分號
 
-**Node.js:**
+測試模式：
+- Jest 測試框架
+- .test.js 文件命名
+- expect() 斷言風格
+
+我應該遵循這些現有約定嗎？(是/否)
+```
+
+**您決定：** 遵循現有模式或建立新標準！
+
+---
+
+## 通過網絡搜索實現現代最佳實踐
+
+快速規格流程通過在適當時使用網絡搜索來保持最新狀態：
+
+### 對於綠地項目
+
+- 搜索最新框架版本
+- 推薦官方啟動器模板
+- 建議現代最佳實踐
+
+### 對於過時的依賴項
+
+- 檢測您的依賴項是否超過 2 年
+- 搜索遷移指南
+- 註記升級複雜性
+
+### 啟動器模板建議
+
+對於綠地項目，快速規格流程建議：
+
+**React：**
+
+- Vite（現代、快速）
+- Next.js（全棧）
+
+**Python：**
+
+- cookiecutter 模板
+- FastAPI 啟動器
+
+**Node.js：**
 
 - NestJS CLI
 - express-generator
 
-**Benefits:**
+**優點：**
 
-- ✅ Modern best practices baked in
-- ✅ Proper project structure
-- ✅ Build tooling configured
-- ✅ Testing framework set up
-- ✅ Faster time to first feature
-
----
-
-## UX/UI Considerations
-
-For user-facing changes, Quick Spec Flow captures:
-
-- UI components affected (create vs modify)
-- UX flow changes (current vs new)
-- Responsive design needs (mobile, tablet, desktop)
-- Accessibility requirements:
-  - Keyboard navigation
-  - Screen reader compatibility
-  - ARIA labels
-  - Color contrast standards
-- User feedback patterns:
-  - Loading states
-  - Error messages
-  - Success confirmations
-  - Progress indicators
+- ✅ 現代最佳實踐已內置
+- ✅ 適當的項目結構
+- ✅ 構建工具已配置
+- ✅ 測試框架已設置
+- ✅ 更快的首個功能時間
 
 ---
 
-## Auto-Validation and Quality Assurance
+## UX/UI 考慮因素
 
-Quick Spec Flow **automatically validates** everything:
+對於面向用戶的更改，快速規格流程捕獲：
 
-### Tech-Spec Validation (Always Runs)
+- 受影響的 UI 組件（創建與修改）
+- UX 流程更改（當前與新）
+- 響應式設計需求（移動、平板、桌面）
+- 無障礙要求：
+  - 鍵盤導航
+  - 屏幕閱讀器兼容性
+  - ARIA 標籤
+  - 顏色對比標準
+- 用戶反饋模式：
+  - 加載狀態
+  - 錯誤消息
+  - 成功確認
+  - 進度指示器
 
-Checks:
+---
 
-- ✅ Context gathering completeness
-- ✅ Definitiveness (no "use X or Y" statements)
-- ✅ Brownfield integration quality
-- ✅ Stack alignment
-- ✅ Implementation readiness
+## 自動驗證和質量保證
 
-Generates scores:
+快速規格流程**自動驗證**所有內容：
+
+### 技術規格驗證（始終運行）
+
+檢查：
+
+- ✅ 上下文收集完整性
+- ✅ 明確性（沒有"使用 X 或 Y"陳述）
+- ✅ 棕地集成質量
+- ✅ 堆棧對齐
+- ✅ 實施就緒性
+
+生成分數：
 
 ```
-✅ Validation Passed!
-- Context Gathering: Comprehensive
-- Definitiveness: All definitive
-- Brownfield Integration: Excellent
-- Stack Alignment: Perfect
-- Implementation Readiness: ✅ Ready
+✅ 驗證通過！
+- 上下文收集：綜合
+- 明確性：全部明確
+- 棕地集成：優秀
+- 堆棧對齐：完美
+- 實施就緒性：✅ 就緒
 ```
 
-### Story Validation (Multi-Story Features)
+### 故事驗證（多故事功能）
 
-Checks:
+檢查：
 
-- ✅ Story sequence (no forward dependencies!)
-- ✅ Acceptance criteria quality (specific, testable)
-- ✅ Completeness (all tech spec tasks covered)
-- ✅ Clear dependency documentation
+- ✅ 故事序列（沒有前向依賴！）
+- ✅ 驗收條件質量（具體、可測試）
+- ✅ 完整性（所有技術規格任務已涵蓋）
+- ✅ 清晰的依賴文檔
 
-**Auto-fixes issues if found!**
-
----
-
-## Complete User Journey
-
-### Scenario 1: Bug Fix (Single Change)
-
-**Goal:** Fix login validation bug
-
-**Steps:**
-
-1. **Start:** Load PM agent, say "I want to fix the login validation bug"
-2. **PM runs tech-spec workflow:**
-   - Asks: "What problem are you solving?"
-   - You explain the validation issue
-   - Detects your Node.js stack (Express 4.18.2, Jest for testing)
-   - Analyzes existing UserService code patterns
-   - Asks: "Should I follow your existing conventions?" → You say yes
-   - Generates tech-spec.md with specific file paths and patterns
-   - Creates story-login-fix.md
-3. **Implement:** Load DEV agent, run `dev-story`
-   - DEV reads tech-spec (has all context!)
-   - Implements fix following existing patterns
-   - Runs tests (following existing Jest patterns)
-   - Done!
-
-**Total time:** 15-30 minutes (mostly implementation)
+**如發現問題，自動修復！**
 
 ---
 
-### Scenario 2: Small Feature (Multi-Story)
+## 完整用戶旅程
 
-**Goal:** Add OAuth social login (Google, GitHub)
+### 場景 1：錯誤修復（單個變更）
 
-**Steps:**
+**目標：** 修復登錄驗證錯誤
 
-1. **Start:** Load PM agent, say "I want to add OAuth social login"
-2. **PM runs tech-spec workflow:**
-   - Asks about the feature scope
-   - You specify: Google and GitHub OAuth
-   - Detects your stack (Next.js 13.4, NextAuth.js already installed!)
-   - Analyzes existing auth patterns
-   - Confirms conventions with you
-   - Generates:
-     - tech-spec.md (comprehensive implementation guide)
-     - epics.md (OAuth Integration epic)
-     - story-oauth-1.md (Backend OAuth setup)
-     - story-oauth-2.md (Frontend login buttons)
-3. **Optional Sprint Planning:** Load SM agent, run `sprint-planning`
-4. **Implement Story 1:**
-   - Load DEV agent, run `dev-story` for story 1
-   - DEV implements backend OAuth
-5. **Implement Story 2:**
-   - DEV agent, run `dev-story` for story 2
-   - DEV implements frontend
-   - Done!
+**步驟：**
 
-**Total time:** 1-3 hours (mostly implementation)
+1. **開始：** 加載 PM 代理，說"我想修復登錄驗證錯誤"
+2. **PM 運行技術規格工作流程：**
+   - 詢問："您在解決什麼問題？"
+   - 您解釋驗證問題
+   - 檢測您的 Node.js 堆棧（Express 4.18.2、Jest 進行測試）
+   - 分析現有的 UserService 代碼模式
+   - 詢問："我應該遵循您現有的約定嗎？" → 您說是
+   - 生成具有特定文件路徑和模式的 tech-spec.md
+   - 創建 story-login-fix.md
+3. **實施：** 加載 DEV 代理，運行 `dev-story`
+   - DEV 讀取技術規格（擁有所有上下文！）
+   - 按照現有模式實施修復
+   - 運行測試（遵循現有的 Jest 模式）
+   - 完成！
+
+**總時間：** 15-30 分鐘（大部分是實施）
 
 ---
 
-## Integration with Phase 4 Workflows
+### 場景 2：小型功能（多故事）
 
-Quick Spec Flow works seamlessly with all Phase 4 implementation workflows:
+**目標：** 添加 OAuth 社交登錄（Google、GitHub）
 
-### story-context (SM Agent)
+**步驟：**
 
-- ✅ Recognizes tech-spec.md as authoritative source
-- ✅ Extracts context from tech-spec (replaces PRD)
-- ✅ Generates XML context for complex scenarios
+1. **開始：** 加載 PM 代理，說"我想添加 OAuth 社交登錄"
+2. **PM 運行技術規格工作流程：**
+   - 詢問功能範圍
+   - 您指定：Google 和 GitHub OAuth
+   - 檢測您的堆棧（Next.js 13.4、NextAuth.js 已安裝！）
+   - 分析現有的身份驗證模式
+   - 與您確認約定
+   - 生成：
+     - tech-spec.md（綜合實施指南）
+     - epics.md（OAuth 集成史詩）
+     - story-oauth-1.md（後端 OAuth 設置）
+     - story-oauth-2.md（前端登錄按鈕）
+3. **可選衝刺規劃：** 加載 SM 代理，運行 `sprint-planning`
+4. **實施故事 1：**
+   - 加載 DEV 代理，為故事 1 運行 `dev-story`
+   - DEV 實施後端 OAuth
+5. **實施故事 2：**
+   - DEV 代理，為故事 2 運行 `dev-story`
+   - DEV 實施前端
+   - 完成！
 
-### create-story (SM Agent)
-
-- ✅ Can work with tech-spec.md instead of PRD
-- ✅ Uses epics.md from tech-spec workflow
-- ✅ Creates additional stories if needed
-
-### sprint-planning (SM Agent)
-
-- ✅ Works with epics.md from tech-spec
-- ✅ Organizes multi-story features for coordinated implementation
-- ✅ Tracks progress through sprint-status.yaml
-
-### dev-story (DEV Agent)
-
-- ✅ Reads stories generated by tech-spec
-- ✅ Uses tech-spec.md as comprehensive context
-- ✅ Implements following detected conventions
+**總時間：** 1-3 小時（大部分是實施）
 
 ---
 
-## Comparison: Quick Spec vs Full BMM
+## 與第 4 階段工作流程的集成
 
-| Aspect                | Quick Flow Track             | BMad Method/Enterprise Tracks      |
+快速規格流程與所有第 4 階段實施工作流程無縫協作：
+
+### story-context（SM 代理）
+
+- ✅ 識別 tech-spec.md 為權威來源
+- ✅ 從技術規格中提取上下文（替代 PRD）
+- ✅ 為複雜場景生成 XML 上下文
+
+### create-story（SM 代理）
+
+- ✅ 可以使用 tech-spec.md 代替 PRD
+- ✅ 使用來自技術規格工作流程的 epics.md
+- ✅ 在需要時創建其他故事
+
+### sprint-planning（SM 代理）
+
+- ✅ 與來自技術規格的 epics.md 協作
+- ✅ 為協調實施組織多故事功能
+- ✅ 通過 sprint-status.yaml 跟踪進度
+
+### dev-story（DEV 代理）
+
+- ✅ 讀取由技術規格生成的故事
+- ✅ 使用 tech-spec.md 作為綜合上下文
+- ✅ 按照檢測到的約定進行實施
+
+---
+
+## 比較：快速規格 vs 完整 BMM
+
+| 方面                | 快速流程軌道             | BMad 方法/企業軌道      |
 | --------------------- | ---------------------------- | ---------------------------------- |
-| **Setup**             | None (standalone)            | workflow-init recommended          |
-| **Planning Docs**     | tech-spec.md only            | Product Brief → PRD → Architecture |
-| **Time to Code**      | Minutes                      | Hours to days                      |
-| **Best For**          | Bug fixes, small features    | New products, major features       |
-| **Context Discovery** | Automatic                    | Manual + guided                    |
-| **Story Context**     | Optional (tech-spec is rich) | Required (generated from PRD)      |
-| **Validation**        | Auto-validates everything    | Manual validation steps            |
-| **Brownfield**        | Auto-analyzes and conforms   | Manual documentation required      |
-| **Conventions**       | Auto-detects and confirms    | Document in PRD/Architecture       |
+| **設置**             | 無（獨立）            | 建議使用 workflow-init          |
+| **規劃文檔**     | 僅 tech-spec.md            | 產品簡報 → PRD → 架構 |
+| **代碼時間**      | 幾分鐘                      | 幾小時到幾天                      |
+| **最適合**          | 錯誤修復、小型功能    | 新產品、主要功能       |
+| **上下文發現** | 自動                    | 手動 + 指導                    |
+| **故事上下文**     | 可選（技術規格很豐富） | 必需（從 PRD 生成）      |
+| **驗證**        | 自動驗證所有內容    | 手動驗證步驟            |
+| **棕地**        | 自動分析和符合   | 需要手動文檔      |
+| **約定**       | 自動檢測和確認    | 在 PRD/架構中文檔       |
 
 ---
 
-## When to Graduate from Quick Flow to BMad Method
+## 何時從快速流程升級到 BMad 方法
 
-Start with Quick Flow, but switch to BMad Method when:
+從快速流程開始，但在以下情況切換到 BMad 方法：
 
-- ❌ Project grows beyond initial scope
-- ❌ Multiple teams need coordination
-- ❌ Stakeholders need formal documentation
-- ❌ Product vision is unclear
-- ❌ Architectural decisions need deep analysis
-- ❌ Compliance/regulatory requirements exist
+- ❌ 項目超出初始範圍
+- ❌ 多個團隊需要協調
+- ❌ 利益相關者需要正式文檔
+- ❌ 產品願景不清楚
+- ❌ 架構決策需要深入分析
+- ❌ 存在合規/監管要求
 
-💡 **Tip:** You can always run `workflow-init` later to transition from Quick Flow to BMad Method!
-
----
-
-## Quick Spec Flow - Key Benefits
-
-### 🚀 **Speed**
-
-- No Product Brief
-- No PRD
-- No Architecture doc
-- Straight to implementation
-
-### 🧠 **Intelligence**
-
-- Auto-detects stack
-- Auto-analyzes brownfield
-- Auto-validates quality
-- WebSearch for current info
-
-### 📐 **Respect for Existing Code**
-
-- Detects conventions
-- Asks for confirmation
-- Follows patterns
-- Adapts vs. changes
-
-### ✅ **Quality**
-
-- Auto-validation
-- Definitive decisions (no "or" statements)
-- Comprehensive context
-- Clear acceptance criteria
-
-### 🎯 **Focus**
-
-- Single atomic changes
-- Coherent small features
-- No scope creep
-- Fast iteration
+💡 **提示：** 您稍後可以隨時執行 `workflow-init` 從快速流程過渡到 BMad 方法！
 
 ---
 
-## Getting Started
+## 快速規格流程 - 關鍵優勢
 
-### Prerequisites
+### 🚀 **速度**
 
-- BMad Method installed (`npx bmad-method install`)
-- Project directory with code (or empty for greenfield)
+- 無需產品簡報
+- 無需 PRD
+- 無需架構文檔
+- 直接進入實施
 
-### Quick Start Commands
+### 🧠 **智能**
+
+- 自動檢測堆棧
+- 自動分析棕地
+- 自動驗證品質
+- 網絡搜索以獲取最新信息
+
+### 📐 **尊重現有代碼**
+
+- 檢測約定
+- 要求確認
+- 遵循模式
+- 適應而非更改
+
+### ✅ **品質**
+
+- 自動驗證
+- 明確決策（無"或"陳述）
+- 綜合上下文
+- 清晰的驗收條件
+
+### 🎯 **聚焦**
+
+- 單個原子化變更
+- 連貫的小型功能
+- 無範圍蔓延
+- 快速迭代
+
+---
+
+## 入門指南
+
+### 先決條件
+
+- 已安裝 BMad 方法（`npx bmad-method install`）
+- 包含代碼的項目目錄（或綠地項目的空目錄）
+
+### 快速啟動命令
 
 ```bash
-# For a quick bug fix or small change:
-# 1. Load PM agent
-# 2. Say: "I want to [describe your change]"
-# 3. PM will ask if you want to run tech-spec
-# 4. Answer questions about your change
-# 5. Get tech-spec + story
-# 6. Load DEV agent and implement!
+# 對於快速錯誤修復或小型更改：
+# 1. 加載 PM 代理
+# 2. 說："我想 [描述您的更改]"
+# 3. PM 會詢問您是否想運行 tech-spec
+# 4. 回答有關您的更改的問題
+# 5. 獲得 tech-spec + 故事
+# 6. 加載 DEV 代理並實施！
 
-# For a small feature with multiple stories:
-# Same as above, but get epic + 2-3 stories
-# Optionally use SM sprint-planning to organize
+# 對於具有多個故事的小型功能：
+# 同上，但獲得史詩 + 2-3 個故事
+# 可選地使用 SM sprint-planning 來組織
 ```
 
-### No workflow-init Required!
+### 不需要 workflow-init！
 
-Quick Spec Flow is **fully standalone**:
+快速規格流程**完全獨立**：
 
-- Detects if it's a single change or multi-story feature
-- Asks for greenfield vs brownfield
-- Works without status file tracking
-- Perfect for rapid prototyping
-
----
-
-## FAQ
-
-### Q: Can I use Quick Spec Flow on an existing project?
-
-**A:** Yes! It's perfect for brownfield projects. It will analyze your existing code, detect patterns, and ask if you want to follow them.
-
-### Q: What if I don't have a package.json or requirements.txt?
-
-**A:** Quick Spec Flow will work in greenfield mode, recommend starter templates, and use WebSearch for modern best practices.
-
-### Q: Do I need to run workflow-init first?
-
-**A:** No! Quick Spec Flow is standalone. But if you want guidance on which flow to use, workflow-init can help.
-
-### Q: Can I use this for frontend changes?
-
-**A:** Absolutely! Quick Spec Flow captures UX/UI considerations, component changes, and accessibility requirements.
-
-### Q: What if my Quick Flow project grows?
-
-**A:** No problem! You can always transition to BMad Method by running workflow-init and create-prd. Your tech-spec becomes input for the PRD.
-
-### Q: Do I need story-context for every story?
-
-**A:** Usually no! Tech-spec is comprehensive enough for most Quick Flow projects. Only use story-context for complex edge cases.
-
-### Q: Can I skip validation?
-
-**A:** No, validation always runs automatically. But it's fast and catches issues early!
-
-### Q: Will it work with my team's code style?
-
-**A:** Yes! It detects your conventions and asks for confirmation. You control whether to follow existing patterns or establish new ones.
+- 檢測是單個變更還是多故事功能
+- 詢問綠地vs棕地
+- 無需狀態文件跟踪即可工作
+- 非常適合快速原型設計
 
 ---
 
-## Tips and Best Practices
+## 常見問題
 
-### 1. **Be Specific in Discovery**
+### 問：我可以在現有項目上使用快速規格流程嗎？
 
-When describing your change, provide specifics:
+**答：** 可以！它非常適合棕地項目。它將分析您現有的代碼、檢測模式，並詢問您是否想遵循它們。
 
-- ✅ "Fix email validation in UserService to allow plus-addressing"
-- ❌ "Fix validation bug"
+### 問：如果我沒有 package.json 或 requirements.txt 怎麼辦？
 
-### 2. **Trust the Convention Detection**
+**答：** 快速規格流程將以綠地模式工作，推薦啟動器模板，並使用網絡搜索來獲取現代最佳實踐。
 
-If it detects your patterns correctly, say yes! It's faster than establishing new conventions.
+### 問：我需要先運行 workflow-init 嗎？
 
-### 3. **Use WebSearch Recommendations for Greenfield**
+**答：** 不需要！快速規格流程是獨立的。但如果您想了解使用哪個流程的指導，workflow-init 可以幫助。
 
-Starter templates save hours of setup time. Let Quick Spec Flow find the best ones.
+### 問：我可以將其用於前端更改嗎？
 
-### 4. **Review the Auto-Validation**
+**答：** 絕對可以！快速規格流程捕獲 UX/UI 考慮、組件更改和無障礙要求。
 
-When validation runs, read the scores. They tell you if your spec is production-ready.
+### 問：如果我的快速流程項目增長怎麼辦？
 
-### 5. **Story Context is Optional**
+**答：** 沒有問題！您可以通過運行 workflow-init 和 create-prd 來過渡到 BMad 方法。您的技術規格成為 PRD 的輸入。
 
-For single changes, try going directly to dev-story first. Only add story-context if you hit complexity.
+### 問：我需要為每個故事使用 story-context 嗎？
 
-### 6. **Keep Single Changes Truly Atomic**
+**答：** 通常不需要！技術規格對於大多數快速流程項目來說都足夠全面。僅在複雜邊界情況下使用 story-context。
 
-If your "single change" needs 3+ files, it might be a multi-story feature. Let the workflow guide you.
+### 問：我可以跳過驗證嗎？
 
-### 7. **Validate Story Sequence for Multi-Story Features**
+**答：** 不能，驗證始終自動運行。但它很快，可以及早捕獲問題！
 
-When you get multiple stories, check the dependency validation output. Proper sequence matters!
+### 問：它會與我的團隊代碼風格協作嗎？
 
----
-
-## Real-World Examples
-
-### Example 1: Adding Logging (Single Change)
-
-**Input:** "Add structured logging to payment processing"
-
-**Tech-Spec Output:**
-
-- Detected: winston 3.8.2 already in package.json
-- Analyzed: Existing services use winston with JSON format
-- Confirmed: Follow existing logging patterns
-- Generated: Specific file paths, log levels, format example
-- Story: Ready to implement in 1-2 hours
-
-**Result:** Consistent logging added, following team patterns, no research needed.
+**答：** 可以！它檢測您的約定並要求確認。您可以控制是遵循現有模式還是建立新的約定。
 
 ---
 
-### Example 2: Search Feature (Multi-Story)
+## 提示和最佳實踐
 
-**Input:** "Add search to product catalog with filters"
+### 1. **在發現中保持具體**
 
-**Tech-Spec Output:**
+在描述您的更改時，提供具體信息：
 
-- Detected: React 18.2.0, MUI component library, Express backend
-- Analyzed: Existing ProductList component patterns
-- Confirmed: Follow existing API and component structure
-- Generated:
-  - Epic: Product Search Functionality
-  - Story 1: Backend search API with filters
-  - Story 2: Frontend search UI component
-- Auto-validated: Story 1 → Story 2 sequence correct
+- ✅ "在 UserService 中修復電子郵件驗證以允許加號寫法"
+- ❌ "修復驗證錯誤"
 
-**Result:** Search feature implemented in 4-6 hours with proper architecture.
+### 2. **信任約定檢測**
 
----
+如果它正確地檢測您的模式，請說是！這比建立新約定要快。
 
-## Summary
+### 3. **對綠地使用網絡搜索建議**
 
-Quick Spec Flow is your **fast path from idea to implementation** for:
+啟動器模板可節省數小時的設置時間。讓快速規格流程找到最佳的模板。
 
-- 🐛 Bug fixes
-- ✨ Small features
-- 🚀 Rapid prototyping
-- 🔧 Quick enhancements
+### 4. **檢查自動驗證**
 
-**Key Features:**
+驗證運行時，閱讀分數。他們會告訴您您的規格是否已生產就緒。
 
-- Auto-detects your stack
-- Auto-analyzes brownfield code
-- Auto-validates quality
-- Respects existing conventions
-- Uses WebSearch for modern practices
-- Generates comprehensive tech-specs
-- Creates implementation-ready stories
+### 5. **故事上下文是可選的**
 
-**Time to code:** Minutes, not hours.
+對於單個更改，嘗試先直接進入 dev-story。僅在遇到複雜性時添加 story-context。
 
-**Ready to try it?** Load the PM agent and say what you want to build! 🚀
+### 6. **保持單個更改真正原子化**
+
+如果您的"單個更改"需要 3 個以上文件，它可能是一個多故事功能。讓工作流程指導您。
+
+### 7. **為多故事功能驗證故事序列**
+
+當您獲得多個故事時，檢查依賴驗證輸出。正確的順序很重要！
 
 ---
 
-## Next Steps
+## 真實世界示例
 
-- **Try it now:** Load PM agent and describe a small change
-- **Learn more:** See the [BMM Workflow Guides](./README.md#-workflow-guides) for comprehensive workflow documentation
-- **Need help deciding?** Run `workflow-init` to get a recommendation
-- **Have questions?** Join us on Discord: https://discord.gg/gk8jAdXWmj
+### 示例 1：添加日誌記錄（單個變更）
+
+**輸入：** "為支付處理添加結構化日誌記錄"
+
+**技術規格輸出：**
+
+- 檢測到：winston 3.8.2 已在 package.json 中
+- 分析：現有服務使用 winston 與 JSON 格式
+- 確認：遵循現有日誌記錄模式
+- 生成：特定文件路徑、日誌級別、格式示例
+- 故事：已準備好在 1-2 小時內實施
+
+**結果：** 添加了一致的日誌記錄，遵循團隊模式，無需研究。
 
 ---
 
-_Quick Spec Flow - Because not every change needs a Product Brief._
+### 示例 2：搜索功能（多故事）
+
+**輸入：** "向產品目錄添加具有篩選器的搜索"
+
+**技術規格輸出：**
+
+- 檢測到：React 18.2.0、MUI 組件庫、Express 後端
+- 分析：現有 ProductList 組件模式
+- 確認：遵循現有的 API 和組件結構
+- 生成：
+  - 史詩：產品搜索功能
+  - 故事 1：具有篩選器的後端搜索 API
+  - 故事 2：前端搜索 UI 組件
+- 自動驗證：故事 1 → 故事 2 序列正確
+
+**結果：** 搜索功能在 4-6 小時內實施，具有適當的架構。
+
+---
+
+## 總結
+
+快速規格流程是您從創意到實施的**快速路徑**，適用於：
+
+- 🐛 錯誤修復
+- ✨ 小型功能
+- 🚀 快速原型設計
+- 🔧 快速增強
+
+**關鍵功能：**
+
+- 自動檢測您的堆棧
+- 自動分析棕地代碼
+- 自動驗證品質
+- 尊重現有約定
+- 使用網絡搜索獲取現代實踐
+- 生成綜合技術規格
+- 創建實施準備就緒的故事
+
+**代碼時間：** 幾分鐘，而不是幾小時。
+
+**準備好嘗試了嗎？** 加載 PM 代理並說出您想構建什麼！ 🚀
+
+---
+
+## 後續步驟
+
+- **立即嘗試：** 加載 PM 代理並描述一個小型更改
+- **了解更多：** 查看[BMM 工作流程指南](./README.md#-workflow-guides)了解綜合工作流程文檔
+- **需要幫助決定？** 執行 `workflow-init` 以獲得建議
+- **有疑問？** 加入我們在 Discord 上的頻道：https://discord.gg/gk8jAdXWmj
+
+---
+
+_快速規格流程 - 因為並非每項更改都需要產品簡報。_

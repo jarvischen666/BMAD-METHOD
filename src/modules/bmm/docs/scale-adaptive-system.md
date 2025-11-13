@@ -1,393 +1,393 @@
-# BMad Method Scale Adaptive System
+# BMad 方法規模自適應系統
 
-**Automatically adapts workflows to project complexity - from quick fixes to enterprise systems**
-
----
-
-## Overview
-
-The **Scale Adaptive System** intelligently routes projects to the right planning methodology based on complexity, not arbitrary story counts.
-
-### The Problem
-
-Traditional methodologies apply the same process to every project:
-
-- Bug fix requires full design docs
-- Enterprise system built with minimal planning
-- One-size-fits-none approach
-
-### The Solution
-
-BMad Method adapts to three distinct planning tracks:
-
-- **Quick Flow**: Tech-spec only, implement immediately
-- **BMad Method**: PRD + Architecture, structured approach
-- **Enterprise Method**: Full planning with security/devops/test
-
-**Result**: Right planning depth for every project.
+**根據專案複雜度自動調整工作流程 - 從快速修復到企業系統**
 
 ---
 
-## Quick Reference
+## 概述
 
-### Three Tracks at a Glance
+**規模自適應系統**根據複雜度而非武斷的故事數量，智能地將專案路由到正確的規劃方法。
 
-| Track                 | Planning Depth        | Time Investment | Best For                                   |
+### 問題
+
+傳統方法論對每個專案應用相同的流程：
+
+- 錯誤修復需要完整的設計文檔
+- 企業系統以最少的規劃建構
+- 一刀切的方法行不通
+
+### 解決方案
+
+BMad 方法適應三個不同的規劃流程：
+
+- **快速流程**：僅技術規格，立即實施
+- **BMad 方法**：PRD + 架構，結構化方法
+- **企業方法**：完整規劃，包括安全性/DevOps/測試
+
+**結果**：每個專案都有適當的規劃深度。
+
+---
+
+## 快速參考
+
+### 三個流程一覽
+
+| 流程                 | 規劃深度              | 時間投資     | 最適合                                   |
 | --------------------- | --------------------- | --------------- | ------------------------------------------ |
-| **Quick Flow**        | Tech-spec only        | Hours to 1 day  | Simple features, bug fixes, clear scope    |
-| **BMad Method**       | PRD + Arch + UX       | 1-3 days        | Products, platforms, complex features      |
-| **Enterprise Method** | Method + Test/Sec/Ops | 3-7 days        | Enterprise needs, compliance, multi-tenant |
+| **快速流程**        | 僅技術規格        | 數小時至 1 天  | 簡單功能、錯誤修復、範圍清晰    |
+| **BMad 方法**       | PRD + 架構 + UX       | 1-3 天        | 產品、平台、複雜功能      |
+| **企業方法** | 方法 + 測試/安全/運維 | 3-7 天        | 企業需求、合規性、多租戶 |
 
-### Decision Tree
+### 決策樹
 
 ```mermaid
 flowchart TD
-    START{Describe your project}
+    START{描述您的專案}
 
-    START -->|Bug fix, simple feature| Q1{Scope crystal clear?}
-    START -->|Product, platform, complex| M[BMad Method<br/>PRD + Architecture]
-    START -->|Enterprise, compliance| E[Enterprise Method<br/>Extended Planning]
+    START -->|錯誤修復、簡單功能| Q1{範圍完全清晰嗎？}
+    START -->|產品、平台、複雜| M[BMad 方法<br/>PRD + 架構]
+    START -->|企業、合規| E[企業方法<br/>擴展規劃]
 
-    Q1 -->|Yes| QF[Quick Flow<br/>Tech-spec only]
-    Q1 -->|Uncertain| M
+    Q1 -->|是| QF[快速流程<br/>僅技術規格]
+    Q1 -->|不確定| M
 
     style QF fill:#bfb,stroke:#333,stroke-width:2px,color:#000
     style M fill:#bbf,stroke:#333,stroke-width:2px,color:#000
     style E fill:#f9f,stroke:#333,stroke-width:2px,color:#000
 ```
 
-### Quick Keywords
+### 快速關鍵字
 
-- **Quick Flow**: fix, bug, simple, add, clear scope
-- **BMad Method**: product, platform, dashboard, complex, multiple features
-- **Enterprise Method**: enterprise, multi-tenant, compliance, security, audit
-
----
-
-## How Track Selection Works
-
-When you run `workflow-init`, it guides you through an educational choice:
-
-### 1. Description Analysis
-
-Analyzes your project description for complexity indicators and suggests an appropriate track.
-
-### 2. Educational Presentation
-
-Shows all three tracks with:
-
-- Time investment
-- Planning approach
-- Benefits and trade-offs
-- AI agent support level
-- Concrete examples
-
-### 3. Honest Recommendation
-
-Provides tailored recommendation based on:
-
-- Complexity keywords
-- Greenfield vs brownfield
-- User's description
-
-### 4. User Choice
-
-You choose the track that fits your situation. The system guides but never forces.
-
-**Example:**
-
-```
-workflow-init: "Based on 'Add user dashboard with analytics', I recommend BMad Method.
-               This involves multiple features and system design. The PRD + Architecture
-               gives AI agents complete context for better code generation."
-
-You: "Actually, this is simpler than it sounds. Quick Flow."
-
-workflow-init: "Got it! Using Quick Flow with tech-spec."
-```
+- **快速流程**：修復、錯誤、簡單、添加、範圍清晰
+- **BMad 方法**：產品、平台、儀表板、複雜、多個功能
+- **企業方法**：企業、多租戶、合規、安全、審計
 
 ---
 
-## The Three Tracks
+## 流程選擇如何運作
 
-### Track 1: Quick Flow
+當您運行 `workflow-init` 時，它會引導您做出教育性的選擇：
 
-**Definition**: Fast implementation with tech-spec planning.
+### 1. 描述分析
 
-**Time**: Hours to 1 day of planning
+分析您的專案描述以查找複雜性指標，並建議適當的流程。
 
-**Planning Docs**:
+### 2. 教育性呈現
 
-- Tech-spec.md (implementation-focused)
-- Story files (1-15 typically, auto-detects epic structure)
+顯示所有三個流程，包括：
 
-**Workflow Path**:
+- 時間投資
+- 規劃方法
+- 優點和權衡
+- AI 代理支援級別
+- 具體示例
+
+### 3. 誠實建議
+
+根據以下內容提供定制化建議：
+
+- 複雜性關鍵字
+- 綠地 vs 棕地
+- 用戶的描述
+
+### 4. 用戶選擇
+
+您選擇適合您情況的流程。系統提供指導但絕不強制。
+
+**示例：**
 
 ```
-(Brownfield: document-project first if needed)
+workflow-init: "根據'添加帶有分析的用戶儀表板'，我建議使用 BMad 方法。
+               這涉及多個功能和系統設計。PRD + 架構
+               為 AI 代理提供完整的上下文以實現更好的代碼生成。"
+
+您："實際上，這比聽起來要簡單。快速流程。"
+
+workflow-init: "明白了！使用帶有技術規格的快速流程。"
+```
+
+---
+
+## 三個流程
+
+### 流程 1：快速流程
+
+**定義**：具有技術規格規劃的快速實施。
+
+**時間**：數小時至 1 天的規劃
+
+**規劃文檔**：
+
+- Tech-spec.md（實施重點）
+- 故事文件（通常 1-15 個，自動檢測史詩結構）
+
+**工作流路徑**：
+
+```
+（棕地：必要時先執行 document-project）
 ↓
-Tech-Spec → Implement
+技術規格 → 實施
 ```
 
-**Use For**:
+**使用場景**：
 
-- Bug fixes
-- Simple features
-- Enhancements with clear scope
-- Quick additions
+- 錯誤修復
+- 簡單功能
+- 範圍清晰的增強
+- 快速添加
 
-**Story Count**: Typically 1-15 stories (guidance, not rule)
+**故事數量**：通常 1-15 個故事（指導，而非規則）
 
-**Example**: "Fix authentication token expiration bug"
+**示例**："修復身份驗證令牌過期錯誤"
 
-**AI Agent Support**: Basic - minimal context provided
+**AI 代理支援**：基本 - 提供最少上下文
 
-**Trade-off**: Less planning = higher rework risk if complexity emerges
+**權衡**：規劃較少 = 如果複雜性出現，重做風險較高
 
 ---
 
-### Track 2: BMad Method (RECOMMENDED)
+### 流程 2：BMad 方法（推薦）
 
-**Definition**: Full product + system design planning.
+**定義**：完整的產品和系統設計規劃。
 
-**Time**: 1-3 days of planning
+**時間**：1-3 天的規劃
 
-**Planning Docs**:
+**規劃文檔**：
 
-- PRD.md (product requirements)
-- Architecture.md (system design)
-- UX Design (if UI components)
-- Epic breakdown with stories
+- PRD.md（產品需求）
+- Architecture.md（系統設計）
+- UX 設計（如果有 UI 組件）
+- 史詩分解和故事
 
-**Workflow Path**:
+**工作流路徑**：
 
 ```
-(Brownfield: document-project first if needed)
+（棕地：必要時先執行 document-project）
 ↓
-(Optional: Analysis phase - brainstorm, research, product brief)
+（可選：分析階段 - 腦力激蕩、研究、產品簡介）
 ↓
-PRD → (Optional UX) → Architecture → Gate Check → Implement
+PRD → （可選 UX） → 架構 → 門禁檢查 → 實施
 ```
 
-**Use For**:
+**使用場景**：
 
-**Greenfield**:
+**綠地**：
 
-- Products
-- Platforms
-- Multi-feature initiatives
+- 產品
+- 平台
+- 多功能倡議
 
-**Brownfield**:
+**棕地**：
 
-- Complex additions (new UIs + APIs)
-- Major refactors
-- New modules
+- 複雜的增加（新 UI + API）
+- 主要重構
+- 新模塊
 
-**Story Count**: Typically 10-50+ stories (guidance, not rule)
+**故事數量**：通常 10-50+ 個故事（指導，而非規則）
 
-**Examples**:
+**示例**：
 
-- "User dashboard with analytics and preferences"
-- "Add real-time collaboration to existing document editor"
-- "Payment integration system"
+- "帶有分析和偏好設置的用戶儀表板"
+- "向現有文檔編輯器添加實時協作"
+- "支付集成系統"
 
-**AI Agent Support**: Exceptional - complete context for coding partnership
+**AI 代理支援**：卓越 - 完整的編碼合作夥伴上下文
 
-**Why Architecture for Brownfield?**
+**為什麼棕地需要架構？**
 
-Your brownfield documentation might be huge. Architecture workflow distills massive codebase context into a focused solution design specific to YOUR project. This keeps AI agents focused without getting lost in existing code.
+您的棕地文檔可能非常龐大。架構工作流將大規模代碼庫上下文精煉為特定於您的專案的聚焦解決方案設計。這使 AI 代理能夠保持專注，而不會迷失在現有代碼中。
 
-**Benefits**:
+**優點**：
 
-- Complete AI agent context
-- Prevents architectural drift
-- Fewer surprises during implementation
-- Better code quality
-- Faster overall delivery (planning pays off)
+- 完整的 AI 代理上下文
+- 防止架構漂移
+- 實施期間的驚喜較少
+- 更好的代碼品質
+- 更快的整體交付（規劃得到回報）
 
 ---
 
-### Track 3: Enterprise Method
+### 流程 3：企業方法
 
-**Definition**: Extended planning with security, devops, and test strategy.
+**定義**：具有安全性、DevOps 和測試策略的擴展規劃。
 
-**Time**: 3-7 days of planning
+**時間**：3-7 天的規劃
 
-**Planning Docs**:
+**規劃文檔**：
 
-- All BMad Method docs PLUS:
-- Security Architecture
-- DevOps Strategy
-- Test Strategy
-- Compliance documentation
+- 所有 BMad 方法文檔，加上：
+- 安全架構
+- DevOps 策略
+- 測試策略
+- 合規文檔
 
-**Workflow Path**:
+**工作流路徑**：
 
 ```
-(Brownfield: document-project nearly mandatory)
+（棕地：document-project 基本上是強制性的）
 ↓
-Analysis (recommended/required) → PRD → UX → Architecture
+分析（推薦/必需） → PRD → UX → 架構
 ↓
-Security Architecture → DevOps Strategy → Test Strategy
+安全架構 → DevOps 策略 → 測試策略
 ↓
-Gate Check → Implement
+門禁檢查 → 實施
 ```
 
-**Use For**:
+**使用場景**：
 
-- Enterprise requirements
-- Multi-tenant systems
-- Compliance needs (HIPAA, SOC2, etc.)
-- Mission-critical systems
-- Security-sensitive applications
+- 企業需求
+- 多租戶系統
+- 合規性需求（HIPAA、SOC2 等）
+- 任務關鍵系統
+- 安全敏感應用
 
-**Story Count**: Typically 30+ stories (but defined by enterprise needs, not count)
+**故事數量**：通常 30+ 個故事（由企業需求定義，而非數量）
 
-**Examples**:
+**示例**：
 
-- "Multi-tenant SaaS platform"
-- "HIPAA-compliant patient portal"
-- "Add SOC2 audit logging to enterprise app"
+- "多租戶 SaaS 平台"
+- "符合 HIPAA 的患者門戶"
+- "向企業應用添加 SOC2 審計日誌"
 
-**AI Agent Support**: Elite - comprehensive enterprise planning
+**AI 代理支援**：精英 - 綜合企業規劃
 
-**Critical for Enterprise**:
+**企業關鍵因素**：
 
-- Security architecture and threat modeling
-- DevOps pipeline planning
-- Comprehensive test strategy
-- Risk assessment
-- Compliance mapping
-
----
-
-## Planning Documents by Track
-
-### Quick Flow Documents
-
-**Created**: Upfront in Planning Phase
-
-**Tech-Spec**:
-
-- Problem statement and solution
-- Source tree changes
-- Technical implementation details
-- Detected stack and conventions (brownfield)
-- UX/UI considerations (if user-facing)
-- Testing strategy
-
-**Serves as**: Complete planning document (replaces PRD + Architecture)
+- 安全架構和威脅建模
+- DevOps 管道規劃
+- 綜合測試策略
+- 風險評估
+- 合規性映射
 
 ---
 
-### BMad Method Documents
+## 按流程的規劃文檔
 
-**Created**: Upfront in Planning and Solutioning Phases
+### 快速流程文檔
 
-**PRD (Product Requirements Document)**:
+**建立時間**：規劃階段前期
 
-- Product vision and goals
-- Feature requirements
-- Epic breakdown with stories
-- Success criteria
-- User experience considerations
-- Business context
+**技術規格**：
 
-**Architecture Document**:
+- 問題陳述和解決方案
+- 源代碼樹變更
+- 技術實施細節
+- 檢測到的堆棧和慣例（棕地）
+- UX/UI 考量（如果面向用戶）
+- 測試策略
 
-- System components and responsibilities
-- Data models and schemas
-- Integration patterns
-- Security architecture
-- Performance considerations
-- Deployment architecture
-
-**For Brownfield**: Acts as focused "solution design" that distills existing codebase into integration plan
+**用途**：完整的規劃文檔（替換 PRD + 架構）
 
 ---
 
-### Enterprise Method Documents
+### BMad 方法文檔
 
-**Created**: Extended planning across multiple phases
+**建立時間**：規劃和解決方案階段前期
 
-Includes all BMad Method documents PLUS:
+**PRD（產品需求文檔）**：
 
-**Security Architecture**:
+- 產品願景和目標
+- 功能需求
+- 史詩分解和故事
+- 成功標準
+- 用戶體驗考量
+- 業務背景
 
-- Threat modeling
-- Authentication/authorization design
-- Data protection strategy
-- Audit requirements
+**架構文檔**：
 
-**DevOps Strategy**:
+- 系統組件和職責
+- 數據模型和架構
+- 集成模式
+- 安全架構
+- 性能考量
+- 部署架構
 
-- CI/CD pipeline design
-- Infrastructure architecture
-- Monitoring and alerting
-- Disaster recovery
-
-**Test Strategy**:
-
-- Test approach and coverage
-- Automation strategy
-- Quality gates
-- Performance testing
+**對於棕地**：充當聚焦的"解決方案設計"，將現有代碼庫精煉為集成計劃
 
 ---
 
-## Workflow Comparison
+### 企業方法文檔
 
-| Track           | Analysis    | Planning  | Architecture | Security/Ops | Typical Stories |
+**建立時間**：跨多個階段的擴展規劃
+
+包括所有 BMad 方法文檔，加上：
+
+**安全架構**：
+
+- 威脅建模
+- 身份驗證/授權設計
+- 數據保護策略
+- 審計需求
+
+**DevOps 策略**：
+
+- CI/CD 管道設計
+- 基礎設施架構
+- 監控和告警
+- 災難恢復
+
+**測試策略**：
+
+- 測試方法和覆蓋範圍
+- 自動化策略
+- 品質門禁
+- 性能測試
+
+---
+
+## 工作流程比較
+
+| 流程           | 分析    | 規劃  | 架構 | 安全/運維 | 典型故事 |
 | --------------- | ----------- | --------- | ------------ | ------------ | --------------- |
-| **Quick Flow**  | Optional    | Tech-spec | None         | None         | 1-15            |
-| **BMad Method** | Recommended | PRD + UX  | Required     | None         | 10-50+          |
-| **Enterprise**  | Required    | PRD + UX  | Required     | Required     | 30+             |
+| **快速流程**  | 可選    | 技術規格 | 無         | 無         | 1-15            |
+| **BMad 方法** | 推薦 | PRD + UX  | 必需     | 無         | 10-50+          |
+| **企業方法**  | 必需    | PRD + UX  | 必需     | 必需     | 30+             |
 
-**Note**: Story counts are GUIDANCE based on typical usage, NOT definitions of tracks.
+**註**：故事數量是基於典型使用的指導，不是流程的定義。
 
 ---
 
-## Brownfield Projects
+## 棕地專案
 
-### Critical First Step
+### 關鍵第一步
 
-For ALL brownfield projects: Run `document-project` BEFORE planning workflows.
+對於所有棕地專案：在規劃工作流程之前運行 `document-project`。
 
-### Why document-project is Critical
+### 為什麼 document-project 很關鍵
 
-**Quick Flow** uses it for:
+**快速流程**使用它來進行：
 
-- Auto-detecting existing patterns
-- Understanding codebase structure
-- Confirming conventions
+- 自動檢測現有模式
+- 理解代碼庫結構
+- 確認慣例
 
-**BMad Method** uses it for:
+**BMad 方法**使用它來進行：
 
-- Architecture inputs (existing structure)
-- Integration design
-- Pattern consistency
+- 架構輸入（現有結構）
+- 集成設計
+- 模式一致性
 
-**Enterprise Method** uses it for:
+**企業方法**使用它來進行：
 
-- Security analysis
-- Integration architecture
-- Risk assessment
+- 安全分析
+- 集成架構
+- 風險評估
 
-### Brownfield Workflow Pattern
+### 棕地工作流程模式
 
 ```mermaid
 flowchart TD
-    START([Brownfield Project])
-    CHECK{Has docs/<br/>index.md?}
+    START([棕地專案])
+    CHECK{有 docs/<br/>index.md 嗎？}
 
     START --> CHECK
-    CHECK -->|No| DOC[document-project workflow<br/>10-30 min]
-    CHECK -->|Yes| TRACK[Choose Track]
+    CHECK -->|否| DOC[document-project 工作流程<br/>10-30 分鐘]
+    CHECK -->|是| TRACK[選擇流程]
 
     DOC --> TRACK
-    TRACK -->|Quick| QF[Tech-Spec]
-    TRACK -->|Method| M[PRD + Arch]
-    TRACK -->|Enterprise| E[PRD + Arch + Sec/Ops]
+    TRACK -->|快速| QF[技術規格]
+    TRACK -->|方法| M[PRD + 架構]
+    TRACK -->|企業| E[PRD + 架構 + 安全/運維]
 
     style DOC fill:#ffb,stroke:#333,stroke-width:2px,color:#000
     style TRACK fill:#bfb,stroke:#333,stroke-width:2px,color:#000
@@ -395,205 +395,205 @@ flowchart TD
 
 ---
 
-## Common Scenarios
+## 常見情景
 
-### Scenario 1: Bug Fix (Quick Flow)
+### 情景 1：錯誤修復（快速流程）
 
-**Input**: "Fix email validation bug in login form"
+**輸入**："修復登錄表單中的電郵驗證錯誤"
 
-**Detection**: Keywords "fix", "bug"
+**檢測**：關鍵字"修復"、"錯誤"
 
-**Track**: Quick Flow
+**流程**：快速流程
 
-**Workflow**:
+**工作流程**：
 
-1. (Optional) Brief analysis
-2. Tech-spec with single story
-3. Implement immediately
+1. （可選）簡要分析
+2. 帶有單個故事的技術規格
+3. 立即實施
 
-**Time**: 2-4 hours total
-
----
-
-### Scenario 2: Small Feature (Quick Flow)
-
-**Input**: "Add OAuth social login (Google, GitHub, Facebook)"
-
-**Detection**: Keywords "add", "feature", clear scope
-
-**Track**: Quick Flow
-
-**Workflow**:
-
-1. (Optional) Research OAuth providers
-2. Tech-spec with 3 stories
-3. Implement story-by-story
-
-**Time**: 1-3 days
+**時間**：總共 2-4 小時
 
 ---
 
-### Scenario 3: Customer Portal (BMad Method)
+### 情景 2：小功能（快速流程）
 
-**Input**: "Build customer portal with dashboard, tickets, billing"
+**輸入**："添加 OAuth 社交登錄（Google、GitHub、Facebook）"
 
-**Detection**: Keywords "portal", "dashboard", multiple features
+**檢測**：關鍵字"添加"、"功能"、範圍清晰
 
-**Track**: BMad Method
+**流程**：快速流程
 
-**Workflow**:
+**工作流程**：
 
-1. (Recommended) Product Brief
-2. PRD with epics
-3. (If UI) UX Design
-4. Architecture (system design)
-5. Gate Check
-6. Implement with sprint planning
+1. （可選）研究 OAuth 提供商
+2. 帶有 3 個故事的技術規格
+3. 逐個故事地實施
 
-**Time**: 1-2 weeks
+**時間**：1-3 天
 
 ---
 
-### Scenario 4: E-commerce Platform (BMad Method)
+### 情景 3：客戶門戶（BMad 方法）
 
-**Input**: "Build e-commerce platform with products, cart, checkout, admin, analytics"
+**輸入**："構建客戶門戶，包括儀表板、工單、計費"
 
-**Detection**: Keywords "platform", multiple subsystems
+**檢測**：關鍵字"門戶"、"儀表板"、多個功能
 
-**Track**: BMad Method
+**流程**：BMad 方法
 
-**Workflow**:
+**工作流程**：
 
-1. Research + Product Brief
-2. Comprehensive PRD
-3. UX Design (recommended)
-4. System Architecture (required)
-5. Gate check
-6. Implement with phased approach
+1. （推薦）產品簡介
+2. 帶有史詩的 PRD
+3. （如有 UI）UX 設計
+4. 架構（系統設計）
+5. 門禁檢查
+6. 使用衝刺規劃實施
 
-**Time**: 3-6 weeks
-
----
-
-### Scenario 5: Brownfield Addition (BMad Method)
-
-**Input**: "Add search functionality to existing product catalog"
-
-**Detection**: Brownfield + moderate complexity
-
-**Track**: BMad Method (not Quick Flow)
-
-**Critical First Step**:
-
-1. **Run document-project** to analyze existing codebase
-
-**Then Workflow**: 2. PRD for search feature 3. Architecture (integration design - highly recommended) 4. Implement following existing patterns
-
-**Time**: 1-2 weeks
-
-**Why Method not Quick Flow?**: Integration with existing catalog system benefits from architecture planning to ensure consistency.
+**時間**：1-2 週
 
 ---
 
-### Scenario 6: Multi-tenant Platform (Enterprise Method)
+### 情景 4：電商平台（BMad 方法）
 
-**Input**: "Add multi-tenancy to existing single-tenant SaaS platform"
+**輸入**："構建電商平台，包括產品、購物車、結帳、管理、分析"
 
-**Detection**: Keywords "multi-tenant", enterprise scale
+**檢測**：關鍵字"平台"、多個子系統
 
-**Track**: Enterprise Method
+**流程**：BMad 方法
 
-**Workflow**:
+**工作流程**：
 
-1. Document-project (mandatory)
-2. Research (compliance, security)
-3. PRD (multi-tenancy requirements)
-4. Architecture (tenant isolation design)
-5. Security Architecture (data isolation, auth)
-6. DevOps Strategy (tenant provisioning, monitoring)
-7. Test Strategy (tenant isolation testing)
-8. Gate check
-9. Phased implementation
+1. 研究 + 產品簡介
+2. 綜合 PRD
+3. UX 設計（推薦）
+4. 系統架構（必需）
+5. 門禁檢查
+6. 使用分階段方法實施
 
-**Time**: 3-6 months
+**時間**：3-6 週
 
 ---
 
-## Best Practices
+### 情景 5：棕地添加（BMad 方法）
 
-### 1. Document-Project First for Brownfield
+**輸入**："向現有產品目錄添加搜尋功能"
 
-Always run `document-project` before starting brownfield planning. AI agents need existing codebase context.
+**檢測**：棕地 + 中等複雜性
 
-### 2. Trust the Recommendation
+**流程**：BMad 方法（不是快速流程）
 
-If `workflow-init` suggests BMad Method, there's probably complexity you haven't considered. Review carefully before overriding.
+**關鍵第一步**：
 
-### 3. Start Smaller if Uncertain
+1. **運行 document-project** 以分析現有代碼庫
 
-Uncertain between Quick Flow and Method? Start with Quick Flow. You can create PRD later if needed.
+**然後工作流程**：2. 搜尋功能的 PRD 3. 架構（集成設計 - 強烈推薦）4. 按照現有模式實施
 
-### 4. Don't Skip Gate Checks
+**時間**：1-2 週
 
-For BMad Method and Enterprise, gate checks prevent costly mistakes. Invest the time.
-
-### 5. Architecture is Optional but Recommended for Brownfield
-
-Brownfield BMad Method makes architecture optional, but it's highly recommended. It distills complex codebase into focused solution design.
-
-### 6. Discovery Phase Based on Need
-
-Brainstorming and research are offered regardless of track. Use them when you need to think through the problem space.
-
-### 7. Product Brief for Greenfield Method
-
-Product Brief is only offered for greenfield BMad Method and Enterprise. It's optional but helps with strategic thinking.
+**為什麼使用方法而不是快速流程？**：與現有目錄系統的集成受益於架構規劃以確保一致性。
 
 ---
 
-## Key Differences from Legacy System
+### 情景 6：多租戶平台（企業方法）
 
-### Old System (Levels 0-4)
+**輸入**："向現有單租戶 SaaS 平台添加多租戶"
 
-- Arbitrary story count thresholds
-- Level 2 vs Level 3 based on story count
-- Confusing overlap zones (5-10 stories, 12-40 stories)
-- Tech-spec and PRD shown as conflicting options
+**檢測**：關鍵字"多租戶"、企業級
 
-### New System (3 Tracks)
+**流程**：企業方法
 
-- Methodology-based distinction (not story counts)
-- Story counts as guidance, not definitions
-- Clear track purposes:
-  - Quick Flow = Implementation-focused
-  - BMad Method = Product + system design
-  - Enterprise = Extended with security/ops
-- Mutually exclusive paths chosen upfront
-- Educational decision-making
+**工作流程**：
 
----
+1. Document-project（強制性）
+2. 研究（合規性、安全性）
+3. PRD（多租戶需求）
+4. 架構（租戶隔離設計）
+5. 安全架構（數據隔離、身份驗證）
+6. DevOps 策略（租戶配置、監控）
+7. 測試策略（租戶隔離測試）
+8. 門禁檢查
+9. 分階段實施
 
-## Migration from Old System
-
-If you have existing projects using the old level system:
-
-- **Level 0-1** → Quick Flow
-- **Level 2-3** → BMad Method
-- **Level 4** → Enterprise Method
-
-Run `workflow-init` on existing projects to migrate to new tracking system. It detects existing planning artifacts and creates appropriate workflow tracking.
+**時間**：3-6 個月
 
 ---
 
-## Related Documentation
+## 最佳實踐
 
-- **[Quick Start Guide](./quick-start.md)** - Get started with BMM
-- **[Quick Spec Flow](./quick-spec-flow.md)** - Details on Quick Flow track
-- **[Brownfield Guide](./brownfield-guide.md)** - Existing codebase workflows
-- **[Glossary](./glossary.md)** - Complete terminology
-- **[FAQ](./faq.md)** - Common questions
-- **[Workflows Guide](./README.md#-workflow-guides)** - Complete workflow reference
+### 1. 棕地優先執行 Document-Project
+
+始終在開始棕地規劃之前運行 `document-project`。AI 代理需要現有代碼庫的上下文。
+
+### 2. 相信建議
+
+如果 `workflow-init` 建議 BMad 方法，可能存在您未考慮的複雜性。在覆蓋之前仔細審查。
+
+### 3. 不確定時從較小規模開始
+
+不確定是快速流程還是方法？從快速流程開始。您稍後可以視需要建立 PRD。
+
+### 4. 不要跳過門禁檢查
+
+對於 BMad 方法和企業方法，門禁檢查可防止昂貴的錯誤。投入時間。
+
+### 5. 架構對棕地是可選的但強烈推薦
+
+棕地 BMad 方法使架構可選，但強烈推薦。它將複雜的代碼庫精煉為聚焦的解決方案設計。
+
+### 6. 根據需要的發現階段
+
+無論流程如何，都提供腦力激蕩和研究。當您需要思考問題空間時使用它們。
+
+### 7. 綠地方法的產品簡介
+
+產品簡介僅針對綠地 BMad 方法和企業方法提供。這是可選的，但有助於戰略思考。
 
 ---
 
-_Scale Adaptive System - Right planning depth for every project._
+## 與舊版系統的關鍵差異
+
+### 舊系統（級別 0-4）
+
+- 武斷的故事數量閾值
+- 根據故事數量區分第 2 級與第 3 級
+- 令人困惑的重疊區域（5-10 個故事、12-40 個故事）
+- 技術規格和 PRD 顯示為衝突的選項
+
+### 新系統（3 個流程）
+
+- 基於方法的區別（不是故事數量）
+- 故事數量作為指導，而非定義
+- 明確的流程目的：
+  - 快速流程 = 實施重點
+  - BMad 方法 = 產品和系統設計
+  - 企業方法 = 擴展，包括安全/運維
+- 互斥的路徑前期選擇
+- 教育性決策制定
+
+---
+
+## 從舊版系統遷移
+
+如果您有使用舊級別系統的現有專案：
+
+- **級別 0-1** → 快速流程
+- **級別 2-3** → BMad 方法
+- **級別 4** → 企業方法
+
+在現有專案上運行 `workflow-init` 以遷移到新的追蹤系統。它檢測現有的規劃工件並創建適當的工作流程追蹤。
+
+---
+
+## 相關文檔
+
+- **[快速入門指南](./quick-start.md)** - BMM 快速入門
+- **[快速規格流程](./quick-spec-flow.md)** - 快速流程流程的詳細信息
+- **[棕地指南](./brownfield-guide.md)** - 現有代碼庫工作流程
+- **[詞彙表](./glossary.md)** - 完整的術語
+- **[常見問題](./faq.md)** - 常見問題
+- **[工作流程指南](./README.md#-workflow-guides)** - 完整工作流程參考
+
+---
+
+_規模自適應系統 - 為每個專案提供適當的規劃深度。_

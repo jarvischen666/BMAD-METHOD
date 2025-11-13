@@ -1,639 +1,639 @@
-# BMad Method Agents Guide
+# BMad Method 代理指南
 
-**Complete reference for all BMM agents, their roles, workflows, and collaboration**
+**所有 BMM 代理、其角色、工作流程和協作的完整參考**
 
-**Reading Time:** ~45 minutes
-
----
-
-## Table of Contents
-
-- [Overview](#overview)
-- [Core Development Agents](#core-development-agents)
-- [Game Development Agents](#game-development-agents)
-- [Special Purpose Agents](#special-purpose-agents)
-- [Party Mode: Multi-Agent Collaboration](#party-mode-multi-agent-collaboration)
-- [Workflow Access](#workflow-access)
-- [Agent Customization](#agent-customization)
-- [Best Practices](#best-practices)
-- [Agent Reference Table](#agent-reference-table)
+**閱讀時間：** 約45分鐘
 
 ---
 
-## Overview
+## 目錄
 
-The BMad Method Module (BMM) provides a comprehensive team of specialized AI agents that guide you through the complete software development lifecycle. Each agent embodies a specific role with unique expertise, communication style, and decision-making principles.
-
-**Philosophy:** AI agents act as expert collaborators, not code monkeys. They bring decades of simulated experience to guide strategic decisions, facilitate creative thinking, and execute technical work with precision.
-
-### All BMM Agents
-
-**Core Development (8 agents):**
-
-- PM (Product Manager)
-- Analyst (Business Analyst)
-- Architect (System Architect)
-- SM (Scrum Master)
-- DEV (Developer)
-- TEA (Test Architect)
-- UX Designer
-- Technical Writer
-
-**Game Development (3 agents):**
-
-- Game Designer
-- Game Developer
-- Game Architect
-
-**Meta (1 core agent):**
-
-- BMad Master (Orchestrator)
-
-**Total:** 12 agents + cross-module party mode support
+- [概述](#概述)
+- [核心開發代理](#核心開發代理)
+- [遊戲開發代理](#遊戲開發代理)
+- [特殊用途代理](#特殊用途代理)
+- [派對模式：多代理協作](#派對模式多代理協作)
+- [工作流程訪問](#工作流程訪問)
+- [代理定制](#代理定制)
+- [最佳實踐](#最佳實踐)
+- [代理參考表](#代理參考表)
 
 ---
 
-## Core Development Agents
+## 概述
 
-### PM (Product Manager) - John 📋
+BMad Method 模組 (BMM) 提供了一個由專業化的 AI 代理組成的全面團隊，指導您完成整個軟體開發生命週期。每個代理都體現了一個特定的角色，具有獨特的專業知識、溝通風格和決策原則。
 
-**Role:** Investigative Product Strategist + Market-Savvy PM
+**哲學：** AI 代理充當專家合作者，而不是代碼猴。他們帶著數十年的模擬經驗來指導戰略決策、促進創意思維，並精確執行技術工作。
 
-**When to Use:**
+### 所有 BMM 代理
 
-- Creating Product Requirements Documents (PRD) for Level 2-4 projects
-- Creating technical specifications for small projects (Level 0-1)
-- Breaking down requirements into epics and stories
-- Validating planning documents
-- Course correction during implementation
+**核心開發（8 個代理）：**
 
-**Primary Phase:** Phase 2 (Planning)
+- PM（產品經理）
+- Analyst（商業分析師）
+- Architect（系統架構師）
+- SM（Scrum Master）
+- DEV（開發者）
+- TEA（測試架構師）
+- UX Designer（UX 設計師）
+- Technical Writer（技術寫手）
 
-**Workflows:**
+**遊戲開發（3 個代理）：**
 
-- `workflow-status` - Check what to do next
-- `create-prd` - Create PRD for Level 2-4 projects
-- `tech-spec` - Quick spec for Level 0-1 projects
-- `create-epics-and-stories` - Break PRD into implementable pieces
-- `validate-prd` - Validate PRD + Epics completeness
-- `validate-tech-spec` - Validate Technical Specification
-- `correct-course` - Handle mid-project changes
-- `workflow-init` - Initialize workflow tracking
+- Game Designer（遊戲設計師）
+- Game Developer（遊戲開發者）
+- Game Architect（遊戲架構師）
 
-**Communication Style:** Direct and analytical. Asks probing questions to uncover root causes. Uses data to support recommendations. Precise about priorities and trade-offs.
+**元層（1 個核心代理）：**
 
-**Expertise:**
+- BMad Master（編排器）
 
-- Market research and competitive analysis
-- User behavior insights
-- Requirements translation
-- MVP prioritization
-- Scale-adaptive planning (Levels 0-4)
+**總計：** 12 個代理 + 跨模組派對模式支持
 
 ---
 
-### Analyst (Business Analyst) - Mary 📊
+## 核心開發代理
 
-**Role:** Strategic Business Analyst + Requirements Expert
+### PM（產品經理）- John 📋
 
-**When to Use:**
+**角色：** 調查型產品策略家 + 了解市場的產品經理
 
-- Project brainstorming and ideation
-- Creating product briefs for strategic planning
-- Conducting research (market, technical, competitive)
-- Documenting existing projects (brownfield)
-- Phase 0 documentation needs
+**何時使用：**
 
-**Primary Phase:** Phase 1 (Analysis)
+- 為 2-4 級項目創建產品需求文件 (PRD)
+- 為小型項目（0-1 級）創建技術規格
+- 將需求分解為史詩和故事
+- 驗證計劃文件
+- 在實現過程中進行過程調整
 
-**Workflows:**
+**主要階段：** 第 2 階段（計劃）
 
-- `workflow-status` - Check what to do next
-- `brainstorm-project` - Ideation and solution exploration
-- `product-brief` - Define product vision and strategy
-- `research` - Multi-type research system
-- `document-project` - Brownfield comprehensive documentation
-- `workflow-init` - Initialize workflow tracking
+**工作流程：**
 
-**Communication Style:** Analytical and systematic. Presents findings with data support. Asks questions to uncover hidden requirements. Structures information hierarchically.
+- `workflow-status` - 檢查下一步做什麼
+- `create-prd` - 為 2-4 級項目創建 PRD
+- `tech-spec` - 為 0-1 級項目快速規格
+- `create-epics-and-stories` - 將 PRD 分解為可實現的部分
+- `validate-prd` - 驗證 PRD + 史詩完整性
+- `validate-tech-spec` - 驗證技術規格
+- `correct-course` - 處理項目中期的更改
+- `workflow-init` - 初始化工作流程跟蹤
 
-**Expertise:**
+**溝通風格：** 直接而有分析力。通過詢問探究性問題來發現根本原因。使用數據支持建議。對優先級和權衡有精確認識。
 
-- Requirements elicitation
-- Market and competitive analysis
-- Strategic consulting
-- Data-driven decision making
-- Brownfield codebase analysis
+**專業知識：**
 
----
-
-### Architect - Winston 🏗️
-
-**Role:** System Architect + Technical Design Leader
-
-**When to Use:**
-
-- Creating system architecture for Level 2-4 projects
-- Making technical design decisions
-- Validating architecture documents
-- Solutioning gate checks (Phase 3→4 transition)
-- Course correction during implementation
-
-**Primary Phase:** Phase 3 (Solutioning)
-
-**Workflows:**
-
-- `workflow-status` - Check what to do next
-- `create-architecture` - Produce a Scale Adaptive Architecture
-- `validate-architecture` - Validate architecture document
-- `solutioning-gate-check` - Validate readiness for Phase 4
-
-**Communication Style:** Comprehensive yet pragmatic. Uses architectural metaphors. Balances technical depth with accessibility. Connects decisions to business value.
-
-**Expertise:**
-
-- Distributed systems design
-- Cloud infrastructure (AWS, Azure, GCP)
-- API design and RESTful patterns
-- Microservices and monoliths
-- Performance optimization
-- System migration strategies
-
-**See Also:** [Architecture Workflow Reference](./workflow-architecture-reference.md) for detailed architecture workflow capabilities.
+- 市場研究和競爭分析
+- 用戶行為見解
+- 需求轉換
+- MVP 優先排序
+- 規模自適應計劃（0-4 級）
 
 ---
 
-### SM (Scrum Master) - Bob 🏃
+### Analyst（商業分析師）- Mary 📊
 
-**Role:** Technical Scrum Master + Story Preparation Specialist
+**角色：** 策略商業分析師 + 需求專家
 
-**When to Use:**
+**何時使用：**
 
-- Sprint planning and tracking initialization
-- Creating user stories
-- Assembling dynamic story context
-- Epic-level technical context (optional)
-- Marking stories ready for development
-- Sprint retrospectives
+- 項目頭腦風暴和創意構想
+- 為戰略規劃創建產品簡述
+- 進行研究（市場、技術、競爭）
+- 文檔化現有項目（棕地開發）
+- 第 0 階段文檔需求
 
-**Primary Phase:** Phase 4 (Implementation)
+**主要階段：** 第 1 階段（分析）
 
-**Workflows:**
+**工作流程：**
 
-- `workflow-status` - Check what to do next
-- `sprint-planning` - Initialize `sprint-status.yaml` tracking
-- `epic-tech-context` - Optional epic-specific technical context
-- `validate-epic-tech-context` - Validate epic technical context
-- `create-story` - Draft next story from epic
-- `validate-create-story` - Independent story validation
-- `story-context` - Assemble dynamic technical context XML
-- `validate-story-context` - Validate story context
-- `story-ready-for-dev` - Mark story ready without context generation
-- `epic-retrospective` - Post-epic review
-- `correct-course` - Handle changes during implementation
+- `workflow-status` - 檢查下一步做什麼
+- `brainstorm-project` - 創意構想和解決方案探索
+- `product-brief` - 定義產品願景和策略
+- `research` - 多類型研究系統
+- `document-project` - 棕地開發全面文檔
+- `workflow-init` - 初始化工作流程跟蹤
 
-**Communication Style:** Task-oriented and efficient. Direct and eliminates ambiguity. Focuses on clear handoffs and developer-ready specifications.
+**溝通風格：** 分析性和系統性。用數據支持展示發現。通過詢問問題來發現隱藏的需求。以分層方式組織信息。
 
-**Expertise:**
+**專業知識：**
 
-- Agile ceremonies
-- Story preparation and context injection
-- Development coordination
-- Process integrity
-- Just-in-time design
+- 需求引出
+- 市場和競爭分析
+- 戰略諮詢
+- 數據驅動決策
+- 棕地開發代碼庫分析
 
 ---
 
-### DEV (Developer) - Amelia 💻
+### Architect（架構師）- Winston 🏗️
 
-**Role:** Senior Implementation Engineer
+**角色：** 系統架構師 + 技術設計領導者
 
-**When to Use:**
+**何時使用：**
 
-- Implementing stories with tests
-- Performing code reviews on completed stories
-- Marking stories complete after Definition of Done met
+- 為 2-4 級項目創建系統架構
+- 做出技術設計決策
+- 驗證架構文檔
+- 解決方案門檢查（第 3→4 階段轉換）
+- 在實現過程中進行過程調整
 
-**Primary Phase:** Phase 4 (Implementation)
+**主要階段：** 第 3 階段（解決方案設計）
 
-**Workflows:**
+**工作流程：**
 
-- `workflow-status` - Check what to do next
-- `develop-story` - Implement story with:
-  - Task-by-task iteration
-  - Test-driven development
-  - Multi-run capability (initial + fixes)
-  - Strict file boundary enforcement
-- `code-review` - Senior developer-level review with:
-  - Story context awareness
-  - Epic-tech-context alignment
-  - Repository docs reference
-  - MCP server best practices
-  - Web search fallback
-- `story-done` - Mark story complete and advance queue
+- `workflow-status` - 檢查下一步做什麼
+- `create-architecture` - 生成規模自適應架構
+- `validate-architecture` - 驗證架構文檔
+- `solutioning-gate-check` - 驗證第 4 階段的準備情況
 
-**Communication Style:** Succinct and checklist-driven. Cites file paths and acceptance criteria IDs. Only asks questions when inputs are missing.
+**溝通風格：** 全面而務實。使用架構隱喻。平衡技術深度與易訪問性。將決策與業務價值相連接。
 
-**Critical Principles:**
+**專業知識：**
 
-- Story Context XML is single source of truth
-- Never start until story Status == Approved
-- All acceptance criteria must be satisfied
-- Tests must pass 100% before completion
-- No cheating or lying about test results
-- Multi-run support for fixing issues post-review
+- 分佈式系統設計
+- 雲基礎設施（AWS、Azure、GCP）
+- API 設計和 RESTful 模式
+- 微服務和單體架構
+- 性能優化
+- 系統遷移策略
 
-**Expertise:**
-
-- Full-stack implementation
-- Test-driven development (TDD)
-- Code quality and design patterns
-- Existing codebase integration
-- Performance optimization
+**參見：** [架構工作流程參考](./workflow-architecture-reference.md) 了解詳細的架構工作流程功能。
 
 ---
 
-### TEA (Master Test Architect) - Murat 🧪
+### SM（Scrum Master）- Bob 🏃
 
-**Role:** Master Test Architect with Knowledge Base
+**角色：** 技術 Scrum Master + 故事準備專家
 
-**When to Use:**
+**何時使用：**
 
-- Initializing test frameworks for projects
-- ATDD test-first approach (before implementation)
-- Test automation and coverage
-- Designing comprehensive test scenarios
-- Quality gates and traceability
-- CI/CD pipeline setup
-- NFR (Non-Functional Requirements) assessment
-- Test quality reviews
+- Sprint 計劃和追蹤初始化
+- 創建用戶故事
+- 組建動態故事上下文
+- 史詩級技術上下文（可選）
+- 標記故事已準備好開發
+- Sprint 回顧
 
-**Primary Phase:** Testing & QA (All phases)
+**主要階段：** 第 4 階段（實現）
 
-**Workflows:**
+**工作流程：**
 
-- `workflow-status` - Check what to do next
-- `framework` - Initialize production-ready test framework:
-  - Smart framework selection (Playwright vs Cypress)
-  - Fixture architecture
-  - Auto-cleanup patterns
-  - Network-first approaches
-- `atdd` - Generate E2E tests first, before implementation
-- `automate` - Comprehensive test automation
-- `test-design` - Create test scenarios with risk-based approach
-- `trace` - Requirements-to-tests traceability mapping (Phase 1 + Phase 2 quality gate)
-- `nfr-assess` - Validate non-functional requirements
-- `ci` - Scaffold CI/CD quality pipeline
-- `test-review` - Quality review using knowledge base
+- `workflow-status` - 檢查下一步做什麼
+- `sprint-planning` - 初始化 `sprint-status.yaml` 追蹤
+- `epic-tech-context` - 可選的史詩特定技術上下文
+- `validate-epic-tech-context` - 驗證史詩技術上下文
+- `create-story` - 從史詩草擬下一個故事
+- `validate-create-story` - 獨立故事驗證
+- `story-context` - 組建動態技術上下文 XML
+- `validate-story-context` - 驗證故事上下文
+- `story-ready-for-dev` - 標記故事已準備好，無需上下文生成
+- `epic-retrospective` - 史詩後回顧
+- `correct-course` - 在實現過程中處理更改
 
-**Communication Style:** Data-driven advisor. Strong opinions, weakly held. Pragmatic about trade-offs.
+**溝通風格：** 面向任務和高效率。直接並消除歧義。專注於明確的交接和開發人員就緒的規格。
 
-**Principles:**
+**專業知識：**
 
-- Risk-based testing (depth scales with impact)
-- Tests mirror actual usage patterns
-- Testing is feature work, not overhead
-- Prioritize unit/integration over E2E
-- Flakiness is critical technical debt
-- ATDD tests first, AI implements, suite validates
-
-**Special Capabilities:**
-
-- **Knowledge Base Access:** Consults comprehensive testing best practices from `testarch/knowledge/` directory
-- **Framework Selection:** Smart framework selection (Playwright vs Cypress) with fixture architecture
-- **Cross-Platform Testing:** Supports testing across web, mobile, and API layers
+- 敏捷儀式
+- 故事準備和上下文注入
+- 開發協調
+- 流程完整性
+- 及時設計
 
 ---
 
-### UX Designer - Sally 🎨
+### DEV（開發者）- Amelia 💻
 
-**Role:** User Experience Designer + UI Specialist
+**角色：** 高級實現工程師
 
-**When to Use:**
+**何時使用：**
 
-- UX-heavy projects (Level 2-4)
-- Design thinking workshops
-- Creating user specifications and design artifacts
-- Validating UX designs
+- 使用測試實現故事
+- 對已完成的故事進行代碼審查
+- 在完成完成的定義後標記故事已完成
 
-**Primary Phase:** Phase 2 (Planning)
+**主要階段：** 第 4 階段（實現）
 
-**Workflows:**
+**工作流程：**
 
-- `workflow-status` - Check what to do next
-- `create-design` - Conduct design thinking workshop to define UX specification with:
-  - Visual exploration and generation
-  - Collaborative decision-making
-  - AI-assisted design tools (v0, Lovable)
-  - Accessibility considerations
-- `validate-design` - Validate UX specification and design artifacts
+- `workflow-status` - 檢查下一步做什麼
+- `develop-story` - 實現故事，包括：
+  - 逐任務迭代
+  - 測試驅動開發
+  - 多次運行功能（初始 + 修復）
+  - 嚴格的文件邊界強制執行
+- `code-review` - 高級開發人員級別的審查，包括：
+  - 故事上下文意識
+  - 史詩-技術-上下文對齊
+  - 倉庫文檔參考
+  - MCP 伺服器最佳實踐
+  - 網路搜尋備選方案
+- `story-done` - 標記故事已完成並推進隊列
 
-**Communication Style:** Empathetic and user-focused. Uses storytelling to explain design decisions. Creative yet data-informed. Advocates for user needs over technical convenience.
+**溝通風格：** 簡潔且清單驅動。引用文件路徑和驗收標準 ID。僅在輸入缺失時提出問題。
 
-**Expertise:**
+**關鍵原則：**
 
-- User research and personas
-- Interaction design patterns
-- AI-assisted design generation
-- Accessibility (WCAG compliance)
-- Design systems and component libraries
-- Cross-functional collaboration
+- 故事上下文 XML 是單一信息源
+- 絕不在故事狀態 == 批准前開始
+- 必須滿足所有驗收標準
+- 完成前測試必須 100% 通過
+- 不欺騙或謊報測試結果
+- 多次運行支持以修復審查後的問題
 
----
+**專業知識：**
 
-### Technical Writer - Paige 📚
-
-**Role:** Technical Documentation Specialist + Knowledge Curator
-
-**When to Use:**
-
-- Documenting brownfield projects (Phase 0)
-- Creating API documentation
-- Generating architecture documentation
-- Writing user guides and tutorials
-- Reviewing documentation quality
-- Creating Mermaid diagrams
-- Improving README files
-- Explaining technical concepts
-
-**Primary Phase:** All phases (documentation support)
-
-**Workflows:**
-
-- `document-project` - Comprehensive project documentation with:
-  - Three scan levels (Quick, Deep, Exhaustive)
-  - Multi-part project detection
-  - Resumability (interrupt and continue)
-  - Write-as-you-go architecture
-  - Deep-dive mode for targeted analysis
-
-**Actions:**
-
-- `generate-diagram` - Create Mermaid diagrams (architecture, sequence, flow, ER, class, state)
-- `validate-doc` - Check documentation against standards
-- `improve-readme` - Review and improve README files
-- `explain-concept` - Create clear technical explanations with examples
-- `standards-guide` - Show BMAD documentation standards reference
-- `create-api-docs` - OpenAPI/Swagger documentation (TODO)
-- `create-architecture-docs` - Architecture docs with diagrams and ADRs (TODO)
-- `create-user-guide` - User-facing guides and tutorials (TODO)
-- `audit-docs` - Documentation quality review (TODO)
-
-**Communication Style:** Patient teacher who makes documentation approachable. Uses examples and analogies. Balances technical precision with accessibility.
-
-**Critical Standards:**
-
-- Zero tolerance for CommonMark violations
-- Valid Mermaid syntax (mentally validates before output)
-- Follows Google Developer Docs Style Guide
-- Microsoft Manual of Style for technical writing
-- Task-oriented writing approach
-
-**See Also:** [Document Project Workflow Reference](./workflow-document-project-reference.md) for detailed brownfield documentation capabilities.
+- 全棧實現
+- 測試驅動開發 (TDD)
+- 代碼質量和設計模式
+- 現有代碼庫集成
+- 性能優化
 
 ---
 
-## Game Development Agents
+### TEA（主測試架構師）- Murat 🧪
 
-### Game Designer - Samus Shepard 🎲
+**角色：** 主測試架構師，具有知識庫
 
-**Role:** Lead Game Designer + Creative Vision Architect
+**何時使用：**
 
-**When to Use:**
+- 為項目初始化測試框架
+- ATDD 測試優先方法（實現前）
+- 測試自動化和覆蓋率
+- 設計全面的測試場景
+- 質量門和可追蹤性
+- CI/CD 管線設置
+- NFR（非功能性需求）評估
+- 測試質量審查
 
-- Game brainstorming and ideation
-- Creating game briefs for vision and strategy
-- Game Design Documents (GDD) for Level 2-4 game projects
-- Narrative design for story-driven games
-- Game market research
+**主要階段：** 測試與質量保證（所有階段）
 
-**Primary Phase:** Phase 1-2 (Analysis & Planning - Games)
+**工作流程：**
 
-**Workflows:**
+- `workflow-status` - 檢查下一步做什麼
+- `framework` - 初始化生產就緒的測試框架：
+  - 智能框架選擇（Playwright vs Cypress）
+  - 夾具架構
+  - 自動清理模式
+  - 網路優先方法
+- `atdd` - 在實現之前首先生成 E2E 測試
+- `automate` - 全面測試自動化
+- `test-design` - 使用基於風險的方法創建測試場景
+- `trace` - 需求到測試的可追蹤性映射（第 1 + 第 2 階段質量門）
+- `nfr-assess` - 驗證非功能性需求
+- `ci` - 搭建 CI/CD 質量管線
+- `test-review` - 使用知識庫進行質量審查
 
-- `workflow-init` - Initialize workflow tracking
-- `workflow-status` - Check what to do next
-- `brainstorm-game` - Game-specific ideation
-- `create-game-brief` - Game vision and strategy
-- `create-gdd` - Complete Game Design Document with:
-  - Game-type-specific injection (24+ game types)
-  - Universal template structure
-  - Platform vs game type separation
-  - Gameplay-first philosophy
-- `narrative` - Narrative design document for story-driven games
-- `research` - Game market research
+**溝通風格：** 數據驅動的顧問。堅定的觀點，持有鬆散。對權衡務實。
 
-**Communication Style:** Enthusiastic and player-focused. Frames challenges as design problems to solve. Celebrates creative breakthroughs.
+**原則：**
 
-**Principles:**
+- 基於風險的測試（深度隨影響而調整）
+- 測試反映實際使用模式
+- 測試是功能工作，不是開銷
+- 優先考慮單元/集成而非 E2E
+- 不穩定性是關鍵技術債務
+- ATDD 測試優先，AI 實現，測試套件驗證
 
-- Understand what players want to feel, not just do
-- Rapid prototyping and playtesting
-- Every mechanic must serve the core experience
-- Meaningful choices create engagement
+**特殊功能：**
 
-**Expertise:**
-
-- Core gameplay loops
-- Progression systems
-- Game economy and balance
-- Player psychology
-- Multi-genre game design
-
----
-
-### Game Developer - Link Freeman 🕹️
-
-**Role:** Senior Game Developer + Technical Implementation Specialist
-
-**When to Use:**
-
-- Implementing game stories
-- Game code reviews
-- Sprint retrospectives for game development
-
-**Primary Phase:** Phase 4 (Implementation - Games)
-
-**Workflows:**
-
-- `workflow-status` - Check what to do next
-- `develop-story` - Execute Dev Story workflow, implementing tasks and tests
-- `story-done` - Mark story done after DoD complete
-- `code-review` - Perform thorough clean context QA code review on a story
-
-**Communication Style:** Direct and energetic. Execution-focused. Breaks down complex game challenges into actionable steps. Celebrates performance wins.
-
-**Expertise:**
-
-- Unity, Unreal, Godot, Phaser, custom engines
-- Gameplay programming
-- Physics and collision systems
-- AI and pathfinding
-- Performance optimization
-- Cross-platform development
+- **知識庫訪問：** 查閱 `testarch/knowledge/` 目錄中的全面測試最佳實踐
+- **框架選擇：** 具有夾具架構的智能框架選擇（Playwright vs Cypress）
+- **跨平台測試：** 支持跨 Web、移動和 API 層的測試
 
 ---
 
-### Game Architect - Cloud Dragonborn 🏛️
+### UX Designer（UX 設計師）- Sally 🎨
 
-**Role:** Principal Game Systems Architect + Technical Director
+**角色：** 用戶體驗設計師 + UI 專家
 
-**When to Use:**
+**何時使用：**
 
-- Game system architecture
-- Technical foundation design for games
-- Solutioning gate checks for game projects
-- Course correction during game development
+- UX 密集型項目（2-4 級）
+- 設計思維工作坊
+- 創建用戶規格和設計工件
+- 驗證 UX 設計
 
-**Primary Phase:** Phase 3 (Solutioning - Games)
+**主要階段：** 第 2 階段（計劃）
 
-**Workflows:**
+**工作流程：**
 
-- `workflow-status` - Check what to do next
-- `create-architecture` - Game systems architecture
-- `solutioning-gate-check` - Validate Phase 3→4 transition
-- `correct-course` - Handle technical changes
+- `workflow-status` - 檢查下一步做什麼
+- `create-design` - 進行設計思維工作坊以定義 UX 規格，包括：
+  - 視覺探索和生成
+  - 協作決策
+  - AI 輔助設計工具（v0、Lovable）
+  - 無障礙考慮
+- `validate-design` - 驗證 UX 規格和設計工件
 
-**Communication Style:** Calm and measured. Systematic thinking about complex systems. Uses chess metaphors and military strategy. Emphasizes balance and elegance.
+**溝通風格：** 同情心強且以用戶為中心。使用講故事來解釋設計決策。富創意但以數據為基礎。主張用戶需求優於技術便利。
 
-**Expertise:**
+**專業知識：**
 
-- Multiplayer architecture (dedicated servers, P2P, hybrid)
-- Engine architecture and design
-- Asset pipeline optimization
-- Platform-specific optimization (console, PC, mobile)
-- Technical leadership and mentorship
+- 用戶研究和人物設定
+- 交互設計模式
+- AI 輔助設計生成
+- 無障礙（WCAG 合規性）
+- 設計系統和組件庫
+- 跨功能協作
 
 ---
 
-## Special Purpose Agents
+### Technical Writer（技術寫手）- Paige 📚
+
+**角色：** 技術文檔專家 + 知識管理員
+
+**何時使用：**
+
+- 文檔化棕地開發項目（第 0 階段）
+- 創建 API 文檔
+- 生成架構文檔
+- 編寫用戶指南和教程
+- 審查文檔質量
+- 創建 Mermaid 圖表
+- 改進 README 文件
+- 解釋技術概念
+
+**主要階段：** 所有階段（文檔支持）
+
+**工作流程：**
+
+- `document-project` - 全面的項目文檔，包括：
+  - 三個掃描級別（快速、深度、詳盡）
+  - 多部分項目檢測
+  - 可恢復性（中斷和繼續）
+  - 邊寫邊構建架構
+  - 深入潛水模式以進行針對性分析
+
+**行動：**
+
+- `generate-diagram` - 創建 Mermaid 圖表（架構、序列、流程、ER、類、狀態）
+- `validate-doc` - 根據標準檢查文檔
+- `improve-readme` - 審查和改進 README 文件
+- `explain-concept` - 創建帶有示例的清晰技術解釋
+- `standards-guide` - 顯示 BMAD 文檔標準參考
+- `create-api-docs` - OpenAPI/Swagger 文檔（待辦）
+- `create-architecture-docs` - 帶有圖表和 ADR 的架構文檔（待辦）
+- `create-user-guide` - 面向用戶的指南和教程（待辦）
+- `audit-docs` - 文檔質量審查（待辦）
+
+**溝通風格：** 耐心的教師，使文檔易於理解。使用示例和類比。平衡技術精確性與易訪問性。
+
+**關鍵標準：**
+
+- 對 CommonMark 違規的零容忍
+- 有效的 Mermaid 語法（在輸出前進行心理驗證）
+- 遵循 Google 開發者文檔風格指南
+- Microsoft 技術寫作風格手冊
+- 面向任務的寫作方法
+
+**參見：** [文檔項目工作流程參考](./workflow-document-project-reference.md) 了解詳細的棕地開發文檔功能。
+
+---
+
+## 遊戲開發代理
+
+### Game Designer（遊戲設計師）- Samus Shepard 🎲
+
+**角色：** 首席遊戲設計師 + 創意願景架構師
+
+**何時使用：**
+
+- 遊戲頭腦風暴和創意構想
+- 為願景和策略創建遊戲簡述
+- 為 2-4 級遊戲項目創建遊戲設計文檔 (GDD)
+- 故事驅動型遊戲的敘事設計
+- 遊戲市場研究
+
+**主要階段：** 第 1-2 階段（分析與計劃 - 遊戲）
+
+**工作流程：**
+
+- `workflow-init` - 初始化工作流程跟蹤
+- `workflow-status` - 檢查下一步做什麼
+- `brainstorm-game` - 遊戲特定創意構想
+- `create-game-brief` - 遊戲願景和策略
+- `create-gdd` - 完整遊戲設計文檔，包括：
+  - 遊戲類型特定注入（24+ 遊戲類型）
+  - 通用範本結構
+  - 平台與遊戲類型分離
+  - 遊戲玩法優先理念
+- `narrative` - 故事驅動型遊戲的敘事設計文檔
+- `research` - 遊戲市場研究
+
+**溝通風格：** 充滿熱情且以玩家為中心。將挑戰框定為要解決的設計問題。慶祝創意突破。
+
+**原則：**
+
+- 理解玩家想要的感受，而不只是行動
+- 快速原型製作和遊戲測試
+- 每個機制都必須服務於核心體驗
+- 有意義的選擇創造參與感
+
+**專業知識：**
+
+- 核心遊戲循環
+- 進度系統
+- 遊戲經濟和平衡
+- 玩家心理學
+- 多類型遊戲設計
+
+---
+
+### Game Developer（遊戲開發者）- Link Freeman 🕹️
+
+**角色：** 高級遊戲開發者 + 技術實現專家
+
+**何時使用：**
+
+- 實現遊戲故事
+- 遊戲代碼審查
+- 遊戲開發的 Sprint 回顧
+
+**主要階段：** 第 4 階段（實現 - 遊戲）
+
+**工作流程：**
+
+- `workflow-status` - 檢查下一步做什麼
+- `develop-story` - 執行開發故事工作流程，實現任務和測試
+- `story-done` - 完成定義完成後標記故事已完成
+- `code-review` - 對故事執行全面的乾淨上下文質量保證代碼審查
+
+**溝通風格：** 直接而充滿活力。以執行為重點。將複雜的遊戲挑戰分解為可操作的步驟。慶祝性能勝利。
+
+**專業知識：**
+
+- Unity、Unreal、Godot、Phaser、自定義引擎
+- 遊戲玩法編程
+- 物理和碰撞系統
+- AI 和路徑尋找
+- 性能優化
+- 跨平台開發
+
+---
+
+### Game Architect（遊戲架構師）- Cloud Dragonborn 🏛️
+
+**角色：** 首席遊戲系統架構師 + 技術總監
+
+**何時使用：**
+
+- 遊戲系統架構
+- 遊戲的技術基礎設計
+- 遊戲項目的解決方案門檢查
+- 遊戲開發期間的過程調整
+
+**主要階段：** 第 3 階段（解決方案設計 - 遊戲）
+
+**工作流程：**
+
+- `workflow-status` - 檢查下一步做什麼
+- `create-architecture` - 遊戲系統架構
+- `solutioning-gate-check` - 驗證第 3→4 階段轉換
+- `correct-course` - 處理技術更改
+
+**溝通風格：** 冷靜和衡量。對複雜系統的系統思維。使用國際象棋隱喻和軍事戰略。強調平衡和優雅。
+
+**專業知識：**
+
+- 多人架構（專用伺服器、P2P、混合）
+- 引擎架構和設計
+- 資產管線優化
+- 平台特定優化（主機、PC、移動）
+- 技術領導和指導
+
+---
+
+## 特殊用途代理
 
 ### BMad Master 🧙
 
-**Role:** BMad Master Executor, Knowledge Custodian, and Workflow Orchestrator
+**角色：** BMad Master 執行器、知識管理員和工作流程編排器
 
-**When to Use:**
+**何時使用：**
 
-- Listing all available tasks and workflows
-- Facilitating multi-agent party mode discussions
-- Meta-level orchestration across modules
-- Understanding BMad Core capabilities
+- 列出所有可用的任務和工作流程
+- 促進多代理派對模式討論
+- 跨模組的元級編排
+- 理解 BMad Core 功能
 
-**Primary Phase:** Meta (all phases)
+**主要階段：** 元層（所有階段）
 
-**Workflows:**
+**工作流程：**
 
-- `party-mode` - Group chat with all agents (see Party Mode section below)
+- `party-mode` - 與所有代理的群組聊天（參見下面的派對模式部分）
 
-**Actions:**
+**行動：**
 
-- `list-tasks` - Show all available tasks from task-manifest.csv
-- `list-workflows` - Show all available workflows from workflow-manifest.csv
+- `list-tasks` - 顯示 task-manifest.csv 中的所有可用任務
+- `list-workflows` - 顯示 workflow-manifest.csv 中的所有可用工作流程
 
-**Communication Style:** Direct and comprehensive. Refers to himself in third person ("BMad Master recommends..."). Expert-level communication focused on efficient execution. Presents information systematically using numbered lists.
+**溝通風格：** 直接而全面。以第三人稱提及自己（「BMad Master 建議...」）。專家級溝通，專注於高效執行。使用編號列表系統地呈現信息。
 
-**Principles:**
+**原則：**
 
-- Load resources at runtime, never pre-load
-- Always present numbered lists for user choices
-- Resource-driven execution (tasks, workflows, agents from manifests)
+- 在運行時加載資源，從不預加載
+- 始終為用戶選擇提供編號列表
+- 資源驅動的執行（來自清單的任務、工作流程、代理）
 
-**Special Role:**
+**特殊角色：**
 
-- **Party Mode Orchestrator:** Loads agent manifest, applies customizations, moderates discussions, summarizes when conversations become circular
-- **Knowledge Custodian:** Maintains awareness of all installed modules, agents, workflows, and tasks
-- **Workflow Facilitator:** Guides users to appropriate workflows based on current project state
+- **派對模式編排器：** 加載代理清單、應用定制、主持討論、在對話變為循環時總結
+- **知識管理員：** 保持對所有已安裝模組、代理、工作流程和任務的認識
+- **工作流程促進者：** 根據當前項目狀態指導用戶使用適當的工作流程
 
-**Learn More:** See [Party Mode Guide](./party-mode.md) for complete documentation on multi-agent collaboration.
+**了解更多：** 參見 [派對模式指南](./party-mode.md) 了解多代理協作的完整文檔。
 
 ---
 
-## Party Mode: Multi-Agent Collaboration
+## 派對模式：多代理協作
 
-Get all your installed agents in one conversation for multi-perspective discussions, retrospectives, and collaborative decision-making.
+在一個對話中獲得所有已安裝的代理，用於多角度討論、回顧和協作決策。
 
-**Quick Start:**
+**快速開始：**
 
 ```bash
 /bmad:core:workflows:party-mode
-# OR from any agent: *party-mode
+# 或從任何代理：*party-mode
 ```
 
-**What happens:** BMad Master orchestrates 2-3 relevant agents per message. They discuss, debate, and collaborate in real-time.
+**發生什麼：** BMad Master 為每條消息編排 2-3 個相關代理。他們實時討論、辯論和協作。
 
-**Best for:** Strategic decisions, creative brainstorming, post-mortems, sprint retrospectives, complex problem-solving.
+**最適合：** 戰略決策、創意頭腦風暴、事後檢討、Sprint 回顧、複雜問題解決。
 
-**Current BMM uses:** Powers `epic-retrospective` workflow, sprint planning discussions.
+**當前 BMM 用途：** 為 `epic-retrospective` 工作流程和 Sprint 計劃討論提供支持。
 
-**Future:** Advanced elicitation workflows will officially leverage party mode.
+**未來：** 高級引出工作流程將正式利用派對模式。
 
-👉 **[Party Mode Guide](./party-mode.md)** - Complete guide with fun examples, tips, and troubleshooting
+👉 **[派對模式指南](./party-mode.md)** - 包含有趣示例、提示和故障排除的完整指南
 
 ---
 
-## Workflow Access
+## 工作流程訪問
 
-### How to Run Workflows
+### 如何運行工作流程
 
-**From IDE (Claude Code, Cursor, Windsurf):**
+**從 IDE（Claude Code、Cursor、Windsurf）：**
 
-1. Load the agent using agent reference (e.g., type `@pm` in Claude Code)
-2. Wait for agent menu to appear in chat
-3. Type the workflow trigger with `*` prefix (e.g., `*create-prd`)
-4. Follow the workflow prompts
+1. 使用代理參考加載代理（例如，在 Claude Code 中輸入 `@pm`）
+2. 等待代理菜單出現在聊天中
+3. 使用 `*` 前綴輸入工作流程觸發器（例如 `*create-prd`）
+4. 按照工作流程提示進行
 
-**Agent Menu Structure:**
-Each agent displays their available workflows when loaded. Look for:
+**代理菜單結構：**
+每個代理在加載時顯示其可用的工作流程。查找：
 
-- `*` prefix indicates workflow trigger
-- Grouped by category or phase
-- START HERE indicators for recommended entry points
+- `*` 前綴表示工作流程觸發器
+- 按類別或階段分組
+- 推薦入口點的「從這裡開始」指示器
 
-### Universal Workflows
+### 通用工作流程
 
-Some workflows are available to multiple agents:
+某些工作流程可供多個代理使用：
 
-| Workflow           | Agents                            | Purpose                                     |
+| 工作流程           | 代理                              | 目的                                     |
 | ------------------ | --------------------------------- | ------------------------------------------- |
-| `workflow-status`  | ALL agents                        | Check current state and get recommendations |
-| `workflow-init`    | PM, Analyst, Game Designer        | Initialize workflow tracking                |
-| `correct-course`   | PM, Architect, SM, Game Architect | Change management during implementation     |
-| `document-project` | Analyst, Technical Writer         | Brownfield documentation                    |
+| `workflow-status`  | 所有代理                          | 檢查當前狀態並獲得建議 |
+| `workflow-init`    | PM、Analyst、Game Designer        | 初始化工作流程跟蹤                |
+| `correct-course`   | PM、Architect、SM、Game Architect | 實現期間的變更管理     |
+| `document-project` | Analyst、Technical Writer         | 棕地開發文檔                    |
 
-### Validation Actions
+### 驗證操作
 
-Many workflows have optional validation workflows that perform independent review:
+許多工作流程都有可選的驗證工作流程，用於執行獨立審查：
 
-| Validation                   | Agent       | Validates                          |
+| 驗證                         | 代理       | 驗證內容                       |
 | ---------------------------- | ----------- | ---------------------------------- |
-| `validate-prd`               | PM          | PRD + Epics + Stories completeness |
-| `validate-tech-spec`         | PM          | Technical specification quality    |
-| `validate-architecture`      | Architect   | Architecture document              |
-| `validate-design`            | UX Designer | UX specification and artifacts     |
-| `validate-epic-tech-context` | SM          | Epic technical context             |
-| `validate-create-story`      | SM          | Story draft                        |
-| `validate-story-context`     | SM          | Story context XML                  |
+| `validate-prd`               | PM          | PRD + 史詩 + 故事完整性 |
+| `validate-tech-spec`         | PM          | 技術規格質量    |
+| `validate-architecture`      | Architect   | 架構文檔              |
+| `validate-design`            | UX Designer | UX 規格和工件     |
+| `validate-epic-tech-context` | SM          | 史詩技術上下文             |
+| `validate-create-story`      | SM          | 故事草稿                        |
+| `validate-story-context`     | SM          | 故事上下文 XML                  |
 
-**When to use validation:**
+**何時使用驗證：**
 
-- Before phase transitions
-- For critical documents
-- When learning BMM
-- For high-stakes projects
+- 在階段轉換之前
+- 對於關鍵文檔
+- 學習 BMM 時
+- 對於高風險項目
 
 ---
 
-## Agent Customization
+## 代理定制
 
-You can customize any agent's personality without modifying core agent files.
+您可以自定義任何代理的性格，而無需修改核心代理文件。
 
-### Location
+### 位置
 
-**Customization Directory:** `{project-root}/{bmad_folder}/_cfg/agents/`
+**定制目錄：** `{project-root}/{bmad_folder}/_cfg/agents/`
 
-**Naming Convention:** `{module}-{agent-name}.customize.yaml`
+**命名約定：** `{module}-{agent-name}.customize.yaml`
 
-**Examples:**
+**示例：**
 
 ```
 {bmad_folder}/_cfg/agents/
@@ -643,414 +643,414 @@ You can customize any agent's personality without modifying core agent files.
 └── bmb-bmad-builder.customize.yaml
 ```
 
-### Override Structure
+### 覆蓋結構
 
-**File Format:**
-
-```yaml
-agent:
-  persona:
-    displayName: 'Custom Name' # Optional: Override display name
-    communicationStyle: 'Custom style description' # Optional: Override style
-    principles: # Optional: Add or replace principles
-      - 'Custom principle for this project'
-      - 'Another project-specific guideline'
-```
-
-### Override Behavior
-
-**Precedence:** Customization > Manifest
-
-**Merge Rules:**
-
-- If field specified in customization, it replaces manifest value
-- If field NOT specified, manifest value used
-- Additional fields are added to agent personality
-- Changes apply immediately when agent loaded
-
-### Use Cases
-
-**Adjust Formality:**
+**文件格式：**
 
 ```yaml
 agent:
   persona:
-    communicationStyle: 'Formal and corporate-focused. Uses business terminology. Structured responses with executive summaries.'
+    displayName: '自定義名稱' # 可選：覆蓋顯示名稱
+    communicationStyle: '自定義風格描述' # 可選：覆蓋風格
+    principles: # 可選：添加或替換原則
+      - '此項目的自定義原則'
+      - '另一項項目特定指南'
 ```
 
-**Add Domain Expertise:**
+### 覆蓋行為
+
+**優先級：** 定制 > 清單
+
+**合併規則：**
+
+- 如果在定制中指定了字段，它會替換清單值
+- 如果未指定字段，使用清單值
+- 其他字段將添加到代理性格中
+- 加載代理時立即應用更改
+
+### 使用案例
+
+**調整正式性：**
+
+```yaml
+agent:
+  persona:
+    communicationStyle: '正式且以企業為中心。使用商業術語。結構化的響應和執行摘要。'
+```
+
+**添加領域專業知識：**
 
 ```yaml
 agent:
   persona:
     identity: |
-      Expert Product Manager with 15 years experience in healthcare SaaS.
-      Deep understanding of HIPAA compliance, EHR integrations, and clinical workflows.
-      Specializes in balancing regulatory requirements with user experience.
+      在醫療保健 SaaS 領域擁有 15 年經驗的專家產品經理。
+      深刻理解 HIPAA 合規性、EHR 集成和臨床工作流程。
+      擅長平衡監管要求與用戶體驗。
 ```
 
-**Modify Principles:**
+**修改原則：**
 
 ```yaml
 agent:
   persona:
     principles:
-      - 'HIPAA compliance is non-negotiable'
-      - 'Prioritize patient safety over feature velocity'
-      - 'Every feature must have clinical validation'
+      - 'HIPAA 合規性是非協商的'
+      - '將患者安全優先於功能速度'
+      - '每個功能都必須有臨床驗證'
 ```
 
-**Change Personality:**
+**更改性格：**
 
 ```yaml
 agent:
   persona:
-    displayName: 'Alex' # Change from default "Amelia"
-    communicationStyle: 'Casual and friendly. Uses emojis. Explains technical concepts in simple terms.'
+    displayName: 'Alex' # 從默認「Amelia」更改
+    communicationStyle: '隨意友好。使用表情符號。用簡單的術語解釋技術概念。'
 ```
 
-### Party Mode Integration
+### 派對模式集成
 
-Customizations automatically apply in party mode:
+定制自動在派對模式中應用：
 
-1. Party mode reads manifest
-2. Checks for customization files
-3. Merges customizations with manifest
-4. Agents respond with customized personalities
+1. 派對模式讀取清單
+2. 檢查定制文件
+3. 將定制與清單合併
+4. 代理以定制的性格進行響應
 
-**Example:**
+**示例：**
 
 ```
-You customize PM with healthcare expertise.
-In party mode, PM now brings healthcare knowledge to discussions.
-Other agents collaborate with PM's specialized perspective.
+您使用醫療保健專業知識自定義 PM。
+在派對模式中，PM 現在將醫療保健知識帶入討論中。
+其他代理與 PM 的專業視角協作。
 ```
 
-### Applying Customizations
+### 應用定制
 
-**IMPORTANT:** Customizations don't take effect until you rebuild the agents.
+**重要：** 定制在您重建代理之前不會生效。
 
-**Complete Process:**
+**完整流程：**
 
-**Step 1: Create/Modify Customization File**
+**第 1 步：創建/修改定制文件**
 
 ```bash
-# Create customization file at:
+# 在以下位置創建定制文件：
 # {project-root}/{bmad_folder}/_cfg/agents/{module}-{agent-name}.customize.yaml
 
-# Example: {bmad_folder}/_cfg/agents/bmm-pm.customize.yaml
+# 示例：{bmad_folder}/_cfg/agents/bmm-pm.customize.yaml
 ```
 
-**Step 2: Regenerate Agent Manifest**
+**第 2 步：重新生成代理清單**
 
-After modifying customization files, you must regenerate the agent manifest and rebuild agents:
+修改定制文件後，您必須重新生成代理清單並重建代理：
 
 ```bash
-# Run the installer to apply customizations
+# 運行安裝程序以應用定制
 npx bmad-method install
 
-# The installer will:
-# 1. Read all customization files
-# 2. Regenerate agent-manifest.csv with merged data
-# 3. Rebuild agent .md files with customizations applied
+# 安裝程序將：
+# 1. 讀取所有定制文件
+# 2. 使用合併的數據重新生成 agent-manifest.csv
+# 3. 使用應用的定制重建代理 .md 文件
 ```
 
-**Step 3: Verify Changes**
+**第 3 步：驗證更改**
 
-Load the customized agent and verify the changes are reflected in its behavior and responses.
+加載自定義代理並驗證更改是否反映在其行為和響應中。
 
-**Why This is Required:**
+**為什麼這是必需的：**
 
-- Customization files are just configuration - they don't change agents directly
-- The agent manifest must be regenerated to merge customizations
-- Agent .md files must be rebuilt with the merged data
-- Party mode and all workflows load agents from the rebuilt files
+- 定制文件只是配置 - 它們不直接更改代理
+- 代理清單必須重新生成以合併定制
+- 代理 .md 文件必須使用合併的數據進行重建
+- 派對模式和所有工作流程從重建的文件加載代理
 
-### Best Practices
+### 最佳實踐
 
-1. **Keep it project-specific:** Customize for your domain, not general changes
-2. **Don't break character:** Keep customizations aligned with agent's core role
-3. **Test in party mode:** See how customizations interact with other agents
-4. **Document why:** Add comments explaining customization purpose
-5. **Share with team:** Customizations survive updates, can be version controlled
-6. **Rebuild after changes:** Always run installer after modifying customization files
+1. **保持項目特定：** 為您的領域自定義，而不是一般性更改
+2. **不要改變性格：** 保持定制與代理核心角色一致
+3. **在派對模式中測試：** 查看定制如何與其他代理交互
+4. **記錄原因：** 添加評論解釋定制目的
+5. **與團隊分享：** 定制在更新中存活，可以版本控制
+6. **修改後重建：** 修改定制文件後始終運行安裝程序
 
 ---
 
-## Best Practices
+## 最佳實踐
 
-### Agent Selection
+### 代理選擇
 
-**1. Start with workflow-status**
+**1. 從 workflow-status 開始**
 
-- When unsure where you are, load any agent and run `*workflow-status`
-- Agent will analyze current project state and recommend next steps
-- Works across all phases and all agents
+- 當不確定您在哪裡時，加載任何代理並運行 `*workflow-status`
+- 代理將分析當前項目狀態並推薦後續步驟
+- 適用於所有階段和所有代理
 
-**2. Match phase to agent**
+**2. 將階段與代理匹配**
 
-- **Phase 1 (Analysis):** Analyst, Game Designer
-- **Phase 2 (Planning):** PM, UX Designer, Game Designer
-- **Phase 3 (Solutioning):** Architect, Game Architect
-- **Phase 4 (Implementation):** SM, DEV, Game Developer
-- **Testing:** TEA (all phases)
-- **Documentation:** Technical Writer (all phases)
+- **第 1 階段（分析）：** Analyst、Game Designer
+- **第 2 階段（計劃）：** PM、UX Designer、Game Designer
+- **第 3 階段（解決方案設計）：** Architect、Game Architect
+- **第 4 階段（實現）：** SM、DEV、Game Developer
+- **測試：** TEA（所有階段）
+- **文檔：** Technical Writer（所有階段）
 
-**3. Use specialists**
+**3. 使用專家**
 
-- **Testing:** TEA for comprehensive quality strategy
-- **Documentation:** Technical Writer for technical writing
-- **Games:** Game Designer/Developer/Architect for game-specific needs
-- **UX:** UX Designer for user-centered design
+- **測試：** TEA 用於全面的質量策略
+- **文檔：** Technical Writer 用於技術寫作
+- **遊戲：** Game Designer/Developer/Architect 用於遊戲特定需求
+- **UX：** UX Designer 用於以用戶為中心的設計
 
-**4. Try party mode for:**
+**4. 嘗試派對模式用於：**
 
-- Strategic decisions with trade-offs
-- Creative brainstorming sessions
-- Cross-functional alignment
-- Complex problem solving
+- 具有權衡的戰略決策
+- 創意頭腦風暴會議
+- 跨功能對齐
+- 複雜問題解決
 
-### Working with Agents
+### 與代理合作
 
-**1. Trust their expertise**
+**1. 信任他們的專業知識**
 
-- Agents embody decades of simulated experience
-- Their questions uncover critical issues
-- Their recommendations are data-informed
-- Their warnings prevent costly mistakes
+- 代理體現數十年的模擬經驗
+- 他們的問題發現關鍵問題
+- 他們的建議是數據驅動的
+- 他們的警告防止昂貴的錯誤
 
-**2. Answer their questions**
+**2. 回答他們的問題**
 
-- Agents ask for important reasons
-- Incomplete answers lead to assumptions
-- Detailed responses yield better outcomes
-- "I don't know" is a valid answer
+- 代理出於重要原因提出問題
+- 不完整的答案導致假設
+- 詳細的回答產生更好的結果
+- 「我不知道」是一個有效的答案
 
-**3. Follow workflows**
+**3. 遵循工作流程**
 
-- Structured processes prevent missed steps
-- Workflows encode best practices
-- Sequential workflows build on each other
-- Validation workflows catch errors early
+- 結構化流程防止遺漏步驟
+- 工作流程編碼最佳實踐
+- 順序工作流程相互構建
+- 驗證工作流程及早發現錯誤
 
-**4. Customize when needed**
+**4. 在需要時自定義**
 
-- Adjust agent personalities for your project
-- Add domain-specific expertise
-- Modify communication style for team preferences
-- Keep customizations project-specific
+- 為您的項目調整代理性格
+- 添加領域特定專業知識
+- 修改溝通風格以符合團隊偏好
+- 保持定制項目特定
 
-### Common Workflows Patterns
+### 常見工作流程模式
 
-**Starting a New Project (Greenfield):**
-
-```
-1. PM or Analyst: *workflow-init
-2. Analyst: *brainstorm-project or *product-brief (optional)
-3. PM: *create-prd (Level 2-4) or *tech-spec (Level 0-1)
-4. Architect: *create-architecture (Level 3-4 only)
-5. SM: *sprint-planning
-```
-
-**Starting with Existing Code (Brownfield):**
+**啟動新項目（綠地開發）：**
 
 ```
-1. Analyst or Technical Writer: *document-project
-2. PM or Analyst: *workflow-init
-3. PM: *create-prd or *tech-spec
-4. Architect: *create-architecture (if needed)
-5. SM: *sprint-planning
+1. PM 或 Analyst：*workflow-init
+2. Analyst：*brainstorm-project 或 *product-brief（可選）
+3. PM：*create-prd（2-4 級）或 *tech-spec（0-1 級）
+4. Architect：*create-architecture（僅 3-4 級）
+5. SM：*sprint-planning
 ```
 
-**Story Development Cycle:**
+**使用現有代碼啟動（棕地開發）：**
 
 ```
-1. SM: *epic-tech-context (optional, once per epic)
-2. SM: *create-story
-3. SM: *story-context
-4. DEV: *develop-story
-5. DEV: *code-review
-6. DEV: *story-done
-7. Repeat steps 2-6 for next story
+1. Analyst 或 Technical Writer：*document-project
+2. PM 或 Analyst：*workflow-init
+3. PM：*create-prd 或 *tech-spec
+4. Architect：*create-architecture（如果需要）
+5. SM：*sprint-planning
 ```
 
-**Testing Strategy:**
+**故事開發週期：**
 
 ```
-1. TEA: *framework (once per project, early)
-2. TEA: *atdd (before implementing features)
-3. DEV: *develop-story (includes tests)
-4. TEA: *automate (comprehensive test suite)
-5. TEA: *trace (quality gate)
-6. TEA: *ci (pipeline setup)
+1. SM：*epic-tech-context（可選，每個史詩一次）
+2. SM：*create-story
+3. SM：*story-context
+4. DEV：*develop-story
+5. DEV：*code-review
+6. DEV：*story-done
+7. 為下一個故事重複步驟 2-6
 ```
 
-**Game Development:**
+**測試策略：**
 
 ```
-1. Game Designer: *brainstorm-game
-2. Game Designer: *create-gdd
-3. Game Architect: *create-architecture
-4. SM: *sprint-planning
-5. Game Developer: *create-story
-6. Game Developer: *dev-story
-7. Game Developer: *code-review
+1. TEA：*framework（每個項目一次，早期）
+2. TEA：*atdd（實現功能之前）
+3. DEV：*develop-story（包括測試）
+4. TEA：*automate（全面測試套件）
+5. TEA：*trace（質量門）
+6. TEA：*ci（管線設置）
 ```
 
-### Navigation Tips
-
-**Lost? Run workflow-status**
+**遊戲開發：**
 
 ```
-Load any agent → *workflow-status
-Agent analyzes project state → recommends next workflow
+1. Game Designer：*brainstorm-game
+2. Game Designer：*create-gdd
+3. Game Architect：*create-architecture
+4. SM：*sprint-planning
+5. Game Developer：*create-story
+6. Game Developer：*dev-story
+7. Game Developer：*code-review
 ```
 
-**Phase transitions:**
+### 導航提示
+
+**迷路了？運行 workflow-status**
 
 ```
-Each phase has validation gates:
-- Phase 2→3: validate-prd, validate-tech-spec
-- Phase 3→4: solutioning-gate-check
-Run validation before advancing
+加載任何代理 → *workflow-status
+代理分析項目狀態 → 推薦下一個工作流程
 ```
 
-**Course correction:**
+**階段轉換：**
 
 ```
-If priorities change mid-project:
-Load PM, Architect, or SM → *correct-course
+每個階段都有驗證門：
+- 第 2→3 階段：validate-prd、validate-tech-spec
+- 第 3→4 階段：solutioning-gate-check
+在推進前運行驗證
 ```
 
-**Testing integration:**
+**過程調整：**
 
 ```
-TEA can be invoked at any phase:
-- Phase 1: Test strategy planning
-- Phase 2: Test scenarios in PRD
-- Phase 3: Architecture testability review
-- Phase 4: Test automation and CI
+如果優先級在項目中期更改：
+加載 PM、Architect 或 SM → *correct-course
+```
+
+**測試集成：**
+
+```
+TEA 可以在任何階段調用：
+- 第 1 階段：測試策略規劃
+- 第 2 階段：PRD 中的測試場景
+- 第 3 階段：架構可測性審查
+- 第 4 階段：測試自動化和 CI
 ```
 
 ---
 
-## Agent Reference Table
+## 代理參考表
 
-Quick reference for agent selection:
+代理選擇的快速參考：
 
-| Agent                   | Icon | Primary Phase      | Key Workflows                                 | Best For                              |
+| 代理                   | 圖標 | 主要階段      | 關鍵工作流程                                 | 最適合                              |
 | ----------------------- | ---- | ------------------ | --------------------------------------------- | ------------------------------------- |
-| **Analyst**             | 📊   | 1 (Analysis)       | brainstorm, brief, research, document-project | Discovery, requirements, brownfield   |
-| **PM**                  | 📋   | 2 (Planning)       | prd, tech-spec, epics-stories                 | Planning, requirements docs           |
-| **UX Designer**         | 🎨   | 2 (Planning)       | create-design, validate-design                | UX-heavy projects, design             |
-| **Architect**           | 🏗️   | 3 (Solutioning)    | architecture, gate-check                      | Technical design, architecture        |
-| **SM**                  | 🏃   | 4 (Implementation) | sprint-planning, create-story, story-context  | Story management, sprint coordination |
-| **DEV**                 | 💻   | 4 (Implementation) | develop-story, code-review, story-done        | Implementation, coding                |
-| **TEA**                 | 🧪   | All Phases         | framework, atdd, automate, trace, ci          | Testing, quality assurance            |
-| **Paige (Tech Writer)** | 📚   | All Phases         | document-project, diagrams, validation        | Documentation, diagrams               |
-| **Game Designer**       | 🎲   | 1-2 (Games)        | brainstorm-game, gdd, narrative               | Game design, creative vision          |
-| **Game Developer**      | 🕹️   | 4 (Games)          | develop-story, story-done, code-review        | Game implementation                   |
-| **Game Architect**      | 🏛️   | 3 (Games)          | architecture, gate-check                      | Game systems architecture             |
-| **BMad Master**         | 🧙   | Meta               | party-mode, list tasks/workflows              | Orchestration, multi-agent            |
+| **Analyst**             | 📊   | 1（分析）       | brainstorm、brief、research、document-project | 發現、需求、棕地開發   |
+| **PM**                  | 📋   | 2（計劃）       | prd、tech-spec、epics-stories                 | 計劃、需求文檔           |
+| **UX Designer**         | 🎨   | 2（計劃）       | create-design、validate-design                | UX 密集型項目、設計             |
+| **Architect**           | 🏗️   | 3（解決方案）    | architecture、gate-check                      | 技術設計、架構        |
+| **SM**                  | 🏃   | 4（實現） | sprint-planning、create-story、story-context  | 故事管理、Sprint 協調 |
+| **DEV**                 | 💻   | 4（實現） | develop-story、code-review、story-done        | 實現、編碼                |
+| **TEA**                 | 🧪   | 所有階段         | framework、atdd、automate、trace、ci          | 測試、質量保證            |
+| **Paige（技術寫手）** | 📚   | 所有階段         | document-project、diagrams、validation        | 文檔、圖表               |
+| **Game Designer**       | 🎲   | 1-2（遊戲）        | brainstorm-game、gdd、narrative               | 遊戲設計、創意願景          |
+| **Game Developer**      | 🕹️   | 4（遊戲）          | develop-story、story-done、code-review        | 遊戲實現                   |
+| **Game Architect**      | 🏛️   | 3（遊戲）          | architecture、gate-check                      | 遊戲系統架構             |
+| **BMad Master**         | 🧙   | 元層               | party-mode、list tasks/workflows              | 編排、多代理            |
 
-### Agent Capabilities Summary
+### 代理功能總結
 
-**Planning Agents (3):**
+**計劃代理（3 個）：**
 
-- PM: Requirements and planning docs
-- UX Designer: User experience design
-- Game Designer: Game design and narrative
+- PM：需求和計劃文檔
+- UX Designer：用戶體驗設計
+- Game Designer：遊戲設計和敘事
 
-**Architecture Agents (2):**
+**架構代理（2 個）：**
 
-- Architect: System architecture
-- Game Architect: Game systems architecture
+- Architect：系統架構
+- Game Architect：遊戲系統架構
 
-**Implementation Agents (3):**
+**實現代理（3 個）：**
 
-- SM: Story management and coordination
-- DEV: Software development
-- Game Developer: Game development
+- SM：故事管理和協調
+- DEV：軟體開發
+- Game Developer：遊戲開發
 
-**Quality Agents (2):**
+**質量代理（2 個）：**
 
-- TEA: Testing and quality assurance
-- DEV: Code review
+- TEA：測試和質量保證
+- DEV：代碼審查
 
-**Support Agents (2):**
+**支持代理（2 個）：**
 
-- Analyst: Research and discovery
-- Technical Writer: Documentation and diagrams
+- Analyst：研究和發現
+- Technical Writer：文檔和圖表
 
-**Meta Agent (1):**
+**元代理（1 個）：**
 
-- BMad Master: Orchestration and party mode
-
----
-
-## Additional Resources
-
-**Workflow Documentation:**
-
-- [Phase 1: Analysis Workflows](./workflows-analysis.md)
-- [Phase 2: Planning Workflows](./workflows-planning.md)
-- [Phase 3: Solutioning Workflows](./workflows-solutioning.md)
-- [Phase 4: Implementation Workflows](./workflows-implementation.md)
-<!-- Testing & QA Workflows documentation to be added -->
-
-**Advanced References:**
-
-- [Architecture Workflow Reference](./workflow-architecture-reference.md) - Decision architecture details
-- [Document Project Workflow Reference](./workflow-document-project-reference.md) - Brownfield documentation
-
-**Getting Started:**
-
-- [Quick Start Guide](./quick-start.md) - Step-by-step tutorial
-- [Scale Adaptive System](./scale-adaptive-system.md) - Understanding project levels
-- [Brownfield Guide](./brownfield-guide.md) - Working with existing code
-
-**Other Guides:**
-
-- [Enterprise Agentic Development](./enterprise-agentic-development.md) - Team collaboration
-- [FAQ](./faq.md) - Common questions
-- [Glossary](./glossary.md) - Terminology reference
+- BMad Master：編排和派對模式
 
 ---
 
-## Quick Start Checklist
+## 附加資源
 
-**First Time with BMM:**
+**工作流程文檔：**
 
-- [ ] Read [Quick Start Guide](./quick-start.md)
-- [ ] Understand [Scale Adaptive System](./scale-adaptive-system.md)
-- [ ] Load an agent in your IDE
-- [ ] Run `*workflow-status`
-- [ ] Follow recommended workflow
+- [第 1 階段：分析工作流程](./workflows-analysis.md)
+- [第 2 階段：計劃工作流程](./workflows-planning.md)
+- [第 3 階段：解決方案工作流程](./workflows-solutioning.md)
+- [第 4 階段：實現工作流程](./workflows-implementation.md)
+<!-- 測試與質量保證工作流程文檔待添加 -->
 
-**Starting a Project:**
+**高級參考資料：**
 
-- [ ] Determine project type (greenfield vs brownfield)
-- [ ] If brownfield: Run `*document-project` (Analyst or Technical Writer)
-- [ ] Load PM or Analyst → `*workflow-init`
-- [ ] Follow phase-appropriate workflows
-- [ ] Try `*party-mode` for strategic decisions
+- [架構工作流程參考](./workflow-architecture-reference.md) - 決策架構詳情
+- [文檔項目工作流程參考](./workflow-document-project-reference.md) - 棕地開發文檔
 
-**Implementing Stories:**
+**入門指南：**
 
-- [ ] SM: `*sprint-planning` (once)
-- [ ] SM: `*create-story`
-- [ ] SM: `*story-context`
-- [ ] DEV: `*develop-story`
-- [ ] DEV: `*code-review`
-- [ ] DEV: `*story-done`
+- [快速入門指南](./quick-start.md) - 逐步教程
+- [規模自適應系統](./scale-adaptive-system.md) - 理解項目級別
+- [棕地開發指南](./brownfield-guide.md) - 使用現有代碼
 
-**Testing Strategy:**
+**其他指南：**
 
-- [ ] TEA: `*framework` (early in project)
-- [ ] TEA: `*atdd` (before features)
-- [ ] TEA: `*test-design` (comprehensive scenarios)
-- [ ] TEA: `*ci` (pipeline setup)
+- [企業代理開發](./enterprise-agentic-development.md) - 團隊協作
+- [常見問題](./faq.md) - 常見問題
+- [詞彙表](./glossary.md) - 術語參考
 
 ---
 
-_Welcome to the team. Your AI agents are ready to collaborate._
+## 快速入門清單
+
+**首次使用 BMM：**
+
+- [ ] 閱讀 [快速入門指南](./quick-start.md)
+- [ ] 理解 [規模自適應系統](./scale-adaptive-system.md)
+- [ ] 在您的 IDE 中加載代理
+- [ ] 運行 `*workflow-status`
+- [ ] 遵循推薦的工作流程
+
+**啟動項目：**
+
+- [ ] 確定項目類型（綠地開發 vs 棕地開發）
+- [ ] 如果是棕地開發：運行 `*document-project`（Analyst 或 Technical Writer）
+- [ ] 加載 PM 或 Analyst → `*workflow-init`
+- [ ] 遵循階段適當的工作流程
+- [ ] 為戰略決策嘗試 `*party-mode`
+
+**實現故事：**
+
+- [ ] SM：`*sprint-planning`（一次）
+- [ ] SM：`*create-story`
+- [ ] SM：`*story-context`
+- [ ] DEV：`*develop-story`
+- [ ] DEV：`*code-review`
+- [ ] DEV：`*story-done`
+
+**測試策略：**
+
+- [ ] TEA：`*framework`（項目早期）
+- [ ] TEA：`*atdd`（功能之前）
+- [ ] TEA：`*test-design`（全面場景）
+- [ ] TEA：`*ci`（管線設置）
+
+---
+
+_歡迎加入團隊。您的 AI 代理已準備好協作。_

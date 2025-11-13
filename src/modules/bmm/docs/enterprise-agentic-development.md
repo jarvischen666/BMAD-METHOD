@@ -1,449 +1,449 @@
-# Enterprise Agentic Development with BMad Method
+# 使用 BMad 方法進行企業代理開發
 
-**The paradigm shift: From team-based story parallelism to individual epic ownership**
+**典範轉變：從團隊故事平行化到個人史詩所有權**
 
-**Reading Time:** ~18 minutes
-
----
-
-## Table of Contents
-
-- [The Paradigm Shift](#the-paradigm-shift)
-- [The Evolving Role of Product Managers and UX Designers](#the-evolving-role-of-product-managers-and-ux-designers)
-- [How BMad Method Enables PM/UX Technical Evolution](#how-bmad-method-enables-pmux-technical-evolution)
-- [Team Collaboration Patterns](#team-collaboration-patterns)
-- [Work Distribution Strategies](#work-distribution-strategies)
-- [Enterprise Configuration with Git Submodules](#enterprise-configuration-with-git-submodules)
-- [Best Practices](#best-practices)
-- [Common Scenarios](#common-scenarios)
+**閱讀時間：** ~18 分鐘
 
 ---
 
-## The Paradigm Shift
+## 目錄
 
-### Traditional Agile: Team-Based Story Parallelism
-
-- **Epic duration:** 4-12 weeks across multiple sprints
-- **Story duration:** 2-5 days per developer
-- **Team size:** 5-9 developers working on same epic
-- **Parallelization:** Multiple devs on stories within single epic
-- **Coordination:** Constant - daily standups, merge conflicts, integration overhead
-
-**Example:** Payment Processing Epic
-
-- Sprint 1-2: Backend API (Dev A)
-- Sprint 1-2: Frontend UI (Dev B)
-- Sprint 2-3: Testing (Dev C)
-- **Result:** 6-8 weeks, 3 developers, high coordination
-
-### Agentic Development: Individual Epic Ownership
-
-- **Epic duration:** Hours to days (not weeks)
-- **Story duration:** 30 min to 4 hours with AI agent
-- **Team size:** 1 developer + AI agents completes full epics
-- **Parallelization:** Developers work on separate epics
-- **Coordination:** Minimal - epic boundaries, async updates
-
-**Same Example:** Payment Processing Epic
-
-- Day 1 AM: Backend API stories (1 dev + agent, 3-4 stories)
-- Day 1 PM: Frontend UI stories (same dev + agent, 2-3 stories)
-- Day 2: Testing & deployment (same dev + agent, 2 stories)
-- **Result:** 1-2 days, 1 developer, minimal coordination
-
-### The Core Difference
-
-**What changed:** AI agents collapse story duration from days to hours, making **epic-level ownership** practical.
-
-**Impact:** Single developer with BMad Method can deliver in 1 day what previously required full team and multiple sprints.
+- [典範轉變](#典範轉變)
+- [產品經理和 UX 設計師角色的演變](#產品經理和-ux-設計師角色的演變)
+- [BMad 方法如何推動 PM/UX 技術演變](#bmad-方法如何推動-pmux-技術演變)
+- [團隊協作模式](#團隊協作模式)
+- [工作分配策略](#工作分配策略)
+- [使用 Git 子模組的企業配置](#使用-git-子模組的企業配置)
+- [最佳實踐](#最佳實踐)
+- [常見場景](#常見場景)
 
 ---
 
-## The Evolving Role of Product Managers and UX Designers
+## 典範轉變
 
-### The Future is Now
+### 傳統敏捷：團隊故事平行化
 
-Product Managers and UX Designers are undergoing **the most significant transformation since the creation of these disciplines**. The emergence of AI agents is creating a new breed of technical product leaders who translate vision directly into working code.
+- **史詩周期：** 跨多個衝刺周期的 4-12 週
+- **故事周期：** 每位開發者 2-5 天
+- **團隊規模：** 5-9 位開發者從事同一史詩
+- **並行化：** 多位開發者在單一史詩內的故事上工作
+- **協調：** 持續進行 - 日常站會、合併衝突、整合開銷
 
-### From Spec Writers to Code Orchestrators
+**例子：** 支付處理史詩
 
-**Traditional PM/UX (Pre-2025):**
+- 衝刺 1-2：後端 API（開發者 A）
+- 衝刺 1-2：前端 UI（開發者 B）
+- 衝刺 2-3：測試（開發者 C）
+- **結果：** 6-8 週，3 位開發者，高度協調
 
-- Write PRDs, hand off to engineering
-- Wait weeks/months for implementation
-- Limited validation capabilities
-- Non-technical role, heavy on process
+### 代理開發：個人史詩所有權
 
-**Emerging PM/UX (2025+):**
+- **史詩周期：** 數小時到數天（不是週）
+- **故事周期：** 使用 AI 代理 30 分鐘到 4 小時
+- **團隊規模：** 1 位開發者 + AI 代理完成完整史詩
+- **並行化：** 開發者在不同史詩上工作
+- **協調：** 最小化 - 史詩邊界、非同步更新
 
-- Write AI-optimized PRDs that **feed agentic pipelines directly**
-- Generate working prototypes in 10-15 minutes
-- Review pull requests from AI agents
-- Technical fluency is **table stakes**, not optional
-- Orchestrate cloud-based AI agent teams
+**相同例子：** 支付處理史詩
 
-### Industry Research (November 2025)
+- 第 1 天上午：後端 API 故事（1 位開發者 + 代理，3-4 個故事）
+- 第 1 天下午：前端 UI 故事（同一開發者 + 代理，2-3 個故事）
+- 第 2 天：測試和部署（同一開發者 + 代理，2 個故事）
+- **結果：** 1-2 天，1 位開發者，最小協調
 
-- **56% of product professionals** cite AI/ML as top focus
-- **AI agents automating** customer discovery, PRD creation, status reporting
-- **PRD-to-Code automation** enables PMs to build and deploy apps in 10-15 minutes
-- **By 2026**: Roles converging into "Full-Stack Product Lead" (PM + Design + Engineering)
-- **Very high salaries** for AI agent PMs who orchestrate autonomous dev systems
+### 核心差異
 
-### Required Skills for Modern PMs/UX
+**變化：** AI 代理將故事周期從天數縮短到小時，使得**史詩級所有權**變為實際可行。
 
-1. **AI Prompt Engineering** - Writing PRDs AI agents can execute autonomously
-2. **Coding Literacy** - Understanding code structure, APIs, data flows (not production coding)
-3. **Agentic Workflow Design** - Orchestrating multi-agent systems (planning → design → dev)
-4. **Technical Architecture** - Reasoning frameworks, memory systems, tool integration
-5. **Data Literacy** - Interpreting model outputs, spotting trends, identifying gaps
-6. **Code Review** - Evaluating AI-generated PRs for correctness and vision alignment
-
-### What Remains Human
-
-**AI Can't Replace:**
-
-- Product vision (market dynamics, customer pain, strategic positioning)
-- Empathy (deep user research, emotional intelligence, stakeholder management)
-- Creativity (novel problem-solving, disruptive thinking)
-- Judgment (prioritization decisions, trade-off analysis)
-- Ethics (responsible AI use, privacy, accessibility)
-
-**What Changes:**
-
-- PMs/UX spend **more time on human elements** (AI handles routine execution)
-- Barrier between "thinking" and "building" collapses
-- Product leaders become **builder-thinkers**, not just spec writers
-
-### The Convergence
-
-- **PMs learning to code** with GitHub Copilot, Cursor, v0
-- **UX designers generating code** with UXPin Merge, Figma-to-code tools
-- **Developers becoming orchestrators** reviewing AI output vs writing from scratch
-
-**The Bottom Line:** By 2026, successful PMs/UX will fluently operate in both vision and execution. **BMad Method provides the structured framework to make this transition.**
+**影響：** 使用 BMad 方法的單個開發者可以在 1 天內交付之前需要整個團隊和多個衝刺周期才能完成的工作。
 
 ---
 
-## How BMad Method Enables PM/UX Technical Evolution
+## 產品經理和 UX 設計師角色的演變
 
-BMad Method is specifically designed to position PMs and UX designers for this future.
+### 未來已至
 
-### 1. AI-Executable PRD Generation
+產品經理和 UX 設計師正經歷**自這些學科創立以來最重大的轉變**。AI 代理的出現正在創造一新種類的技術產品領導者，他們直接將願景轉化為可工作的程式碼。
 
-**PM Workflow:**
+### 從規格撰寫者到程式碼編排者
+
+**傳統 PM/UX（2025 年前）：**
+
+- 撰寫 PRD，交付給工程部門
+- 等待數週/數月的實施
+- 驗證能力有限
+- 非技術角色，重流程
+
+**新興 PM/UX（2025 年及以後）：**
+
+- 撰寫 AI 優化的 PRD，**直接供給代理管道使用**
+- 在 10-15 分鐘內生成可工作原型
+- 審查來自 AI 代理的拉取請求
+- 技術流利度是**最低要求**，不是可選項
+- 編排基於雲端的 AI 代理團隊
+
+### 行業研究（2025 年 11 月）
+
+- **56% 的產品專業人士**將 AI/ML 列為首要關注
+- **AI 代理自動化**客戶發現、PRD 創建、狀態報告
+- **PRD 轉程式碼自動化**使 PM 能在 10-15 分鐘內構建和部署應用
+- **到 2026 年**：角色融合為「全棧產品領導者」（PM + 設計 + 工程）
+- **非常高的薪酬**給編排自主開發系統的 AI 代理 PM
+
+### 現代 PM/UX 所需技能
+
+1. **AI 提示工程** - 編寫 AI 代理可自主執行的 PRD
+2. **程式碼素養** - 理解程式碼結構、API、資料流（不是生產程式碼編寫）
+3. **代理工作流設計** - 編排多代理系統（規劃 → 設計 → 開發）
+4. **技術架構** - 推理框架、記憶系統、工具整合
+5. **資料素養** - 解釋模型輸出、發現趨勢、識別差距
+6. **程式碼審查** - 評估 AI 生成的 PR 的正確性和願景一致性
+
+### 仍然是人類的工作
+
+**AI 無法替代：**
+
+- 產品願景（市場動態、客戶需求、策略定位）
+- 同理心（深度用戶研究、情感智能、利益相關者管理）
+- 創意（新穎問題解決、破壞性思維）
+- 判斷力（優先順序決策、權衡分析）
+- 倫理（負責任的 AI 使用、隱私、無障礙性）
+
+**變化：**
+
+- PM/UX 花**更多時間在人類元素上**（AI 處理常規執行）
+- 「思考」和「構建」之間的障礙消失
+- 產品領導者成為**構建思想家**，不僅僅是規格撰寫者
+
+### 融合
+
+- **PM 學習編碼**使用 GitHub Copilot、Cursor、v0
+- **UX 設計師生成程式碼**使用 UXPin Merge、Figma 轉程式碼工具
+- **開發者成為編排者**審查 AI 輸出而不是從頭開始編寫
+
+**核心要點：** 到 2026 年，成功的 PM/UX 將在願景和執行中流利運作。**BMad 方法提供結構化框架以實現這種轉變。**
+
+---
+
+## BMad 方法如何推動 PM/UX 技術演變
+
+BMad 方法特別設計用於將 PM 和 UX 設計師定位到未來。
+
+### 1. AI 可執行的 PRD 生成
+
+**PM 工作流：**
 
 ```bash
 bmad pm *create-prd
 ```
 
-**BMad produces:**
+**BMad 產生：**
 
-- Structured, machine-readable requirements
-- Testable acceptance criteria per requirement
-- Clear epic/story decomposition
-- Technical context for AI agents
+- 結構化、機器可讀的需求
+- 每項需求的可測試接受標準
+- 清晰的史詩/故事分解
+- AI 代理的技術背景
 
-**Why it matters:** Traditional PRDs are human-readable prose. BMad PRDs are **AI-executable work packages**.
+**為什麼重要：** 傳統 PRD 是人類可讀的文本。BMad PRD 是 **AI 可執行的工作包**。
 
-**PM Value:** Write once, automatically translated into agent-ready stories. No engineering bottleneck for translation.
+**PM 價值：** 撰寫一次，自動轉化為代理就緒故事。沒有翻譯的工程瓶頸。
 
-### 2. Automated Epic/Story Breakdown
+### 2. 自動化史詩/故事分解
 
-**PM Workflow:**
+**PM 工作流：**
 
 ```bash
 bmad pm *create-epics-and-stories
 ```
 
-**BMad produces:**
+**BMad 產生：**
 
-- Epic files with clear objectives
-- Story files with acceptance criteria, context, technical guidance
-- Priority assignments (P0-P3)
-- Dependency mapping
+- 具有明確目標的史詩檔案
+- 具有接受標準、背景、技術指導的故事檔案
+- 優先級分配（P0-P3）
+- 依賴關係映射
 
-**Why it matters:** Stories become **work packages for cloud AI agents**. Each story is self-contained with full context.
+**為什麼重要：** 故事成為**雲端 AI 代理的工作包**。每個故事都是自包含的，具有完整背景。
 
-**PM Value:** No more "story refinement sessions" with engineering. AI agents execute directly from BMad stories.
+**PM 價值：** 不再需要與工程部門進行「故事細化會議」。AI 代理直接從 BMad 故事執行。
 
-### 3. Human-in-the-Loop Architecture
+### 3. 人機迴路架構
 
-**Architect/PM Workflow:**
+**架構師/PM 工作流：**
 
 ```bash
 bmad architect *create-architecture
 ```
 
-**BMad produces:**
+**BMad 產生：**
 
-- System architecture aligned with PRD
-- Architecture Decision Records (ADRs)
-- Epic-specific technical guidance
-- Integration patterns and standards
+- 與 PRD 一致的系統架構
+- 架構決策記錄（ADR）
+- 史詩特定的技術指導
+- 整合模式和標準
 
-**Why it matters:** PMs can **understand and validate** technical decisions. Architecture is conversational, not template-driven.
+**為什麼重要：** PM 可以**理解和驗證**技術決策。架構是對話式的，而非樣板驅動。
 
-**PM Value:** Technical fluency built through guided architecture process. PMs learn while creating.
+**PM 價值：** 透過引導式架構流程建構技術流利度。PM 在建立時學習。
 
-### 4. Cloud Agentic Pipeline (Emerging Pattern)
+### 4. 雲端代理管道（新興模式）
 
-**Current State (2025):**
-
-```
-PM writes BMad PRD
-   ↓
-create-epics-and-stories generates story queue
-   ↓
-Stories loaded by human developers + BMad agents
-   ↓
-Developers create PRs
-   ↓
-PM/Team reviews PRs
-   ↓
-Merge and deploy
-```
-
-**Near Future (2026):**
+**當前狀態（2025）：**
 
 ```
-PM writes BMad PRD
+PM 撰寫 BMad PRD
    ↓
-create-epics-and-stories generates story queue
+create-epics-and-stories 產生故事隊列
    ↓
-Stories automatically fed to cloud AI agent pool
+人類開發者 + BMad 代理加載故事
    ↓
-AI agents implement stories in parallel
+開發者建立 PR
    ↓
-AI agents create pull requests
+PM/團隊審查 PR
    ↓
-PM/UX/Senior Devs review PRs
-   ↓
-Approved PRs auto-merge
-   ↓
-Continuous deployment to production
+合併和部署
 ```
 
-**Time Savings:**
+**近期未來（2026）：**
 
-- **Traditional:** PM writes spec → 2-4 weeks engineering → review → deploy (6-8 weeks)
-- **BMad Agentic:** PM writes PRD → AI agents implement → review PRs → deploy (2-5 days)
+```
+PM 撰寫 BMad PRD
+   ↓
+create-epics-and-stories 產生故事隊列
+   ↓
+故事自動提供給雲端 AI 代理池
+   ↓
+AI 代理並行實施故事
+   ↓
+AI 代理建立拉取請求
+   ↓
+PM/UX/資深開發者審查 PR
+   ↓
+已批准的 PR 自動合併
+   ↓
+連續部署到生產環境
+```
 
-### 5. UX Design Integration
+**時間節省：**
 
-**UX Designer Workflow:**
+- **傳統：** PM 撰寫規格 → 2-4 週工程 → 審查 → 部署（6-8 週）
+- **BMad 代理：** PM 撰寫 PRD → AI 代理實施 → 審查 PR → 部署（2-5 天）
+
+### 5. UX 設計整合
+
+**UX 設計師工作流：**
 
 ```bash
 bmad ux *create-design
 ```
 
-**BMad produces:**
+**BMad 產生：**
 
-- Component-based design system
-- Interaction patterns aligned with tech stack
-- Accessibility guidelines
-- Responsive design specifications
+- 基於元件的設計系統
+- 與技術堆棧一致的互動模式
+- 無障礙指南
+- 響應式設計規格
 
-**Why it matters:** Design specs become **implementation-ready** for AI agents. No "lost in translation" between design and dev.
+**為什麼重要：** 設計規格成為 **AI 代理的實施就緒**。設計和開發之間不會「丟失翻譯」。
 
-**UX Value:** Designs validated through working prototypes, not static mocks. Technical understanding built through BMad workflows.
+**UX 價值：** 設計透過可工作原型驗證，而非靜態模型。透過 BMad 工作流建構技術理解。
 
-### 6. PM Technical Skills Development
+### 6. PM 技術技能發展
 
-**BMad teaches PMs technical skills through:**
+**BMad 透過以下方式教導 PM 技術技能：**
 
-- **Conversational workflows** - No pre-requisite knowledge, learn by doing
-- **Architecture facilitation** - Understand system design through guided questions
-- **Story context assembly** - See how code patterns inform implementation
-- **Code review workflows** - Learn to evaluate code quality, patterns, standards
+- **對話式工作流** - 沒有先決知識，邊做邊學
+- **架構促進** - 透過引導性問題理解系統設計
+- **故事背景組合** - 查看程式碼模式如何影響實施
+- **程式碼審查工作流** - 學習評估程式碼品質、模式、標準
 
-**Example:** PM runs `create-architecture` workflow:
+**例子：** PM 執行 `create-architecture` 工作流：
 
-- BMad asks about scale, performance, integrations
-- PM answers business questions
-- BMad explains technical implications
-- PM learns architecture concepts while making decisions
+- BMad 詢問有關規模、性能、整合的問題
+- PM 回答業務問題
+- BMad 解釋技術含義
+- PM 在做出決策時學習架構概念
 
-**Result:** PMs gain **working technical knowledge** without formal CS education.
+**結果：** PM 獲得**工作技術知識**，無需正式 CS 教育。
 
-### 7. Organizational Leverage
+### 7. 組織槓桿
 
-**Traditional Model:**
+**傳統模型：**
 
-- 1 PM → supports 5-9 developers → delivers 1-2 features/quarter
+- 1 位 PM → 支持 5-9 位開發者 → 每季度交付 1-2 個功能
 
-**BMad Agentic Model:**
+**BMad 代理模型：**
 
-- 1 PM → writes BMad PRD → 20-50 AI agents execute stories in parallel → delivers 5-10 features/quarter
+- 1 位 PM → 撰寫 BMad PRD → 20-50 位 AI 代理並行執行故事 → 每季度交付 5-10 個功能
 
-**Leverage multiplier:** 5-10× with same PM headcount.
+**槓桿倍數：** 相同 PM 人數的 5-10 倍。
 
-### 8. Quality Consistency
+### 8. 品質一致性
 
-**BMad ensures:**
+**BMad 確保：**
 
-- AI agents follow architectural patterns consistently (via story-context)
-- Code standards applied uniformly (via epic-tech-context)
-- PRD traceability throughout implementation (via acceptance criteria)
-- No "telephone game" between PM, design, and dev
+- AI 代理始終遵循架構模式（透過故事背景）
+- 程式碼標準統一應用（透過史詩技術背景）
+- PRD 可追蹤性貫穿實施（透過接受標準）
+- PM、設計和開發之間沒有「傳話遊戲」
 
-**PM Value:** What gets built **matches what was specified**, drastically reducing rework.
+**PM 價值：** 構建的內容**符合指定的內容**，大幅減少返工。
 
-### 9. Rapid Prototyping for Validation
+### 9. 驗證的快速原型設計
 
-**PM Workflow (with BMad + Cursor/v0):**
+**PM 工作流（使用 BMad + Cursor/v0）：**
 
-1. Use BMad to generate PRD structure and requirements
-2. Extract key user flow from PRD
-3. Feed to Cursor/v0 with BMad context
-4. Working prototype in 10-15 minutes
-5. Validate with users **before** committing to full development
+1. 使用 BMad 生成 PRD 結構和需求
+2. 從 PRD 提取關鍵用戶流
+3. 使用 BMad 背景提供給 Cursor/v0
+4. 在 10-15 分鐘內生成可工作原型
+5. **在**承諾進行完整開發**之前**與用戶驗證
 
-**Traditional:** Months of development to validate idea
-**BMad Agentic:** Hours of development to validate idea
+**傳統：** 需要數月開發來驗證想法
+**BMad 代理：** 需要數小時開發來驗證想法
 
-### 10. Career Path Evolution
+### 10. 職業路徑演變
 
-**BMad positions PMs for emerging roles:**
+**BMad 為 PM 定位新興角色：**
 
-- **AI Agent Product Manager** - Orchestrate autonomous development systems
-- **Full-Stack Product Lead** - Oversee product, design, engineering with AI leverage
-- **Technical Product Strategist** - Bridge business vision and technical execution
+- **AI 代理產品經理** - 編排自主開發系統
+- **全棧產品領導者** - 使用 AI 槓桿監督產品、設計、工程
+- **技術產品策略師** - 橋接業務願景和技術執行
 
-**Hiring advantage:** PMs using BMad demonstrate:
+**聘用優勢：** 使用 BMad 的 PM 展示：
 
-- Technical fluency (can read architecture, validate tech decisions)
-- AI-native workflows (structured requirements, agentic orchestration)
-- Results (ship 5-10× faster than peers)
-
----
-
-## Team Collaboration Patterns
-
-### Old Pattern: Story Parallelism
-
-**Traditional Agile:**
-
-```
-Epic: User Dashboard (8 weeks)
-├─ Story 1: Backend API (Dev A, Sprint 1-2)
-├─ Story 2: Frontend Layout (Dev B, Sprint 1-2)
-├─ Story 3: Data Viz (Dev C, Sprint 2-3)
-└─ Story 4: Integration Testing (Team, Sprint 3-4)
-
-Challenge: Coordination overhead, merge conflicts, integration issues
-```
-
-### New Pattern: Epic Ownership
-
-**Agentic Development:**
-
-```
-Project: Analytics Platform (2-3 weeks)
-
-Developer A:
-└─ Epic 1: User Dashboard (3 days, 12 stories sequentially with AI)
-
-Developer B:
-└─ Epic 2: Admin Panel (4 days, 15 stories sequentially with AI)
-
-Developer C:
-└─ Epic 3: Reporting Engine (5 days, 18 stories sequentially with AI)
-
-Benefit: Minimal coordination, epic-level ownership, clear boundaries
-```
+- 技術流利度（可以閱讀架構、驗證技術決策）
+- AI 原生工作流（結構化需求、代理編排）
+- 結果（交付速度比同行快 5-10 倍）
 
 ---
 
-## Work Distribution Strategies
+## 團隊協作模式
 
-### Strategy 1: Epic-Based (Recommended)
+### 舊模式：故事平行化
 
-**Best for:** 2-10 developers
+**傳統敏捷：**
 
-**Approach:** Each developer owns complete epics, works sequentially through stories
+```
+史詩：用戶儀表板（8 週）
+├─ 故事 1：後端 API（開發者 A，衝刺 1-2）
+├─ 故事 2：前端佈局（開發者 B，衝刺 1-2）
+├─ 故事 3：資料可視化（開發者 C，衝刺 2-3）
+└─ 故事 4：整合測試（團隊，衝刺 3-4）
 
-**Example:**
+挑戰：協調開銷、合併衝突、整合問題
+```
+
+### 新模式：史詩所有權
+
+**代理開發：**
+
+```
+項目：分析平台（2-3 週）
+
+開發者 A：
+└─ 史詩 1：用戶儀表板（3 天，12 個故事順序執行 + AI）
+
+開發者 B：
+└─ 史詩 2：管理面板（4 天，15 個故事順序執行 + AI）
+
+開發者 C：
+└─ 史詩 3：報告引擎（5 天，18 個故事順序執行 + AI）
+
+好處：最小協調、史詩級所有權、清晰邊界
+```
+
+---
+
+## 工作分配策略
+
+### 策略 1：基於史詩（推薦）
+
+**最適合：** 2-10 位開發者
+
+**方法：** 每位開發者擁有完整史詩，順序執行故事
+
+**例子：**
 
 ```yaml
 epics:
   - id: epic-1
-    title: Payment Processing
+    title: 支付處理
     owner: alice
     stories: 8
     estimate: 2 days
 
   - id: epic-2
-    title: User Dashboard
+    title: 用戶儀表板
     owner: bob
     stories: 12
     estimate: 3 days
 ```
 
-**Benefits:** Clear ownership, minimal conflicts, epic cohesion, reduced coordination
+**好處：** 清晰所有權、最小衝突、史詩凝聚力、減少協調
 
-### Strategy 2: Layer-Based
+### 策略 2：基於層級
 
-**Best for:** Full-stack apps, specialized teams
+**最適合：** 全棧應用、特殊團隊
 
-**Example:**
-
-```
-Frontend Dev: Epic 1 (Product Catalog UI), Epic 3 (Cart UI)
-Backend Dev: Epic 2 (Product API), Epic 4 (Cart Service)
-```
-
-**Benefits:** Developers in expertise area, true parallel work, clear API contracts
-
-**Requirements:** Strong architecture phase, clear API contracts upfront
-
-### Strategy 3: Feature-Based
-
-**Best for:** Large teams (10+ developers)
-
-**Example:**
+**例子：**
 
 ```
-Team A (2 devs): Payments feature (4 epics)
-Team B (2 devs): User Management feature (3 epics)
-Team C (2 devs): Analytics feature (3 epics)
+前端開發者：史詩 1（產品目錄 UI）、史詩 3（購物車 UI）
+後端開發者：史詩 2（產品 API）、史詩 4（購物車服務）
 ```
 
-**Benefits:** Feature team autonomy, domain expertise, scalable to large orgs
+**好處：** 開發者在專業領域、真正的並行工作、清晰的 API 合約
+
+**要求：** 強大的架構階段、預先明確的 API 合約
+
+### 策略 3：基於功能
+
+**最適合：** 大型團隊（10+ 位開發者）
+
+**例子：**
+
+```
+團隊 A（2 位開發者）：支付功能（4 個史詩）
+團隊 B（2 位開發者）：用戶管理功能（3 個史詩）
+團隊 C（2 位開發者）：分析功能（3 個史詩）
+```
+
+**好處：** 功能團隊自主性、域專業知識、可擴展到大型組織
 
 ---
 
-## Enterprise Configuration with Git Submodules
+## 使用 Git 子模組的企業配置
 
-### The Challenge
+### 挑戰
 
-**Problem:** Teams customize BMad (agents, workflows, configs) but don't want personal tooling in main repo.
+**問題：** 團隊自訂 BMad（代理、工作流、設定）但不想在主儲存庫中放置個人工具。
 
-**Anti-pattern:** Adding `{bmad_folder}/` to `.gitignore` breaks IDE tools, submodule management.
+**反模式：** 將 `{bmad_folder}/` 加入 `.gitignore` 會破壞 IDE 工具、子模組管理。
 
-### The Solution: Git Submodules
+### 解決方案：Git 子模組
 
-**Benefits:**
+**好處：**
 
-- BMad exists in project but tracked separately
-- Each developer controls their own BMad version/config
-- Optional team config sharing via submodule repo
-- IDE tools maintain proper context
+- BMad 存在於項目中但單獨跟蹤
+- 每位開發者控制自己的 BMad 版本/設定
+- 可選的透過子模組儲存庫進行團隊設定共享
+- IDE 工具維持適當背景
 
-### Setup (New Projects)
+### 設定（新項目）
 
-**1. Create optional team config repo:**
+**1. 建立可選的團隊設定儲存庫：**
 
 ```bash
 git init bmm-config
 cd bmm-config
 npx bmad-method install
-# Customize for team standards
+# 為團隊標準進行自訂
 git commit -m "Team BMM config"
 git push origin main
 ```
 
-**2. Add submodule to project:**
+**2. 將子模組加入項目：**
 
 ```bash
 cd /path/to/your-project
@@ -451,230 +451,230 @@ git submodule add https://github.com/your-org/bmm-config.git bmad
 git commit -m "Add BMM as submodule"
 ```
 
-**3. Team members initialize:**
+**3. 團隊成員初始化：**
 
 ```bash
 git clone https://github.com/your-org/your-project.git
 cd your-project
 git submodule update --init --recursive
-# Make personal customizations in {bmad_folder}/
+# 在 {bmad_folder}/ 中進行個人自訂
 ```
 
-### Daily Workflow
+### 日常工作流
 
-**Work in main project:**
+**在主項目中工作：**
 
 ```bash
 cd /path/to/your-project
-# BMad available at ./{bmad_folder}/, load agents normally
+# BMad 在 ./{bmad_folder}/ 可用，正常加載代理
 ```
 
-**Update personal config:**
+**更新個人設定：**
 
 ```bash
 cd bmad
-# Make changes, commit locally, don't push unless sharing
+# 進行更改、在本地提交、除非共享否則不推送
 ```
 
-**Update to latest team config:**
+**更新到最新團隊設定：**
 
 ```bash
 cd bmad
 git pull origin main
 ```
 
-### Configuration Strategies
+### 設定策略
 
-**Option 1: Fully Personal** - No submodule, each dev installs independently, use `.gitignore`
+**選項 1：完全個人** - 無子模組，每位開發者獨立安裝，使用 `.gitignore`
 
-**Option 2: Team Baseline + Personal** - Submodule has team standards, devs add personal customizations locally
+**選項 2：團隊基線 + 個人** - 子模組有團隊標準，開發者在本地添加個人自訂
 
-**Option 3: Full Team Sharing** - All configs in submodule, team collaborates on improvements
+**選項 3：完全團隊共享** - 所有設定在子模組中，團隊在改進上協作
 
 ---
 
-## Best Practices
+## 最佳實踐
 
-### 1. Epic Ownership
+### 1. 史詩所有權
 
-- **Do:** Assign entire epic to one developer (context → implementation → retro)
-- **Don't:** Split epics across multiple developers (coordination overhead, context loss)
+- **應該：** 將整個史詩分配給一位開發者（背景 → 實施 → 回顧）
+- **不應該：** 將史詩分割給多位開發者（協調開銷、背景喪失）
 
-### 2. Dependency Management
+### 2. 依賴關係管理
 
-- **Do:** Identify epic dependencies in planning, document API contracts, complete prerequisites first
-- **Don't:** Start dependent epic before prerequisite ready, change API contracts without coordination
+- **應該：** 在規劃中識別史詩依賴關係、記錄 API 合約、先完成先決條件
+- **不應該：** 在先決條件準備好前啟動依賴史詩、未協調更改 API 合約
 
-### 3. Communication Cadence
+### 3. 溝通節奏
 
-**Traditional:** Daily standups essential
-**Agentic:** Lighter coordination
+**傳統：** 每日站會是必需的
+**代理：** 較輕鬆的協調
 
-**Recommended:**
+**推薦：**
 
-- Daily async updates ("Epic 1, 60% complete, no blockers")
-- Twice-weekly 15min sync
-- Epic completion demos
-- Sprint retro after all epics complete
+- 每日非同步更新（「史詩 1，60% 完成，無阻礙」）
+- 兩週一次 15 分鐘同步
+- 史詩完成演示
+- 所有史詩完成後的衝刺回顧
 
-### 4. Branch Strategy
+### 4. 分支策略
 
 ```bash
 feature/epic-1-payment-processing    (Alice)
 feature/epic-2-user-dashboard        (Bob)
 feature/epic-3-admin-panel           (Carol)
 
-# PR and merge when epic complete
+# 史詩完成時進行 PR 和合併
 ```
 
-### 5. Testing Strategy
+### 5. 測試策略
 
-- **Story-level:** Unit tests (DoD requirement, written by agent during dev-story)
-- **Epic-level:** Integration tests across stories
-- **Project-level:** E2E tests after multiple epics complete
+- **故事級：** 單位測試（DoD 要求，由代理在開發故事期間撰寫）
+- **史詩級：** 跨故事的整合測試
+- **項目級：** 多個史詩完成後的 E2E 測試
 
-### 6. Documentation Updates
+### 6. 文件更新
 
-- **Real-time:** `sprint-status.yaml` updated by workflows
-- **Epic completion:** Update architecture docs, API docs, README if changed
-- **Sprint completion:** Incorporate retrospective insights
+- **即時：** `sprint-status.yaml` 由工作流更新
+- **史詩完成：** 更新架構文件、API 文件、README（如有更改）
+- **衝刺完成：** 納入回顧性見解
 
-### 7. Metrics (Different from Traditional)
+### 7. 度量（不同於傳統）
 
-**Traditional:** Story points per sprint, burndown charts
-**Agentic:** Epics per week, stories per day, time to epic completion
+**傳統：** 每衝刺故事點、燃盡圖
+**代理：** 每週史詩、每日故事、史詩完成時間
 
-**Example velocity:**
+**例子速度：**
 
-- Junior dev + AI: 1-2 epics/week (8-15 stories)
-- Mid-level dev + AI: 2-3 epics/week (15-25 stories)
-- Senior dev + AI: 3-5 epics/week (25-40 stories)
+- 初級開發者 + AI：1-2 個史詩/週（8-15 個故事）
+- 中級開發者 + AI：2-3 個史詩/週（15-25 個故事）
+- 資深開發者 + AI：3-5 個史詩/週（25-40 個故事）
 
 ---
 
-## Common Scenarios
+## 常見場景
 
-### Scenario 1: Startup (2 Developers)
+### 場景 1：初創公司（2 位開發者）
 
-**Project:** SaaS MVP (Level 3)
+**項目：** SaaS MVP（第 3 級）
 
-**Distribution:**
-
-```
-Developer A:
-├─ Epic 1: Authentication (3 days)
-├─ Epic 3: Payment Integration (2 days)
-└─ Epic 5: Admin Dashboard (3 days)
-
-Developer B:
-├─ Epic 2: Core Product Features (4 days)
-├─ Epic 4: Analytics (3 days)
-└─ Epic 6: Notifications (2 days)
-
-Total: ~2 weeks
-Traditional estimate: 3-4 months
-```
-
-**BMM Setup:** Direct installation, both use Claude Code, minimal customization
-
-### Scenario 2: Mid-Size Team (8 Developers)
-
-**Project:** Enterprise Platform (Level 4)
-
-**Distribution (Layer-Based):**
+**分配：**
 
 ```
-Backend (2 devs): 6 API epics
-Frontend (2 devs): 6 UI epics
-Full-stack (2 devs): 4 integration epics
-DevOps (1 dev): 3 infrastructure epics
-QA (1 dev): 1 E2E testing epic
+開發者 A：
+├─ 史詩 1：身份驗證（3 天）
+├─ 史詩 3：支付整合（2 天）
+└─ 史詩 5：管理儀表板（3 天）
 
-Total: ~3 weeks
-Traditional estimate: 9-12 months
+開發者 B：
+├─ 史詩 2：核心產品功能（4 天）
+├─ 史詩 4：分析（3 天）
+└─ 史詩 6：通知（2 天）
+
+總計：~2 週
+傳統估計：3-4 個月
 ```
 
-**BMM Setup:** Git submodule, team config repo, mix of Claude Code/Cursor users
+**BMM 設定：** 直接安裝、兩者都使用 Claude Code、最小化定制
 
-### Scenario 3: Large Enterprise (50+ Developers)
+### 場景 2：中型團隊（8 位開發者）
 
-**Project:** Multi-Product Platform
+**項目：** 企業平台（第 4 級）
 
-**Organization:**
-
-- 5 product teams (8-10 devs each)
-- 1 platform team (10 devs - shared services)
-- 1 infrastructure team (5 devs)
-
-**Distribution (Feature-Based):**
+**分配（基於層級）：**
 
 ```
-Product Team A: Payments (10 epics, 2 weeks)
-Product Team B: User Mgmt (12 epics, 2 weeks)
-Product Team C: Analytics (8 epics, 1.5 weeks)
-Product Team D: Admin Tools (10 epics, 2 weeks)
-Product Team E: Mobile (15 epics, 3 weeks)
+後端（2 位開發者）：6 個 API 史詩
+前端（2 位開發者）：6 個 UI 史詩
+全棧（2 位開發者）：4 個整合史詩
+DevOps（1 位開發者）：3 個基礎設施史詩
+QA（1 位開發者）：1 個 E2E 測試史詩
 
-Platform Team: Shared Services (continuous)
-Infrastructure Team: DevOps (continuous)
-
-Total: 3-4 months
-Traditional estimate: 2-3 years
+總計：~3 週
+傳統估計：9-12 個月
 ```
 
-**BMM Setup:** Each team has own submodule config, org-wide base config, variety of IDE tools
+**BMM 設定：** Git 子模組、團隊設定儲存庫、Claude Code/Cursor 使用者混合
+
+### 場景 3：大型企業（50+ 位開發者）
+
+**項目：** 多產品平台
+
+**組織：**
+
+- 5 個產品團隊（各 8-10 位開發者）
+- 1 個平台團隊（10 位開發者 - 共享服務）
+- 1 個基礎設施團隊（5 位開發者）
+
+**分配（基於功能）：**
+
+```
+產品團隊 A：支付（10 個史詩，2 週）
+產品團隊 B：用戶管理（12 個史詩，2 週）
+產品團隊 C：分析（8 個史詩，1.5 週）
+產品團隊 D：管理工具（10 個史詩，2 週）
+產品團隊 E：行動（15 個史詩，3 週）
+
+平台團隊：共享服務（持續）
+基礎設施團隊：DevOps（持續）
+
+總計：3-4 個月
+傳統估計：2-3 年
+```
+
+**BMM 設定：** 每個團隊有自己的子模組設定、組織範圍內的基礎設定、各種 IDE 工具
 
 ---
 
-## Summary
+## 總結
 
-### Key Transformation
+### 主要轉變
 
-**Work Unit Changed:**
+**工作單位已改變：**
 
-- **Old:** Story = unit of work assignment
-- **New:** Epic = unit of work assignment
+- **舊的：** 故事 = 工作分配單位
+- **新的：** 史詩 = 工作分配單位
 
-**Why:** AI agents collapse story duration (days → hours), making epic ownership practical.
+**為什麼：** AI 代理縮短故事周期（天 → 小時），使得史詩所有權變為實際可行。
 
-### Velocity Impact
+### 速度影響
 
-- **Traditional:** Months for epic delivery, heavy coordination
-- **Agentic:** Days for epic delivery, minimal coordination
-- **Result:** 10-50× productivity gains
+- **傳統：** 數月用於史詩交付，重度協調
+- **代理：** 數天用於史詩交付，最小協調
+- **結果：** 10-50 倍生產力提升
 
-### PM/UX Evolution
+### PM/UX 演變
 
-**BMad Method enables:**
+**BMad 方法啟用：**
 
-- PMs to write AI-executable PRDs
-- UX designers to validate through working prototypes
-- Technical fluency without CS degrees
-- Orchestration of cloud AI agent teams
-- Career evolution to Full-Stack Product Lead
+- PM 撰寫 AI 可執行的 PRD
+- UX 設計師透過可工作原型進行驗證
+- 無需 CS 學位的技術流利度
+- 雲端 AI 代理團隊的編排
+- 職業演變至全棧產品領導者
 
-### Enterprise Adoption
+### 企業採用
 
-**Git submodules:** Best practice for BMM management across teams
-**Team flexibility:** Mix of tools (Claude Code, Cursor, Windsurf) with shared BMM foundation
-**Scalable patterns:** Epic-based, layer-based, feature-based distribution strategies
+**Git 子模組：** 跨團隊 BMM 管理的最佳實踐
+**團隊靈活性：** 工具組合（Claude Code、Cursor、Windsurf）與共享 BMM 基礎
+**可擴展模式：** 基於史詩、基於層級、基於功能的分配策略
 
-### The Future (2026)
+### 未來（2026）
 
-PMs write BMad PRDs → Stories auto-fed to cloud AI agents → Parallel implementation → Human review of PRs → Continuous deployment
+PM 撰寫 BMad PRD → 故事自動提供給雲端 AI 代理 → 並行實施 → PR 的人工審查 → 連續部署
 
-**The future isn't AI replacing PMs—it's AI-augmented PMs becoming 10× more powerful.**
-
----
-
-## Related Documentation
-
-- [FAQ](./faq.md) - Common questions
-- [Scale Adaptive System](./scale-adaptive-system.md) - Project levels explained
-- [Quick Start Guide](./quick-start.md) - Getting started
-- [Workflow Documentation](./README.md#-workflow-guides) - Complete workflow reference
-- [Agents Guide](./agents-guide.md) - Understanding BMad agents
+**未來不是 AI 取代 PM—而是 AI 增強的 PM 變得 10 倍更強大。**
 
 ---
 
-_BMad Method fundamentally changes how PMs work, how teams structure work, and how products get built. Understanding these patterns is essential for enterprise success in the age of AI agents._
+## 相關文件
+
+- [FAQ](./faq.md) - 常見問題
+- [規模自適應系統](./scale-adaptive-system.md) - 項目級別解釋
+- [快速入門指南](./quick-start.md) - 入門
+- [工作流文件](./README.md#-workflow-guides) - 完整工作流參考
+- [代理指南](./agents-guide.md) - 理解 BMad 代理
+
+---
+
+_BMad 方法從根本上改變了 PM 的工作方式、團隊如何組織工作以及產品如何構建。在 AI 代理時代，理解這些模式對於企業成功至關重要。_

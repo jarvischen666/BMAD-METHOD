@@ -1,371 +1,371 @@
-# Decision Architecture Workflow - Technical Reference
+# 決策架構工作流 - 技術參考
 
-**Module:** BMM (BMAD Method Module)
-**Type:** Solutioning Workflow
-
----
-
-## Overview
-
-The Decision Architecture workflow is a complete reimagining of how architectural decisions are made in the BMAD Method. Instead of template-driven documentation, this workflow facilitates an intelligent conversation that produces a **decision-focused architecture document** optimized for preventing AI agent conflicts during implementation.
+**模組:** BMM (BMAD 方法模組)
+**類型:** 解決方案工作流
 
 ---
 
-## Core Philosophy
+## 概述
 
-**The Problem**: When multiple AI agents implement different parts of a system, they make conflicting technical decisions leading to incompatible implementations.
-
-**The Solution**: A "consistency contract" that documents all critical technical decisions upfront, ensuring every agent follows the same patterns and uses the same technologies.
+決策架構工作流是對 BMAD 方法中如何做出架構決策的完全重新想像。與其說是範本驅動的文件，不如說這個工作流促進了一場智能對話，產生了一份**以決策為中心的架構文件**，最優化地防止了實施過程中 AI 代理之間的衝突。
 
 ---
 
-## Key Features
+## 核心理念
 
-### 1. Starter Template Intelligence ⭐ NEW
+**問題**: 當多個 AI 代理實施系統的不同部分時，他們會做出相互衝突的技術決策，導致實施不兼容。
 
-- Discovers relevant starter templates (create-next-app, create-t3-app, etc.)
-- Considers UX requirements when selecting templates (animations, accessibility, etc.)
-- Searches for current CLI options and defaults
-- Documents decisions made BY the starter template
-- Makes remaining architectural decisions around the starter foundation
-- First implementation story becomes "initialize with starter command"
-
-### 2. Adaptive Facilitation
-
-- Adjusts conversation style based on user skill level (beginner/intermediate/expert)
-- Experts get rapid, technical discussions
-- Beginners receive education and protection from complexity
-- Everyone produces the same high-quality output
-
-### 3. Dynamic Version Verification
-
-- NEVER trusts hardcoded version numbers
-- Uses WebSearch to find current stable versions
-- Verifies versions during the conversation
-- Documents only verified, current versions
-
-### 4. Intelligent Discovery
-
-- No rigid project type templates
-- Analyzes PRD to identify which decisions matter for THIS project
-- Uses knowledge base of decisions and patterns
-- Scales to infinite project types
-
-### 5. Collaborative Decision Making
-
-- Facilitates discussion for each critical decision
-- Presents options with trade-offs
-- Integrates advanced elicitation for innovative approaches
-- Ensures decisions are coherent and compatible
-
-### 6. Consistent Output
-
-- Structured decision collection during conversation
-- Strict document generation from collected decisions
-- Validated against hard requirements
-- Optimized for AI agent consumption
+**解決方案**: 一份「一致性契約」，事先記錄所有重要技術決策，確保每個代理都遵循相同的模式並使用相同的技術。
 
 ---
 
-## Workflow Structure
+## 關鍵特性
+
+### 1. 啟動範本智能 ⭐ 新增
+
+- 發現相關的啟動範本（create-next-app、create-t3-app 等）
+- 選擇範本時考慮使用者體驗要求（動畫、無障礙等）
+- 搜尋目前的 CLI 選項和預設值
+- 記錄由啟動範本所做的決策
+- 圍繞啟動範本基礎做出剩餘的架構決策
+- 第一個實施故事變成「使用啟動命令初始化」
+
+### 2. 適應性促進
+
+- 根據使用者技能水平調整對話風格（初學者/中級/專家）
+- 專家獲得快速、技術性的討論
+- 初學者獲得教育和複雜性保護
+- 每個人都產生相同的高品質輸出
+
+### 3. 動態版本驗證
+
+- 絕不相信硬編碼的版本號
+- 使用 WebSearch 尋找目前穩定版本
+- 在對話過程中驗證版本
+- 只記錄經過驗證的現行版本
+
+### 4. 智能發現
+
+- 沒有僵硬的專案類型範本
+- 分析 PRD 以識別哪些決策對此專案重要
+- 使用決策和模式的知識庫
+- 可擴展到無限的專案類型
+
+### 5. 協作決策制定
+
+- 為每項關鍵決策促進討論
+- 展示具有權衡的選項
+- 整合高級引出法以獲得創新方法
+- 確保決策連貫和相容
+
+### 6. 一致的輸出
+
+- 對話期間結構化決策收集
+- 從收集的決策進行嚴格的文件生成
+- 針對硬性要求進行驗證
+- 為 AI 代理消費而優化
+
+---
+
+## 工作流結構
 
 ```
-Step 0: Validate workflow and extract project configuration
-Step 0.5: Validate workflow sequencing
-Step 1: Load PRD and understand project context
-Step 2: Discover and evaluate starter templates ⭐ NEW
-Step 3: Adapt facilitation style and identify remaining decisions
-Step 4: Facilitate collaborative decision making (with version verification)
-Step 5: Address cross-cutting concerns
-Step 6: Define project structure and boundaries
-Step 7: Design novel architectural patterns (when needed) ⭐ NEW
-Step 8: Define implementation patterns to prevent agent conflicts
-Step 9: Validate architectural coherence
-Step 10: Generate decision architecture document (with initialization commands)
-Step 11: Validate document completeness
-Step 12: Final review and update workflow status
+步驟 0: 驗證工作流並提取專案配置
+步驟 0.5: 驗證工作流順序
+步驟 1: 載入 PRD 並理解專案背景
+步驟 2: 發現並評估啟動範本 ⭐ 新增
+步驟 3: 調整促進風格並識別剩餘決策
+步驟 4: 促進協作決策制定（帶版本驗證）
+步驟 5: 解決跨領域關注點
+步驟 6: 定義專案結構和邊界
+步驟 7: 設計新穎的架構模式（必要時）⭐ 新增
+步驟 8: 定義實施模式以防止代理衝突
+步驟 9: 驗證架構一致性
+步驟 10: 生成決策架構文件（含初始化命令）
+步驟 11: 驗證文件完整性
+步驟 12: 最終審查並更新工作流狀態
 ```
 
 ---
 
-## Files in This Workflow
+## 此工作流中的檔案
 
-- **workflow.yaml** - Configuration and metadata
-- **instructions.md** - The adaptive facilitation flow
-- **decision-catalog.yaml** - Knowledge base of all architectural decisions
-- **architecture-patterns.yaml** - Common patterns identified from requirements
-- **pattern-categories.csv** - Pattern principles that teach LLM what needs defining
-- **checklist.md** - Validation requirements for the output document
-- **architecture-template.md** - Strict format for the final document
+- **workflow.yaml** - 配置和中繼資料
+- **instructions.md** - 適應性促進流程
+- **decision-catalog.yaml** - 所有架構決策的知識庫
+- **architecture-patterns.yaml** - 從需求中識別的通用模式
+- **pattern-categories.csv** - 教授 LLM 需要定義什麼的模式原則
+- **checklist.md** - 輸出文件的驗證要求
+- **architecture-template.md** - 最終文件的嚴格格式
 
 ---
 
-## How It's Different from Old architecture
+## 與舊架構的不同之處
 
-| Aspect               | Old Workflow                                 | New Workflow                                    |
+| 方面               | 舊工作流                                 | 新工作流                                    |
 | -------------------- | -------------------------------------------- | ----------------------------------------------- |
-| **Approach**         | Template-driven                              | Conversation-driven                             |
-| **Project Types**    | 11 rigid types with 22+ files                | Infinite flexibility with intelligent discovery |
-| **User Interaction** | Output sections with "Continue?"             | Collaborative decision facilitation             |
-| **Skill Adaptation** | One-size-fits-all                            | Adapts to beginner/intermediate/expert          |
-| **Decision Making**  | Late in process (Step 5)                     | Upfront and central focus                       |
-| **Output**           | Multiple documents including faux tech-specs | Single decision-focused architecture            |
-| **Time**             | Confusing and slow                           | 30-90 minutes depending on skill level          |
-| **Elicitation**      | Never used                                   | Integrated at decision points                   |
+| **方法**         | 範本驅動                              | 對話驅動                             |
+| **專案類型**    | 11 個僵硬類型，含 22+ 個檔案                | 具有智能發現的無限靈活性 |
+| **使用者互動** | 含「繼續？」的輸出部分             | 協作決策促進             |
+| **技能適應** | 一種尺寸適配所有                            | 適應初學者/中級/專家          |
+| **決策制定**  | 流程後期（步驟 5）                     | 前期和中心焦點                       |
+| **輸出**           | 多份文件，包含虛假技術規格 | 單一以決策為中心的架構            |
+| **時間**             | 混亂而緩慢                           | 30-90 分鐘，取決於技能水平          |
+| **引出法**      | 從未使用                                   | 在決策點整合                   |
 
 ---
 
-## Expected Inputs
+## 預期輸入
 
-- **PRD** (Product Requirements Document) with:
-  - Functional Requirements
-  - Non-Functional Requirements
-  - Performance and compliance needs
+- **PRD**（產品需求文件），包含：
+  - 功能性需求
+  - 非功能性需求
+  - 效能和合規需求
 
-- **Epics** file with:
-  - User stories
-  - Acceptance criteria
-  - Dependencies
+- **Epics** 檔案，包含：
+  - 使用者故事
+  - 驗收標準
+  - 依賴項
 
-- **UX Spec** (Optional but valuable) with:
-  - Interface designs and interaction patterns
-  - Accessibility requirements (WCAG levels)
-  - Animation and transition needs
-  - Platform-specific UI requirements
-  - Performance expectations for interactions
-
----
-
-## Output Document
-
-A single `architecture.md` file containing:
-
-- Executive summary (2-3 sentences)
-- Project initialization command (if using starter template)
-- Decision summary table with verified versions and epic mapping
-- Complete project structure
-- Integration specifications
-- Consistency rules for AI agents
+- **UX 規格**（可選但有價值），包含：
+  - 介面設計和互動模式
+  - 無障礙需求（WCAG 級別）
+  - 動畫和轉換需求
+  - 特定平台的 UI 需求
+  - 互動的效能期望
 
 ---
 
-## How Novel Pattern Design Works
+## 輸出文件
 
-Step 7 handles unique or complex patterns that need to be INVENTED:
+包含以下內容的單一 `architecture.md` 檔案：
 
-### 1. Detection
+- 執行摘要（2-3 句）
+- 專案初始化命令（如果使用啟動範本）
+- 含驗證版本和 epic 對應的決策摘要表
+- 完整的專案結構
+- 整合規格
+- AI 代理的一致性規則
 
-The workflow analyzes the PRD for concepts that don't have standard solutions:
+---
 
-- Novel interaction patterns (e.g., "swipe to match" when Tinder doesn't exist)
-- Complex multi-epic workflows (e.g., "viral invitation system")
-- Unique data relationships (e.g., "social graph" before Facebook)
-- New paradigms (e.g., "ephemeral messages" before Snapchat)
+## 新穎模式設計如何運作
 
-### 2. Design Collaboration
+步驟 7 處理需要被發明的獨特或複雜模式：
 
-Instead of just picking technologies, the workflow helps DESIGN the solution:
+### 1. 檢測
 
-- Identifies the core problem to solve
-- Explores different approaches with the user
-- Documents how components interact
-- Creates sequence diagrams for complex flows
-- Uses elicitation to find innovative solutions
+工作流分析 PRD 中沒有標準解決方案的概念：
 
-### 3. Documentation
+- 新穎互動模式（例如，當 Tinder 不存在時的「向右滑動以匹配」）
+- 複雜的多 epic 工作流（例如，「病毒式邀請系統」）
+- 獨特的資料關係（例如，Facebook 之前的「社交圖」）
+- 新穎範式（例如，Snapchat 之前的「短暫訊息」）
 
-Novel patterns become part of the architecture with:
+### 2. 設計協作
 
-- Pattern name and purpose
-- Component interactions
-- Data flow diagrams
-- Which epics/stories are affected
-- Implementation guidance for agents
+工作流不只是選擇技術，還幫助設計解決方案：
 
-### 4. Example
+- 識別要解決的核心問題
+- 與使用者探索不同的方法
+- 記錄組件的互動方式
+- 為複雜流程創建序列圖
+- 使用引出法找到創新解決方案
+
+### 3. 文件
+
+新穎模式成為架構的一部分，包含：
+
+- 模式名稱和目的
+- 組件互動
+- 資料流圖
+- 哪些 epic/故事受到影響
+- 代理的實施指導
+
+### 4. 範例
 
 ```
-PRD: "Users can create 'circles' of friends with overlapping membership"
+PRD: 「使用者可以建立具有重疊成員的『圓圈』朋友群」
 ↓
-Workflow detects: This is a novel social structure pattern
+工作流檢測: 這是一個新穎的社交結構模式
 ↓
-Designs with user: Circle membership model, permission cascading, UI patterns
+與使用者設計: 圓圈成員身份模型、權限級聯、UI 模式
 ↓
-Documents: "Circle Pattern" with component design and data flow
+文件: 「圓圈模式」，含組件設計和資料流
 ↓
-All agents understand how to implement circle-related features consistently
-```
-
----
-
-## How Implementation Patterns Work
-
-Step 8 prevents agent conflicts by defining patterns for consistency:
-
-### 1. The Core Principle
-
-> "Any time multiple agents might make the SAME decision DIFFERENTLY, that's a pattern to capture"
-
-The LLM asks: "What could an agent encounter where they'd have to guess?"
-
-### 2. Pattern Categories (principles, not prescriptions)
-
-- **Naming**: How things are named (APIs, database fields, files)
-- **Structure**: How things are organized (folders, modules, layers)
-- **Format**: How data is formatted (JSON structures, responses)
-- **Communication**: How components talk (events, messages, protocols)
-- **Lifecycle**: How states change (workflows, transitions)
-- **Location**: Where things go (URLs, paths, storage)
-- **Consistency**: Cross-cutting concerns (dates, errors, logs)
-
-### 3. LLM Intelligence
-
-- Uses the principle to identify patterns beyond the 7 categories
-- Figures out what specific patterns matter for chosen tech
-- Only asks about patterns that could cause conflicts
-- Skips obvious patterns that the tech choice determines
-
-### 4. Example
-
-```
-Tech chosen: REST API + PostgreSQL + React
-↓
-LLM identifies needs:
-- REST: URL structure, response format, status codes
-- PostgreSQL: table naming, column naming, FK patterns
-- React: component structure, state management, test location
-↓
-Facilitates each with user
-↓
-Documents as Implementation Patterns in architecture
+所有代理都理解如何一致地實施與圓圈相關的功能
 ```
 
 ---
 
-## How Starter Templates Work
+## 實施模式如何運作
 
-When the workflow detects a project type that has a starter template:
+步驟 8 通過定義一致性模式來防止代理衝突：
 
-1. **Discovery**: Searches for relevant starter templates based on PRD
-2. **Investigation**: Looks up current CLI options and defaults
-3. **Presentation**: Shows user what the starter provides
-4. **Integration**: Documents starter decisions as "PROVIDED BY STARTER"
-5. **Continuation**: Only asks about decisions NOT made by starter
-6. **Documentation**: Includes exact initialization command in architecture
+### 1. 核心原則
 
-### Example Flow
+> 「任何時候，多個代理都可能以不同的方式做出相同的決策，這就是要記錄的模式」
+
+LLM 提出問題：「代理可能遇到什麼情況，他們必須猜測？」
+
+### 2. 模式類別（原則，而非規定）
+
+- **命名**: 事物如何命名（API、資料庫欄位、檔案）
+- **結構**: 事物如何組織（資料夾、模組、層）
+- **格式**: 資料如何格式化（JSON 結構、回應）
+- **通訊**: 組件如何交流（事件、訊息、協議）
+- **生命週期**: 狀態如何變化（工作流、轉換）
+- **位置**: 事物存放位置（URL、路徑、儲存）
+- **一致性**: 跨領域關注點（日期、錯誤、日誌）
+
+### 3. LLM 智能
+
+- 使用原則識別超出 7 個類別的模式
+- 確定對選定技術重要的特定模式
+- 只詢問可能導致衝突的模式
+- 跳過技術選擇決定的明顯模式
+
+### 4. 範例
 
 ```
-PRD says: "Next.js web application with authentication"
+選定技術: REST API + PostgreSQL + React
 ↓
-Workflow finds: create-next-app and create-t3-app
+LLM 識別需求:
+- REST: URL 結構、回應格式、狀態碼
+- PostgreSQL: 表命名、欄位命名、FK 模式
+- React: 組件結構、狀態管理、測試位置
 ↓
-User chooses: create-t3-app (includes auth setup)
+與使用者逐一促進
 ↓
-Starter provides: Next.js, TypeScript, tRPC, Prisma, NextAuth, Tailwind
-↓
-Workflow only asks about: Database choice, deployment target, additional services
-↓
-First story becomes: "npx create t3-app@latest my-app --trpc --nextauth --prisma"
+在架構中記錄為實施模式
 ```
 
 ---
 
-## Usage
+## 啟動範本如何運作
+
+當工作流檢測到具有啟動範本的專案類型時：
+
+1. **發現**: 根據 PRD 搜尋相關的啟動範本
+2. **調查**: 查詢目前的 CLI 選項和預設值
+3. **呈現**: 向使用者顯示啟動範本提供的功能
+4. **整合**: 將啟動範本決策記錄為「由啟動範本提供」
+5. **繼續**: 只詢問啟動範本未做出的決策
+6. **文件**: 在架構中包含確切的初始化命令
+
+### 範例流程
+
+```
+PRD 說: 「具有身份驗證的 Next.js Web 應用」
+↓
+工作流找到: create-next-app 和 create-t3-app
+↓
+使用者選擇: create-t3-app（包含身份驗證設定）
+↓
+啟動範本提供: Next.js、TypeScript、tRPC、Prisma、NextAuth、Tailwind
+↓
+工作流只詢問: 資料庫選擇、部署目標、額外服務
+↓
+第一個故事變成: 「npx create t3-app@latest my-app --trpc --nextauth --prisma」
+```
+
+---
+
+## 使用方式
 
 ```bash
-# In your BMAD-enabled project
+# 在你啟用 BMAD 的專案中
 workflow architecture
 ```
 
-The AI agent will:
+AI 代理將：
 
-1. Load your PRD and epics
-2. Identify critical decisions needed
-3. Facilitate discussion on each decision
-4. Generate a comprehensive architecture document
-5. Validate completeness
-
----
-
-## Design Principles
-
-1. **Facilitation over Prescription** - Guide users to good decisions rather than imposing templates
-2. **Intelligence over Templates** - Use AI understanding rather than rigid structures
-3. **Decisions over Details** - Focus on what prevents agent conflicts, not implementation minutiae
-4. **Adaptation over Uniformity** - Meet users where they are while ensuring quality output
-5. **Collaboration over Output** - The conversation matters as much as the document
+1. 載入你的 PRD 和 epics
+2. 識別所需的關鍵決策
+3. 促進每項決策的討論
+4. 生成綜合的架構文件
+5. 驗證完整性
 
 ---
 
-## For Developers
+## 設計原則
 
-This workflow assumes:
-
-- Single developer + AI agents (not teams)
-- Speed matters (decisions in minutes, not days)
-- AI agents need clear constraints to prevent conflicts
-- The architecture document is for agents, not humans
-
----
-
-## Migration from architecture
-
-Projects using the old `architecture` workflow should:
-
-1. Complete any in-progress architecture work
-2. Use `architecture` for new projects
-3. The old workflow remains available but is deprecated
+1. **促進而非規定** - 引導使用者做出好決策，而不是強加範本
+2. **智能而非範本** - 使用 AI 理解而非僵硬結構
+3. **決策而非細節** - 聚焦於防止代理衝突的因素，不是實施細節
+4. **適應而非統一** - 在確保品質輸出的同時滿足使用者的需求
+5. **協作而非輸出** - 對話與文件一樣重要
 
 ---
 
-## Version History
+## 給開發者
 
-**1.3.2** - UX specification integration and fuzzy file matching
+此工作流假設：
 
-- Added UX spec as optional input with fuzzy file matching
-- Updated workflow.yaml with input file references
-- Starter template selection now considers UX requirements
-- Added UX alignment validation to checklist
-- Instructions use variable references for flexible file names
-
-**1.3.1** - Workflow refinement and standardization
-
-- Added workflow status checking at start (Steps 0 and 0.5)
-- Added workflow status updating at end (Step 12)
-- Reorganized step numbering for clarity (removed fractional steps)
-- Enhanced with intent-based approach throughout
-- Improved cohesiveness across all workflow components
-
-**1.3.0** - Novel pattern design for unique architectures
-
-- Added novel pattern design (now Step 7, formerly Step 5.3)
-- Detects novel concepts in PRD that need architectural invention
-- Facilitates design collaboration with sequence diagrams
-- Uses elicitation for innovative approaches
-- Documents custom patterns for multi-epic consistency
-
-**1.2.0** - Implementation patterns for agent consistency
-
-- Added implementation patterns (now Step 8, formerly Step 5.5)
-- Created principle-based pattern-categories.csv (7 principles, not 118 prescriptions)
-- Core principle: "What could agents decide differently?"
-- LLM uses principle to identify patterns beyond the categories
-- Prevents agent conflicts through intelligent pattern discovery
-
-**1.1.0** - Enhanced with starter template discovery and version verification
-
-- Added intelligent starter template detection and integration (now Step 2)
-- Added dynamic version verification via web search
-- Starter decisions are documented as "PROVIDED BY STARTER"
-- First implementation story uses starter initialization command
-
-**1.0.0** - Initial release replacing architecture workflow
+- 單一開發者 + AI 代理（不是團隊）
+- 速度很重要（決策在分鐘內，而不是天數）
+- AI 代理需要明確的約束以防止衝突
+- 架構文件是給代理的，而不是人類
 
 ---
 
-**Related Documentation:**
+## 從舊架構遷移
 
-- [Solutioning Workflows](./workflows-solutioning.md)
-- [Planning Workflows](./workflows-planning.md)
-- [Scale Adaptive System](./scale-adaptive-system.md)
+使用舊 `architecture` 工作流的專案應該：
+
+1. 完成任何進行中的架構工作
+2. 在新專案中使用 `architecture`
+3. 舊工作流仍然可用但已棄用
+
+---
+
+## 版本歷史
+
+**1.3.2** - UX 規格整合和模糊檔案匹配
+
+- 新增 UX 規格作為可選輸入，帶有模糊檔案匹配
+- 使用輸入檔案參考更新 workflow.yaml
+- 啟動範本選擇現在考慮 UX 需求
+- 在檢查清單中新增 UX 對齊驗證
+- 指示使用變數參考以實現靈活的檔案名稱
+
+**1.3.1** - 工作流改進和標準化
+
+- 在開始時新增工作流狀態檢查（步驟 0 和 0.5）
+- 在結束時新增工作流狀態更新（步驟 12）
+- 重新組織步驟編號以求清晰（移除分數步驟）
+- 整個過程中增強了意圖導向的方法
+- 改進了所有工作流組件的凝聚力
+
+**1.3.0** - 為獨特架構設計新穎模式
+
+- 新增新穎模式設計（現為步驟 7，原為步驟 5.3）
+- 檢測 PRD 中需要架構發明的新穎概念
+- 使用序列圖促進設計協作
+- 使用引出法獲得創新方法
+- 記錄自訂模式以實現多 epic 一致性
+
+**1.2.0** - 代理一致性的實施模式
+
+- 新增實施模式（現為步驟 8，原為步驟 5.5）
+- 建立了基於原則的 pattern-categories.csv（7 個原則，而非 118 個規定）
+- 核心原則：「代理可能以不同方式決策什麼？」
+- LLM 使用原則來識別類別以外的模式
+- 通過智能模式發現防止代理衝突
+
+**1.1.0** - 使用啟動範本發現和版本驗證增強
+
+- 新增智能啟動範本檢測和整合（現為步驟 2）
+- 通過 web 搜尋新增動態版本驗證
+- 啟動範本決策記錄為「由啟動範本提供」
+- 第一個實施故事使用啟動範本初始化命令
+
+**1.0.0** - 初始版本，取代架構工作流
+
+---
+
+**相關文件:**
+
+- [解決方案工作流](./workflows-solutioning.md)
+- [規劃工作流](./workflows-planning.md)
+- [規模適應系統](./scale-adaptive-system.md)

@@ -1,63 +1,63 @@
-# BMM Solutioning Workflows (Phase 3)
+# BMM 解決方案制定工作流程 (第 3 階段)
 
-**Reading Time:** ~8 minutes
+**閱讀時間：** 約 8 分鐘
 
-## Overview
+## 概述
 
-Phase 3 (Solutioning) workflows translate **what** to build (from Planning) into **how** to build it (technical design). This phase prevents agent conflicts in multi-epic projects by documenting architectural decisions before implementation begins.
+第 3 階段 (解決方案制定) 工作流程將 **要建立什麼** (來自規劃) 轉譯為 **如何建立** (技術設計)。此階段通過在實施開始前記錄架構決策，防止多史詩專案中的代理衝突。
 
-**Key principle:** Make technical decisions explicit and documented so all agents implement consistently. Prevent one agent choosing REST while another chooses GraphQL.
+**關鍵原則：** 使技術決策明確且有文件記錄，以便所有代理一致地實施。防止一個代理選擇 REST，而另一個代理選擇 GraphQL。
 
-**Required for:** BMad Method (complex projects), Enterprise Method
+**必需用途：** BMad 方法 (複雜專案)、企業方法
 
-**Optional for:** BMad Method (simple projects), Quick Flow (skip entirely)
+**可選用途：** BMad 方法 (簡單專案)、快速流程 (完全跳過)
 
 ---
 
-## Phase 3 Solutioning Workflow Map
+## 第 3 階段解決方案制定工作流程圖
 
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': { 'primaryColor':'#fff','primaryTextColor':'#000','primaryBorderColor':'#000','lineColor':'#000','fontSize':'16px','fontFamily':'arial'}}}%%
 graph TB
-    FromPlanning["<b>FROM Phase 2 Planning</b><br/>PRD/GDD/Tech-Spec complete"]
+    FromPlanning["<b>來自第 2 階段規劃</b><br/>PRD/GDD/技術規格完成"]
 
-    subgraph QuickFlow["<b>QUICK FLOW PATH</b>"]
+    subgraph QuickFlow["<b>快速流程路徑</b>"]
         direction TB
-        SkipArch["<b>Skip Phase 3</b><br/>Go directly to Implementation"]
+        SkipArch["<b>跳過第 3 階段</b><br/>直接進行實施"]
     end
 
-    subgraph BMadEnterprise["<b>BMAD METHOD + ENTERPRISE (Same Start)</b>"]
+    subgraph BMadEnterprise["<b>BMAD 方法 + 企業 (相同開始)</b>"]
         direction TB
-        Architecture["<b>Architect: architecture</b><br/>System design + ADRs"]
+        Architecture["<b>架構師：架構</b><br/>系統設計 + ADRs"]
 
-        subgraph Optional["<b>ENTERPRISE ADDITIONS (Optional)</b>"]
+        subgraph Optional["<b>企業附加功能 (可選)</b>"]
             direction LR
-            SecArch["<b>Architect: security-architecture</b><br/>(Future)"]
-            DevOps["<b>Architect: devops-strategy</b><br/>(Future)"]
+            SecArch["<b>架構師：安全架構</b><br/>(未來)"]
+            DevOps["<b>架構師：DevOps 策略</b><br/>(未來)"]
         end
 
-        GateCheck["<b>Architect: solutioning-gate-check</b><br/>Validation before Phase 4"]
+        GateCheck["<b>架構師：解決方案制定閘口檢查</b><br/>第 4 階段前驗證"]
 
-        Architecture -.->|Enterprise only| Optional
+        Architecture -.->|僅限企業| Optional
         Architecture --> GateCheck
         Optional -.-> GateCheck
     end
 
-    subgraph Result["<b>GATE CHECK RESULTS</b>"]
+    subgraph Result["<b>閘口檢查結果</b>"]
         direction LR
-        Pass["✅ PASS<br/>Proceed to Phase 4"]
-        Concerns["⚠️ CONCERNS<br/>Proceed with caution"]
-        Fail["❌ FAIL<br/>Resolve issues first"]
+        Pass["✅ 通過<br/>進行第 4 階段"]
+        Concerns["⚠️ 關切<br/>謹慎進行"]
+        Fail["❌ 失敗<br/>先解決問題"]
     end
 
-    FromPlanning -->|Quick Flow| QuickFlow
-    FromPlanning -->|BMad Method<br/>or Enterprise| Architecture
+    FromPlanning -->|快速流程| QuickFlow
+    FromPlanning -->|BMAD 方法<br/>或企業| Architecture
 
-    QuickFlow --> Phase4["<b>Phase 4: Implementation</b>"]
+    QuickFlow --> Phase4["<b>第 4 階段：實施</b>"]
     GateCheck --> Result
     Pass --> Phase4
     Concerns --> Phase4
-    Fail -.->|Fix issues| Architecture
+    Fail -.->|修正問題| Architecture
 
     style FromPlanning fill:#e1bee7,stroke:#6a1b9a,stroke-width:2px,color:#000
     style QuickFlow fill:#c5e1a5,stroke:#33691e,stroke-width:3px,color:#000
@@ -78,424 +78,424 @@ graph TB
 
 ---
 
-## Quick Reference
+## 快速參考
 
-| Workflow                   | Agent     | Track                    | Purpose                                     |
+| 工作流程                   | 代理     | 追蹤                    | 目的                                     |
 | -------------------------- | --------- | ------------------------ | ------------------------------------------- |
-| **architecture**           | Architect | BMad Method, Enterprise  | Technical architecture and design decisions |
-| **solutioning-gate-check** | Architect | BMad Complex, Enterprise | Validate planning/solutioning completeness  |
+| **架構**           | 架構師 | BMad 方法、企業  | 技術架構與設計決策 |
+| **解決方案制定閘口檢查** | 架構師 | BMad 複雜、企業 | 驗證規劃/解決方案制定完整性  |
 
-**When to Skip Solutioning:**
+**何時跳過解決方案制定：**
 
-- **Quick Flow:** Simple changes don't need architecture → Skip to Phase 4
+- **快速流程：** 簡單更改不需要架構 → 跳到第 4 階段
 
-**When Solutioning is Required:**
+**何時需要解決方案制定：**
 
-- **BMad Method:** Multi-epic projects need architecture to prevent conflicts
-- **Enterprise:** Same as BMad Method, plus optional extended workflows (test architecture, security architecture, devops strategy) added AFTER architecture but BEFORE gate check
+- **BMad 方法：** 多史詩專案需要架構以防止衝突
+- **企業：** 與 BMad 方法相同，加上可選的擴展工作流 (測試架構、安全架構、DevOps 策略) 在架構之後但閘口檢查之前新增
 
 ---
 
-## Why Solutioning Matters
+## 為什麼解決方案制定重要
 
-### The Problem Without Solutioning
-
-```
-Agent 1 implements Epic 1 using REST API
-Agent 2 implements Epic 2 using GraphQL
-Result: Inconsistent API design, integration nightmare
-```
-
-### The Solution With Solutioning
+### 沒有解決方案制定的問題
 
 ```
-architecture workflow decides: "Use GraphQL for all APIs"
-All agents follow architecture decisions
-Result: Consistent implementation, no conflicts
+代理 1 使用 REST API 實施史詩 1
+代理 2 使用 GraphQL 實施史詩 2
+結果：API 設計不一致，整合困難
 ```
 
-### Solutioning vs Planning
+### 使用解決方案制定的解決方案
 
-| Aspect   | Planning (Phase 2) | Solutioning (Phase 3)    |
+```
+架構工作流程決定：「所有 API 都使用 GraphQL」
+所有代理遵循架構決策
+結果：實施一致，無衝突
+```
+
+### 解決方案制定 vs 規劃
+
+| 方面   | 規劃 (第 2 階段) | 解決方案制定 (第 3 階段)    |
 | -------- | ------------------ | ------------------------ |
-| Question | What and Why?      | How?                     |
-| Output   | Requirements       | Technical Design         |
-| Agent    | PM                 | Architect                |
-| Audience | Stakeholders       | Developers               |
-| Document | PRD/GDD            | Architecture + Tech Spec |
-| Level    | Business logic     | Implementation detail    |
+| 問題 | 什麼和為什麼？      | 如何？                     |
+| 輸出   | 需求       | 技術設計         |
+| 代理    | 產品經理                 | 架構師                |
+| 受眾 | 利益相關者       | 開發人員               |
+| 文件 | PRD/GDD            | 架構 + 技術規格 |
+| 級別    | 業務邏輯     | 實施細節    |
 
 ---
 
-## Workflow Descriptions
+## 工作流程描述
 
-### architecture
+### 架構
 
-**Purpose:** Make technical decisions explicit to prevent agent conflicts. Produces decision-focused architecture document optimized for AI consistency.
+**目的：** 使技術決策明確，以防止代理衝突。產生決策導向的架構文件，優化用於人工智慧一致性。
 
-**Agent:** Architect
+**代理：** 架構師
 
-**When to Use:**
+**何時使用：**
 
-- Multi-epic projects (BMad Complex, Enterprise)
-- Cross-cutting technical concerns
-- Multiple agents implementing different parts
-- Integration complexity exists
-- Technology choices need alignment
+- 多史詩專案 (BMad 複雜、企業)
+- 跨領域技術考量
+- 多個代理實施不同部分
+- 存在整合複雜性
+- 技術選擇需要對齊
 
-**When to Skip:**
+**何時跳過：**
 
-- Quick Flow (simple changes)
-- BMad Method Simple with straightforward tech stack
-- Single epic with clear technical approach
+- 快速流程 (簡單更改)
+- BMad 方法簡單，具有直接的技術堆棧
+- 單一史詩，具有清晰的技術方法
 
-**Adaptive Conversation Approach:**
+**適應性對話方法：**
 
-This is NOT a template filler. The architecture workflow:
+這不是模板填充。架構工作流程：
 
-1. **Discovers** technical needs through conversation
-2. **Proposes** architectural options with trade-offs
-3. **Documents** decisions that prevent agent conflicts
-4. **Focuses** on decision points, not exhaustive documentation
+1. **發現** 通過對話的技術需求
+2. **提議** 具有權衡的架構選項
+3. **記錄** 防止代理衝突的決策
+4. **專注於** 決策點，而不是詳盡的文件
 
-**Key Outputs:**
+**主要輸出：**
 
-**architecture.md** containing:
+**架構.md** 包含：
 
-1. **Architecture Overview** - System context, principles, style
-2. **System Architecture** - High-level diagram, component interactions, communication patterns
-3. **Data Architecture** - Database design, state management, caching, data flow
-4. **API Architecture** - API style (REST/GraphQL/gRPC), auth, versioning, error handling
-5. **Frontend Architecture** (if applicable) - Framework, state management, component architecture, routing
-6. **Integration Architecture** - Third-party integrations, message queuing, event-driven patterns
-7. **Security Architecture** - Auth/authorization, data protection, security boundaries
-8. **Deployment Architecture** - Deployment model, CI/CD, environment strategy, monitoring
-9. **Architecture Decision Records (ADRs)** - Key decisions with context, options, trade-offs, rationale
-10. **Epic-Specific Guidance** - Technical notes per epic, implementation priorities, dependencies
-11. **Standards and Conventions** - Directory structure, naming conventions, code organization, testing
+1. **架構概述** - 系統背景、原則、風格
+2. **系統架構** - 高級圖表、組件互動、通信模式
+3. **數據架構** - 數據庫設計、狀態管理、快取、數據流
+4. **API 架構** - API 風格 (REST/GraphQL/gRPC)、認證、版本控制、錯誤處理
+5. **前端架構** (如適用) - 框架、狀態管理、組件架構、路由
+6. **整合架構** - 第三方整合、訊息隊列、事件驅動模式
+7. **安全架構** - 認證/授權、數據保護、安全邊界
+8. **部署架構** - 部署模式、CI/CD、環境策略、監控
+9. **架構決策記錄 (ADRs)** - 關鍵決策及其背景、選項、權衡、原理
+10. **史詩特定指南** - 每個史詩的技術說明、實施優先級、依賴關係
+11. **標準和慣例** - 目錄結構、命名慣例、代碼組織、測試
 
-**ADR Format (Brief):**
+**ADR 格式 (簡要)：**
 
 ```markdown
-## ADR-001: Use GraphQL for All APIs
+## ADR-001：所有 API 都使用 GraphQL
 
-**Status:** Accepted | **Date:** 2025-11-02
+**狀態：** 已接受 | **日期：** 2025-11-02
 
-**Context:** PRD requires flexible querying across multiple epics
+**背景：** PRD 要求跨多個史詩進行靈活查詢
 
-**Decision:** Use GraphQL for all client-server communication
+**決策：** 所有客戶端-服務器通信都使用 GraphQL
 
-**Options Considered:**
+**考慮的選項：**
 
-1. REST - Familiar but requires multiple endpoints
-2. GraphQL - Flexible querying, learning curve
-3. gRPC - High performance, poor browser support
+1. REST - 熟悉但需要多個端點
+2. GraphQL - 靈活查詢、學習曲線
+3. gRPC - 高性能，瀏覽器支持不佳
 
-**Rationale:**
+**原理：**
 
-- PRD requires flexible data fetching (Epic 1, 3)
-- Mobile app needs bandwidth optimization (Epic 2)
-- Team has GraphQL experience
+- PRD 要求靈活的數據提取 (史詩 1、3)
+- 行動應用程式需要帶寬優化 (史詩 2)
+- 團隊有 GraphQL 經驗
 
-**Consequences:**
+**後果：**
 
-- Positive: Flexible querying, reduced versioning
-- Negative: Caching complexity, N+1 query risk
-- Mitigation: Use DataLoader for batching
+- 正面：靈活查詢、減少版本控制
+- 負面：快取複雜性、N+1 查詢風險
+- 緩解：使用 DataLoader 進行批量處理
 
-**Implications for Epics:**
+**對史詩的影響：**
 
-- Epic 1: User Management → GraphQL mutations
-- Epic 2: Mobile App → Optimized queries
+- 史詩 1：用戶管理 → GraphQL 變更
+- 史詩 2：行動應用程式 → 優化的查詢
 ```
 
-**Example:** E-commerce platform → Monolith + PostgreSQL + Redis + Next.js + GraphQL, with ADRs explaining each choice and epic-specific guidance.
+**示例：** 電子商務平台 → 單體應用 + PostgreSQL + Redis + Next.js + GraphQL，使用 ADRs 解釋每項選擇和史詩特定指南。
 
-**Integration:** Feeds into Phase 4 (Implementation). All dev agents reference architecture during implementation.
-
----
-
-### solutioning-gate-check
-
-**Purpose:** Systematically validate that planning and solutioning are complete and aligned before Phase 4 implementation. Ensures PRD, architecture, and stories are cohesive with no gaps.
-
-**Agent:** Architect
-
-**When to Use:**
-
-- **Always** before Phase 4 for BMad Complex and Enterprise projects
-- After architecture workflow completes
-- Before sprint-planning workflow
-- When stakeholders request readiness check
-
-**When to Skip:**
-
-- Quick Flow (no solutioning)
-- BMad Simple (no gate check required)
-
-**Purpose of Gate Check:**
-
-**Prevents:**
-
-- ❌ Architecture doesn't address all epics
-- ❌ Stories conflict with architecture decisions
-- ❌ Requirements ambiguous or contradictory
-- ❌ Missing critical dependencies
-
-**Ensures:**
-
-- ✅ PRD → Architecture → Stories alignment
-- ✅ All epics have clear technical approach
-- ✅ No contradictions or gaps
-- ✅ Team ready to implement
-
-**Check Criteria:**
-
-**PRD/GDD Completeness:**
-
-- Problem statement clear and evidence-based
-- Success metrics defined
-- User personas identified
-- Feature requirements complete
-- All epics defined with objectives
-- Non-functional requirements (NFRs) specified
-- Risks and assumptions documented
-
-**Architecture Completeness:**
-
-- System architecture defined
-- Data architecture specified
-- API architecture decided
-- Key ADRs documented
-- Security architecture addressed
-- Epic-specific guidance provided
-- Standards and conventions defined
-
-**Epic/Story Completeness:**
-
-- All PRD features mapped to stories
-- Stories have acceptance criteria
-- Stories prioritized (P0/P1/P2/P3)
-- Dependencies identified
-- Story sequencing logical
-
-**Alignment Checks:**
-
-- Architecture addresses all PRD requirements
-- Stories align with architecture decisions
-- No contradictions between epics
-- NFRs have technical approach
-- Integration points clear
-
-**Gate Decision Logic:**
-
-**✅ PASS**
-
-- All critical criteria met
-- Minor gaps acceptable with documented plan
-- **Action:** Proceed to Phase 4
-
-**⚠️ CONCERNS**
-
-- Some criteria not met but not blockers
-- Gaps identified with clear resolution path
-- **Action:** Proceed with caution, address gaps in parallel
-
-**❌ FAIL**
-
-- Critical gaps or contradictions
-- Architecture missing key decisions
-- Stories conflict with PRD/architecture
-- **Action:** BLOCK Phase 4, resolve issues first
-
-**Key Outputs:**
-
-**solutioning-gate-check.md** containing:
-
-1. Executive Summary (PASS/CONCERNS/FAIL)
-2. Completeness Assessment (scores for PRD, Architecture, Epics)
-3. Alignment Assessment (PRD↔Architecture, Architecture↔Epics, cross-epic consistency)
-4. Quality Assessment (story quality, dependencies, risks)
-5. Gaps and Recommendations (critical/minor gaps, remediation)
-6. Gate Decision with rationale
-7. Next Steps
-
-**Example:** E-commerce platform → CONCERNS ⚠️ due to missing security architecture and undefined payment gateway. Recommendation: Complete security section and add payment gateway ADR before proceeding.
+**整合：** 進入第 4 階段 (實施)。所有開發代理在實施期間參考架構。
 
 ---
 
-## Integration with Planning and Implementation
+### 解決方案制定閘口檢查
 
-### Planning → Solutioning Flow
+**目的：** 系統地驗證規劃和解決方案制定在第 4 階段實施前已完成並對齊。確保 PRD、架構和故事相成一體，無間隙。
 
-**Quick Flow:**
+**代理：** 架構師
+
+**何時使用：**
+
+- **總是** 在 BMad 複雜和企業專案的第 4 階段之前
+- 架構工作流程完成後
+- sprint 規劃工作流程之前
+- 當利益相關者要求準備狀況檢查時
+
+**何時跳過：**
+
+- 快速流程 (無解決方案制定)
+- BMad 簡單 (無需閘口檢查)
+
+**閘口檢查的目的：**
+
+**防止：**
+
+- ❌ 架構不涵蓋所有史詩
+- ❌ 故事與架構決策衝突
+- ❌ 需求模糊或矛盾
+- ❌ 缺少關鍵依賴關係
+
+**確保：**
+
+- ✅ PRD → 架構 → 故事對齊
+- ✅ 所有史詩都有清晰的技術方法
+- ✅ 無矛盾或間隙
+- ✅ 團隊準備好實施
+
+**檢查標準：**
+
+**PRD/GDD 完整性：**
+
+- 問題陳述清晰且基於證據
+- 定義成功指標
+- 識別用戶角色
+- 功能需求完整
+- 所有史詩都定義有目標
+- 指定非功能性需求 (NFRs)
+- 記錄風險和假設
+
+**架構完整性：**
+
+- 定義系統架構
+- 指定數據架構
+- 決定 API 架構
+- 記錄關鍵 ADRs
+- 解決安全架構
+- 提供史詩特定指南
+- 定義標準和慣例
+
+**史詩/故事完整性：**
+
+- 將所有 PRD 功能映射到故事
+- 故事具有驗收標準
+- 故事優先級 (P0/P1/P2/P3)
+- 識別依賴關係
+- 故事序列邏輯
+
+**對齊檢查：**
+
+- 架構涵蓋所有 PRD 需求
+- 故事與架構決策對齊
+- 史詩間無矛盾
+- NFRs 有技術方法
+- 整合點清晰
+
+**閘口決策邏輯：**
+
+**✅ 通過**
+
+- 所有關鍵標準都符合
+- 小間隙可接受，附帶文件計劃
+- **行動：** 進行第 4 階段
+
+**⚠️ 關切**
+
+- 某些標準未符合但不是阻礙者
+- 識別有明確解決路徑的間隙
+- **行動：** 謹慎進行，並行解決間隙
+
+**❌ 失敗**
+
+- 關鍵間隙或矛盾
+- 架構缺少關鍵決策
+- 故事與 PRD/架構衝突
+- **行動：** 阻止第 4 階段，先解決問題
+
+**主要輸出：**
+
+**解決方案制定閘口檢查.md** 包含：
+
+1. 執行摘要 (通過/關切/失敗)
+2. 完整性評估 (PRD、架構、史詩的分數)
+3. 對齐評估 (PRD↔架構、架構↔史詩、跨史詩一致性)
+4. 質量評估 (故事質量、依賴關係、風險)
+5. 間隙和建議 (關鍵/小間隙、補救)
+6. 附帶原理的閘口決策
+7. 後續步驟
+
+**示例：** 電子商務平台 → 關切 ⚠️ 因缺少安全架構和未定義的支付閘口。建議：完成安全部分並在繼續之前新增支付閘口 ADR。
+
+---
+
+## 與規劃和實施的整合
+
+### 規劃 → 解決方案制定流程
+
+**快速流程：**
 
 ```
-Planning (tech-spec by PM)
-  → Skip Solutioning
-  → Phase 4 (Implementation)
+規劃 (產品經理制定的技術規格)
+  → 跳過解決方案制定
+  → 第 4 階段 (實施)
 ```
 
-**BMad Method:**
+**BMad 方法：**
 
 ```
-Planning (prd by PM)
-  → architecture (Architect)
-  → solutioning-gate-check (Architect)
-  → Phase 4 (Implementation)
+規劃 (產品經理制定的 PRD)
+  → 架構 (架構師)
+  → 解決方案制定閘口檢查 (架構師)
+  → 第 4 階段 (實施)
 ```
 
-**Enterprise:**
+**企業：**
 
 ```
-Planning (prd by PM - same as BMad Method)
-  → architecture (Architect)
-  → Optional: security-architecture (Architect, future)
-  → Optional: devops-strategy (Architect, future)
-  → solutioning-gate-check (Architect)
-  → Phase 4 (Implementation)
+規劃 (產品經理制定的 PRD - 與 BMad 方法相同)
+  → 架構 (架構師)
+  → 可選：安全架構 (架構師，未來)
+  → 可選：DevOps 策略 (架構師，未來)
+  → 解決方案制定閘口檢查 (架構師)
+  → 第 4 階段 (實施)
 ```
 
-**Note on TEA (Test Architect):** TEA is fully operational with 8 workflows across all phases. TEA validates architecture testability during Phase 3 reviews but does not have a dedicated solutioning workflow. TEA's primary setup occurs in Phase 2 (`*framework`, `*ci`, `*test-design`) and testing execution in Phase 4 (`*atdd`, `*automate`, `*test-review`, `*trace`, `*nfr-assess`).
+**關於 TEA (測試架構師) 的註記：** TEA 在所有階段都完全運作，擁有 8 個工作流程。TEA 在第 3 階段審查期間驗證架構可測試性，但沒有專門的解決方案制定工作流程。TEA 的主要設置發生在第 2 階段 (`*framework`、`*ci`、`*test-design`)，測試執行在第 4 階段 (`*atdd`、`*automate`、`*test-review`、`*trace`、`*nfr-assess`)。
 
-**Note:** Enterprise uses the same planning and architecture as BMad Method. The only difference is optional extended workflows added AFTER architecture but BEFORE gate check.
+**註記：** 企業使用與 BMad 方法相同的規劃和架構。唯一的區別是在架構之後但閘口檢查之前添加的可選擴展工作流程。
 
-### Solutioning → Implementation Handoff
+### 解決方案制定 → 實施交接
 
-**Documents Produced:**
+**產生的文件：**
 
-1. **architecture.md** → Guides all dev agents during implementation
-2. **ADRs** (in architecture) → Referenced by agents for technical decisions
-3. **solutioning-gate-check.md** → Confirms readiness for Phase 4
+1. **架構.md** → 在實施期間引導所有開發代理
+2. **ADRs** (在架構中) → 代理參考用於技術決策
+3. **解決方案制定閘口檢查.md** → 確認第 4 階段的準備狀況
 
-**How Implementation Uses Solutioning:**
+**實施如何使用解決方案制定：**
 
-- **sprint-planning** - Loads architecture for epic sequencing
-- **dev-story** - References architecture decisions and ADRs
-- **code-review** - Validates code follows architectural standards
-
----
-
-## Best Practices
-
-### 1. Make Decisions Explicit
-
-Don't leave technology choices implicit. Document decisions with rationale in ADRs so agents understand context.
-
-### 2. Focus on Agent Conflicts
-
-Architecture's primary job is preventing conflicting implementations. Focus on cross-cutting concerns.
-
-### 3. Use ADRs for Key Decisions
-
-Every significant technology choice should have an ADR explaining "why", not just "what".
-
-### 4. Keep It Practical
-
-Don't over-architect simple projects. BMad Simple projects need simple architecture.
-
-### 5. Run Gate Check Before Implementation
-
-Catching alignment issues in solutioning is 10× faster than discovering them mid-implementation.
-
-### 6. Iterate Architecture
-
-Architecture documents are living. Update them as you learn during implementation.
+- **sprint 規劃** - 加載架構以進行史詩序列
+- **開發故事** - 參考架構決策和 ADRs
+- **代碼審查** - 驗證代碼遵循架構標準
 
 ---
 
-## Decision Guide
+## 最佳實踐
 
-### Quick Flow
+### 1. 使決策明確
 
-- **Planning:** tech-spec (PM)
-- **Solutioning:** Skip entirely
-- **Implementation:** sprint-planning → dev-story
+不要讓技術選擇隱含。在 ADRs 中以原理記錄決策，以便代理了解背景。
 
-### BMad Method
+### 2. 專注於代理衝突
 
-- **Planning:** prd (PM)
-- **Solutioning:** architecture (Architect) → solutioning-gate-check (Architect)
-- **Implementation:** sprint-planning → epic-tech-context → dev-story
+架構的主要工作是防止衝突實施。專注於跨領域關切。
 
-### Enterprise
+### 3. 為關鍵決策使用 ADRs
 
-- **Planning:** prd (PM) - same as BMad Method
-- **Solutioning:** architecture (Architect) → Optional extended workflows (security-architecture, devops-strategy) → solutioning-gate-check (Architect)
-- **Implementation:** sprint-planning → epic-tech-context → dev-story
+每項重大技術選擇都應有 ADR 說明「為什麼」，而不是「是什麼」。
 
-**Key Difference:** Enterprise adds optional extended workflows AFTER architecture but BEFORE gate check. Everything else is identical to BMad Method.
+### 4. 保持實用性
 
-**Note:** TEA (Test Architect) operates across all phases and validates architecture testability but is not a Phase 3-specific workflow. See [Test Architecture Guide](./test-architecture.md) for TEA's full lifecycle integration.
+不要對簡單專案過度設計。BMad 簡單專案需要簡單架構。
 
----
+### 5. 在實施前運行閘口檢查
 
-## Common Anti-Patterns
+在解決方案制定中發現對齐問題的速度是在實施中期發現的 10 倍快。
 
-### ❌ Skipping Architecture for Complex Projects
+### 6. 反覆優化架構
 
-"Architecture slows us down, let's just start coding."
-**Result:** Agent conflicts, inconsistent design, massive rework
-
-### ❌ Over-Engineering Simple Projects
-
-"Let me design this simple feature like a distributed system."
-**Result:** Wasted time, over-engineering, analysis paralysis
-
-### ❌ Template-Driven Architecture
-
-"Fill out every section of this architecture template."
-**Result:** Documentation theater, no real decisions made
-
-### ❌ Skipping Gate Check
-
-"PRD and architecture look good enough, let's start."
-**Result:** Gaps discovered mid-sprint, wasted implementation time
-
-### ✅ Correct Approach
-
-- Use architecture for BMad Method and Enterprise (both required)
-- Focus on decisions, not documentation volume
-- Enterprise: Add optional extended workflows (test/security/devops) after architecture
-- Always run gate check before implementation
+架構文件是活的。在實施期間隨著學習進度更新它們。
 
 ---
 
-## Related Documentation
+## 決策指南
 
-- [Phase 2: Planning Workflows](./workflows-planning.md) - Previous phase
-- [Phase 4: Implementation Workflows](./workflows-implementation.md) - Next phase
-- [Scale Adaptive System](./scale-adaptive-system.md) - Understanding tracks
-- [Agents Guide](./agents-guide.md) - Complete agent reference
+### 快速流程
 
----
+- **規劃：** 技術規格 (產品經理)
+- **解決方案制定：** 完全跳過
+- **實施：** sprint 規劃 → 開發故事
 
-## Troubleshooting
+### BMad 方法
 
-**Q: Do I always need architecture?**
-A: No. Quick Flow skips it. BMad Method and Enterprise both require it.
+- **規劃：** PRD (產品經理)
+- **解決方案制定：** 架構 (架構師) → 解決方案制定閘口檢查 (架構師)
+- **實施：** sprint 規劃 → 史詩技術背景 → 開發故事
 
-**Q: How do I know if I need architecture?**
-A: If you chose BMad Method or Enterprise track in planning (workflow-init), you need architecture to prevent agent conflicts.
+### 企業
 
-**Q: What's the difference between architecture and tech-spec?**
-A: Tech-spec is implementation-focused for simple changes. Architecture is system design for complex multi-epic projects.
+- **規劃：** PRD (產品經理) - 與 BMad 方法相同
+- **解決方案制定：** 架構 (架構師) → 可選擴展工作流程 (安全架構、DevOps 策略) → 解決方案制定閘口檢查 (架構師)
+- **實施：** sprint 規劃 → 史詩技術背景 → 開發故事
 
-**Q: Can I skip gate check?**
-A: Only for Quick Flow. BMad Method and Enterprise both require gate check before Phase 4.
+**主要區別：** 企業在架構之後但閘口檢查之前添加可選擴展工作流程。其他一切與 BMad 方法相同。
 
-**Q: What if gate check fails?**
-A: Resolve the identified gaps (missing architecture sections, conflicting requirements) and re-run gate check.
-
-**Q: How long should architecture take?**
-A: BMad Method: 1-2 days for architecture. Enterprise: 2-3 days total (1-2 days architecture + 0.5-1 day optional extended workflows). If taking longer, you may be over-documenting.
-
-**Q: Do ADRs need to be perfect?**
-A: No. ADRs capture key decisions with rationale. They should be concise (1 page max per ADR).
-
-**Q: Can I update architecture during implementation?**
-A: Yes! Architecture is living. Update it as you learn. Use `correct-course` workflow for significant changes.
+**註記：** TEA (測試架構師) 在所有階段運作並驗證架構可測試性，但不是第 3 階段特定的工作流程。請參閱 [測試架構指南](./test-architecture.md) 以了解 TEA 的完整生命週期整合。
 
 ---
 
-_Phase 3 Solutioning - Technical decisions before implementation._
+## 常見的反模式
+
+### ❌ 跳過複雜專案的架構
+
+「架構拖累我們，讓我們開始編碼吧。」
+**結果：** 代理衝突、設計不一致、大規模重做
+
+### ❌ 過度設計簡單專案
+
+「讓我像設計分佈式系統一樣設計這個簡單功能。」
+**結果：** 浪費時間、過度工程化、分析癱瘓
+
+### ❌ 模板驅動架構
+
+「填寫此架構模板的每個部分。」
+**結果：** 文件戲院、未做出實際決策
+
+### ❌ 跳過閘口檢查
+
+「PRD 和架構看起來足夠好，讓我們開始吧。」
+**結果：** 在衝刺中期發現間隙、浪費實施時間
+
+### ✅ 正確方法
+
+- 對 BMad 方法和企業使用架構 (兩者都必需)
+- 專注於決策，而不是文件量
+- 企業：在架構後添加可選擴展工作流程 (測試/安全/DevOps)
+- 始終在實施前運行閘口檢查
+
+---
+
+## 相關文件
+
+- [第 2 階段：規劃工作流程](./workflows-planning.md) - 前一階段
+- [第 4 階段：實施工作流程](./workflows-implementation.md) - 下一階段
+- [規模自適應系統](./scale-adaptive-system.md) - 了解追蹤
+- [代理指南](./agents-guide.md) - 完整代理參考
+
+---
+
+## 故障排除
+
+**問：我總是需要架構嗎？**
+答：不。快速流程跳過它。BMad 方法和企業都需要它。
+
+**問：我如何知道我是否需要架構？**
+答：如果你在規劃 (workflow-init) 中選擇了 BMad 方法或企業追蹤，你需要架構來防止代理衝突。
+
+**問：架構和技術規格有什麼區別？**
+答：技術規格是針對簡單更改的實施重點。架構是針對複雜多史詩專案的系統設計。
+
+**問：我可以跳過閘口檢查嗎？**
+答：僅適用於快速流程。BMad 方法和企業都需要在第 4 階段之前進行閘口檢查。
+
+**問：如果閘口檢查失敗怎麼辦？**
+答：解決已識別的間隙 (缺少架構部分、衝突需求) 並重新運行閘口檢查。
+
+**問：架構應該花多長時間？**
+答：BMad 方法：架構 1-2 天。企業：總共 2-3 天 (1-2 天架構 + 0.5-1 天可選擴展工作流程)。如果花費更長時間，你可能過度記錄了。
+
+**問：ADRs 需要完美嗎？**
+答：不。ADRs 捕捉關鍵決策及其原理。它們應該簡潔 (每個 ADR 最多 1 頁)。
+
+**問：我可以在實施期間更新架構嗎？**
+答：可以！架構是活的。隨著學習進度更新它。對於重大變更使用 `correct-course` 工作流程。
+
+---
+
+_第 3 階段解決方案制定 - 實施前的技術決策。_

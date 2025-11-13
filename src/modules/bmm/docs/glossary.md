@@ -1,320 +1,320 @@
-# BMM Glossary
+# BMM 術語表
 
-Comprehensive terminology reference for the BMad Method Module.
-
----
-
-## Navigation
-
-- [Core Concepts](#core-concepts)
-- [Scale and Complexity](#scale-and-complexity)
-- [Planning Documents](#planning-documents)
-- [Workflow and Phases](#workflow-and-phases)
-- [Agents and Roles](#agents-and-roles)
-- [Status and Tracking](#status-and-tracking)
-- [Project Types](#project-types)
-- [Implementation Terms](#implementation-terms)
+BMad 方法模組的全面術語參考。
 
 ---
 
-## Core Concepts
+## 導航
 
-### BMM (BMad Method Module)
-
-Core orchestration system for AI-driven agile development, providing comprehensive lifecycle management through specialized agents and workflows.
-
-### BMad Method
-
-The complete methodology for AI-assisted software development, encompassing planning, architecture, implementation, and quality assurance workflows that adapt to project complexity.
-
-### Scale-Adaptive System
-
-BMad Method's intelligent workflow orchestration that automatically adjusts planning depth, documentation requirements, and implementation processes based on project needs through three distinct planning tracks (Quick Flow, BMad Method, Enterprise Method).
-
-### Agent
-
-A specialized AI persona with specific expertise (PM, Architect, SM, DEV, TEA) that guides users through workflows and creates deliverables. Agents have defined capabilities, communication styles, and workflow access.
-
-### Workflow
-
-A multi-step guided process that orchestrates AI agent activities to produce specific deliverables. Workflows are interactive and adapt to user context.
+- [核心概念](#核心概念)
+- [規模與複雜性](#規模與複雜性)
+- [規劃文件](#規劃文件)
+- [工作流程與階段](#工作流程與階段)
+- [代理與角色](#代理與角色)
+- [狀態與追蹤](#狀態與追蹤)
+- [專案類型](#專案類型)
+- [實作術語](#實作術語)
 
 ---
 
-## Scale and Complexity
+## 核心概念
 
-### Quick Flow Track
+### BMM（BMad 方法模組）
 
-Fast implementation track using tech-spec planning only. Best for bug fixes, small features, and changes with clear scope. Typical range: 1-15 stories. No architecture phase needed. Examples: bug fixes, OAuth login, search features.
+AI 驅動敏捷開發的核心編排系統,通過專業代理和工作流程提供全面的生命週期管理。
 
-### BMad Method Track
+### BMad 方法
 
-Full product planning track using PRD + Architecture + UX. Best for products, platforms, and complex features requiring system design. Typical range: 10-50+ stories. Examples: admin dashboards, e-commerce platforms, SaaS products.
+AI 輔助軟體開發的完整方法論,涵蓋規劃、架構、實作和品質保證工作流程,可適應專案複雜性。
 
-### Enterprise Method Track
+### 規模自適應系統
 
-Extended enterprise planning track adding Security Architecture, DevOps Strategy, and Test Strategy to BMad Method. Best for enterprise requirements, compliance needs, and multi-tenant systems. Typical range: 30+ stories. Examples: multi-tenant platforms, compliance-driven systems, mission-critical applications.
+BMad 方法的智能工作流程編排,根據專案需求通過三個不同的規劃軌道（快速流程、BMad 方法、企業方法）自動調整規劃深度、文件需求和實作流程。
 
-### Planning Track
+### 代理
 
-The methodology path (Quick Flow, BMad Method, or Enterprise Method) chosen for a project based on planning needs, complexity, and requirements rather than story count alone.
+具有特定專業知識（PM、Architect、SM、DEV、TEA）的專業 AI 角色,引導使用者完成工作流程並創建交付成果。代理具有明確的能力、溝通風格和工作流程訪問權限。
 
-**Note:** Story counts are guidance, not definitions. Tracks are determined by what planning the project needs, not story math.
+### 工作流程
 
----
-
-## Planning Documents
-
-### Tech-Spec (Technical Specification)
-
-**Quick Flow track only.** Comprehensive technical plan created upfront that serves as the primary planning document for small changes or features. Contains problem statement, solution approach, file-level changes, stack detection (brownfield), testing strategy, and developer resources.
-
-### Epic-Tech-Context (Epic Technical Context)
-
-**BMad Method/Enterprise tracks only.** Detailed technical planning document created during implementation (just-in-time) for each epic. Supplements PRD + Architecture with epic-specific implementation details, code-level design decisions, and integration points.
-
-**Key Difference:** Tech-spec (Quick Flow) is created upfront and is the only planning doc. Epic-tech-context (BMad Method/Enterprise) is created per epic during implementation and supplements PRD + Architecture.
-
-### PRD (Product Requirements Document)
-
-**BMad Method/Enterprise tracks.** Product-level planning document containing vision, goals, feature requirements, epic breakdown, success criteria, and UX considerations. Replaces tech-spec for larger projects that need product planning.
-
-### Architecture Document
-
-**BMad Method/Enterprise tracks.** System-wide design document defining structure, components, interactions, data models, integration patterns, security, performance, and deployment.
-
-**Scale-Adaptive:** Architecture complexity scales with track - BMad Method is lightweight to moderate, Enterprise Method is comprehensive with security/devops/test strategies.
-
-### Epics
-
-High-level feature groupings that contain multiple related stories. Typically span 5-15 stories each and represent cohesive functionality (e.g., "User Authentication Epic").
-
-### Product Brief
-
-Optional strategic planning document created in Phase 1 (Analysis) that captures product vision, market context, user needs, and high-level requirements before detailed planning.
-
-### GDD (Game Design Document)
-
-Game development equivalent of PRD, created by Game Designer agent for game projects.
+編排 AI 代理活動以產生特定交付成果的多步驟引導流程。工作流程具有互動性並適應使用者上下文。
 
 ---
 
-## Workflow and Phases
+## 規模與複雜性
 
-### Phase 0: Documentation (Prerequisite)
+### 快速流程軌道
 
-**Conditional phase for brownfield projects.** Creates comprehensive codebase documentation before planning. Only required if existing documentation is insufficient for AI agents.
+僅使用 tech-spec 規劃的快速實作軌道。最適合錯誤修復、小功能和範圍明確的更改。典型範圍：1-15 個故事。不需要架構階段。範例：錯誤修復、OAuth 登入、搜尋功能。
 
-### Phase 1: Analysis (Optional)
+### BMad 方法軌道
 
-Discovery and research phase including brainstorming, research workflows, and product brief creation. Optional for Quick Flow, recommended for BMad Method, required for Enterprise Method.
+使用 PRD + 架構 + UX 的完整產品規劃軌道。最適合需要系統設計的產品、平台和複雜功能。典型範圍：10-50+ 個故事。範例：管理儀表板、電子商務平台、SaaS 產品。
 
-### Phase 2: Planning (Required)
+### 企業方法軌道
 
-**Always required.** Creates formal requirements and work breakdown. Routes to tech-spec (Quick Flow) or PRD (BMad Method/Enterprise) based on selected track.
+擴展的企業規劃軌道,在 BMad 方法基礎上增加安全架構、DevOps 策略和測試策略。最適合企業需求、合規需求和多租戶系統。典型範圍：30+ 個故事。範例：多租戶平台、合規驅動系統、關鍵任務應用程式。
 
-### Phase 3: Solutioning (Track-Dependent)
+### 規劃軌道
 
-Architecture design phase. Required for BMad Method and Enterprise Method tracks. Includes architecture creation, validation, and gate checks.
+根據規劃需求、複雜性和需求而非僅根據故事數量為專案選擇的方法論路徑（快速流程、BMad 方法或企業方法）。
 
-### Phase 4: Implementation (Required)
-
-Sprint-based development through story-by-story iteration. Uses sprint-planning, epic-tech-context, create-story, story-context, dev-story, code-review, and retrospective workflows.
-
-### Quick Spec Flow
-
-Fast-track workflow system for Quick Flow track projects that goes straight from idea to tech-spec to implementation, bypassing heavy planning. Designed for bug fixes, small features, and rapid prototyping.
-
-### Just-In-Time Design
-
-Pattern where epic-tech-context is created during implementation (Phase 4) right before working on each epic, rather than all upfront. Enables learning and adaptation.
-
-### Context Injection
-
-Dynamic technical guidance generated for each story via epic-tech-context and story-context workflows, providing exact expertise when needed without upfront over-planning.
+**注意：** 故事數量是指引,不是定義。軌道由專案需要什麼規劃決定,而非故事數學。
 
 ---
 
-## Agents and Roles
+## 規劃文件
 
-### PM (Product Manager)
+### Tech-Spec（技術規格）
 
-Agent responsible for creating PRDs, tech-specs, and managing product requirements. Primary agent for Phase 2 planning.
+**僅快速流程軌道。** 預先創建的全面技術計劃,作為小型更改或功能的主要規劃文件。包含問題陳述、解決方案方法、檔案級更改、堆疊檢測（棕地）、測試策略和開發人員資源。
 
-### Analyst (Business Analyst)
+### Epic-Tech-Context（史詩技術上下文）
 
-Agent that initializes workflows, conducts research, creates product briefs, and tracks progress. Often the entry point for new projects.
+**僅 BMad 方法/企業軌道。** 在實作期間（即時）為每個史詩創建的詳細技術規劃文件。用史詩特定的實作細節、程式碼級設計決策和整合點補充 PRD + 架構。
 
-### Architect
+**關鍵區別：** Tech-spec（快速流程）是預先創建的,是唯一的規劃文件。Epic-tech-context（BMad 方法/企業）是在實作期間為每個史詩創建的,補充 PRD + 架構。
 
-Agent that designs system architecture, creates architecture documents, performs technical reviews, and validates designs. Primary agent for Phase 3 solutioning.
+### PRD（產品需求文件）
 
-### SM (Scrum Master)
+**BMad 方法/企業軌道。** 產品級規劃文件,包含願景、目標、功能需求、史詩分解、成功標準和 UX 考慮因素。對於需要產品規劃的較大專案,取代 tech-spec。
 
-Agent that manages sprints, creates stories, generates contexts, and coordinates implementation. Primary orchestrator for Phase 4 implementation.
+### 架構文件
 
-### DEV (Developer)
+**BMad 方法/企業軌道。** 系統級設計文件,定義結構、組件、互動、資料模型、整合模式、安全性、性能和部署。
 
-Agent that implements stories, writes code, runs tests, and performs code reviews. Primary implementer in Phase 4.
+**規模自適應：** 架構複雜性隨軌道擴展 - BMad 方法是輕量級到中等級,企業方法是包含安全/devops/測試策略的全面性。
 
-### TEA (Test Architect)
+### 史詩
 
-Agent responsible for test strategy, quality gates, NFR assessment, and comprehensive quality assurance. Integrates throughout all phases.
+包含多個相關故事的高級功能分組。通常跨越 5-15 個故事,代表有凝聚力的功能（例如,"使用者身份驗證史詩"）。
 
-### Technical Writer
+### 產品簡報
 
-Agent specialized in creating and maintaining high-quality technical documentation. Expert in documentation standards, information architecture, and professional technical writing. The agent's internal name is "paige" but is presented as "Technical Writer" to users.
+在詳細規劃之前,在階段 1（分析）中創建的可選戰略規劃文件,捕獲產品願景、市場背景、使用者需求和高級需求。
 
-### UX Designer
+### GDD（遊戲設計文件）
 
-Agent that creates UX design documents, interaction patterns, and visual specifications for UI-heavy projects.
+遊戲開發相當於 PRD,由遊戲設計師代理為遊戲專案創建。
 
-### Game Designer
+---
 
-Specialized agent for game development projects. Creates game design documents (GDD) and game-specific workflows.
+## 工作流程與階段
+
+### 階段 0：文件（前提條件）
+
+**棕地專案的條件階段。** 在規劃之前創建全面的程式碼庫文件。只有在現有文件不足以供 AI 代理使用時才需要。
+
+### 階段 1：分析（可選）
+
+發現和研究階段,包括頭腦風暴、研究工作流程和產品簡報創建。快速流程可選,BMad 方法推薦,企業方法必需。
+
+### 階段 2：規劃（必需）
+
+**始終必需。** 創建正式需求和工作分解。根據選定的軌道路由到 tech-spec（快速流程）或 PRD（BMad 方法/企業）。
+
+### 階段 3：解決方案（依軌道而定）
+
+架構設計階段。BMad 方法和企業方法軌道必需。包括架構創建、驗證和關卡檢查。
+
+### 階段 4：實作（必需）
+
+通過逐個故事迭代的基於衝刺的開發。使用 sprint-planning、epic-tech-context、create-story、story-context、dev-story、code-review 和 retrospective 工作流程。
+
+### 快速規格流程
+
+快速流程軌道專案的快速通道工作流程系統,直接從想法到 tech-spec 到實作,繞過繁重的規劃。專為錯誤修復、小功能和快速原型設計而設計。
+
+### 即時設計
+
+在實作（階段 4）期間,在處理每個史詩之前立即創建 epic-tech-context 的模式,而不是全部預先創建。實現學習和適應。
+
+### 上下文注入
+
+通過 epic-tech-context 和 story-context 工作流程為每個故事生成的動態技術指引,在需要時提供確切的專業知識,而無需預先過度規劃。
+
+---
+
+## 代理與角色
+
+### PM（產品經理）
+
+負責創建 PRD、tech-specs 和管理產品需求的代理。階段 2 規劃的主要代理。
+
+### Analyst（業務分析師）
+
+初始化工作流程、進行研究、創建產品簡報和追蹤進度的代理。通常是新專案的入口點。
+
+### Architect（架構師）
+
+設計系統架構、創建架構文件、執行技術審查和驗證設計的代理。階段 3 解決方案的主要代理。
+
+### SM（Scrum Master）
+
+管理衝刺、創建故事、生成上下文和協調實作的代理。階段 4 實作的主要編排者。
+
+### DEV（開發人員）
+
+實作故事、編寫程式碼、執行測試和執行程式碼審查的代理。階段 4 的主要實作者。
+
+### TEA（測試架構師）
+
+負責測試策略、品質關卡、NFR 評估和全面品質保證的代理。在所有階段整合。
+
+### Technical Writer（技術撰稿人）
+
+專門創建和維護高品質技術文件的代理。文件標準、資訊架構和專業技術寫作專家。代理的內部名稱是 "paige",但向使用者呈現為 "Technical Writer"。
+
+### UX Designer（UX 設計師）
+
+為 UI 密集專案創建 UX 設計文件、互動模式和視覺規格的代理。
+
+### Game Designer（遊戲設計師）
+
+遊戲開發專案的專業代理。創建遊戲設計文件（GDD）和遊戲特定工作流程。
 
 ### BMad Master
 
-Meta-level orchestrator agent from BMad Core. Facilitates party mode, lists available tasks and workflows, and provides high-level guidance across all modules.
+來自 BMad Core 的元級編排代理。促進派對模式,列出可用任務和工作流程,並提供跨所有模組的高級指引。
 
-### Party Mode
+### 派對模式
 
-Multi-agent collaboration feature where all installed agents (19+ from BMM, CIS, BMB, custom modules) discuss challenges together in real-time. BMad Master orchestrates, selecting 2-3 relevant agents per message for natural cross-talk and debate. Best for strategic decisions, creative brainstorming, cross-functional alignment, and complex problem-solving. See [Party Mode Guide](./party-mode.md).
+多代理協作功能,所有已安裝的代理（來自 BMM、CIS、BMB、自訂模組的 19+ 個）即時一起討論挑戰。BMad Master 編排,每條訊息選擇 2-3 個相關代理進行自然的交叉對話和辯論。最適合戰略決策、創意頭腦風暴、跨功能對齊和複雜問題解決。參見[派對模式指南](./party-mode.md)。
 
 ---
 
-## Status and Tracking
+## 狀態與追蹤
 
 ### bmm-workflow-status.yaml
 
-**Phases 1-3.** Tracking file that shows current phase, completed workflows, progress, and next recommended actions. Created by workflow-init, updated automatically.
+**階段 1-3。** 追蹤檔案,顯示當前階段、已完成的工作流程、進度和下一個推薦操作。由 workflow-init 創建,自動更新。
 
 ### sprint-status.yaml
 
-**Phase 4 only.** Single source of truth for implementation tracking. Contains all epics, stories, and retrospectives with current status for each. Created by sprint-planning, updated by agents.
+**僅階段 4。** 實作追蹤的單一事實來源。包含所有史詩、故事和回顧,以及每個的當前狀態。由 sprint-planning 創建,由代理更新。
 
-### Story Status Progression
+### 故事狀態進展
 
 ```
 backlog → drafted → ready-for-dev → in-progress → review → done
 ```
 
-- **backlog** - Story exists in epic but not yet drafted
-- **drafted** - Story file created by SM via create-story
-- **ready-for-dev** - Story has context, ready for DEV via story-context
-- **in-progress** - DEV is implementing via dev-story
-- **review** - Implementation complete, awaiting code-review
-- **done** - Completed with DoD met
+- **backlog** - 故事存在於史詩中但尚未起草
+- **drafted** - SM 通過 create-story 創建的故事檔案
+- **ready-for-dev** - 故事有上下文,通過 story-context 準備好供 DEV 使用
+- **in-progress** - DEV 正在通過 dev-story 實作
+- **review** - 實作完成,等待 code-review
+- **done** - 完成,符合 DoD
 
-### Epic Status Progression
+### 史詩狀態進展
 
 ```
 backlog → contexted
 ```
 
-- **backlog** - Epic exists in planning docs but no context yet
-- **contexted** - Epic has technical context via epic-tech-context
+- **backlog** - 史詩存在於規劃文件中但尚無上下文
+- **contexted** - 史詩通過 epic-tech-context 有技術上下文
 
-### Retrospective
+### 回顧
 
-Workflow run after completing each epic to capture learnings, identify improvements, and feed insights into next epic planning. Critical for continuous improvement.
-
----
-
-## Project Types
-
-### Greenfield
-
-New project starting from scratch with no existing codebase. Freedom to establish patterns, choose stack, and design from clean slate.
-
-### Brownfield
-
-Existing project with established codebase, patterns, and constraints. Requires understanding existing architecture, respecting established conventions, and planning integration with current systems.
-
-**Critical:** Brownfield projects should run document-project workflow BEFORE planning to ensure AI agents have adequate context about existing code.
-
-### document-project Workflow
-
-**Brownfield prerequisite.** Analyzes and documents existing codebase, creating comprehensive documentation including project overview, architecture analysis, source tree, API contracts, and data models. Three scan levels: quick, deep, exhaustive.
+在完成每個史詩後執行的工作流程,以捕獲學習、識別改進並將見解反饋到下一個史詩規劃中。對於持續改進至關重要。
 
 ---
 
-## Implementation Terms
+## 專案類型
 
-### Story
+### 綠地
 
-Single unit of implementable work with clear acceptance criteria, typically 2-8 hours of development effort. Stories are grouped into epics and tracked in sprint-status.yaml.
+從頭開始的新專案,沒有現有程式碼庫。可以自由建立模式、選擇堆疊並從乾淨的狀態設計。
 
-### Story File
+### 棕地
 
-Markdown file containing story details: description, acceptance criteria, technical notes, dependencies, implementation guidance, and testing requirements.
+具有已建立的程式碼庫、模式和約束的現有專案。需要理解現有架構、尊重既定慣例並規劃與當前系統的整合。
 
-### Story Context
+**關鍵：** 棕地專案應在規劃之前執行 document-project 工作流程,以確保 AI 代理有關於現有程式碼的足夠上下文。
 
-Technical guidance document created via story-context workflow that provides implementation-specific context, references existing patterns, suggests approaches, and injects expertise for the specific story.
+### document-project 工作流程
 
-### Epic Context
-
-Technical planning document created via epic-tech-context workflow before drafting stories within an epic. Provides epic-level technical direction, architecture notes, and implementation strategy.
-
-### Sprint Planning
-
-Workflow that initializes Phase 4 implementation by creating sprint-status.yaml, extracting all epics/stories from planning docs, and setting up tracking infrastructure.
-
-### Gate Check
-
-Validation workflow (solutioning-gate-check) run before Phase 4 to ensure PRD, architecture, and UX documents are cohesive with no gaps or contradictions. Required for BMad Method and Enterprise Method tracks.
-
-### DoD (Definition of Done)
-
-Criteria that must be met before marking a story as done. Typically includes: implementation complete, tests written and passing, code reviewed, documentation updated, and acceptance criteria validated.
-
-### Shard / Sharding
-
-**For runtime LLM optimization only (NOT human docs).** Splitting large planning documents (PRD, epics, architecture) into smaller section-based files to improve workflow efficiency. Phase 1-3 workflows load entire sharded documents transparently. Phase 4 workflows selectively load only needed sections for massive token savings.
+**棕地前提條件。** 分析和記錄現有程式碼庫,創建全面的文件,包括專案概述、架構分析、原始碼樹、API 合約和資料模型。三個掃描級別：快速、深入、詳盡。
 
 ---
 
-## Additional Terms
+## 實作術語
 
-### Workflow Status
+### 故事
 
-Universal entry point workflow that checks for existing status file, displays current phase/progress, and recommends next action based on project state.
+具有明確驗收標準的單個可實作工作單元,通常需要 2-8 小時的開發工作。故事分組到史詩中並在 sprint-status.yaml 中追蹤。
 
-### Workflow Init
+### 故事檔案
 
-Initialization workflow that creates bmm-workflow-status.yaml, detects greenfield vs brownfield, determines planning track, and sets up appropriate workflow path.
+包含故事詳細資訊的 Markdown 檔案：描述、驗收標準、技術說明、依賴關係、實作指引和測試需求。
 
-### Track Selection
+### 故事上下文
 
-Automatic analysis by workflow-init that uses keyword analysis, complexity indicators, and project requirements to suggest appropriate track (Quick Flow, BMad Method, or Enterprise Method). User can override suggested track.
+通過 story-context 工作流程創建的技術指引文件,為特定故事提供實作特定的上下文、引用現有模式、建議方法並注入專業知識。
 
-### Correct Course
+### 史詩上下文
 
-Workflow run during Phase 4 when significant changes or issues arise. Analyzes impact, proposes solutions, and routes to appropriate remediation workflows.
+在為史詩內的故事起草之前,通過 epic-tech-context 工作流程創建的技術規劃文件。提供史詩級技術方向、架構說明和實作策略。
 
-### Migration Strategy
+### 衝刺規劃
 
-Plan for handling changes to existing data, schemas, APIs, or patterns during brownfield development. Critical for ensuring backward compatibility and smooth rollout.
+通過創建 sprint-status.yaml、從規劃文件中提取所有史詩/故事並設置追蹤基礎設施來初始化階段 4 實作的工作流程。
 
-### Feature Flags
+### 關卡檢查
 
-Implementation technique for brownfield projects that allows gradual rollout of new functionality, easy rollback, and A/B testing. Recommended for BMad Method and Enterprise brownfield changes.
+在階段 4 之前執行的驗證工作流程（solutioning-gate-check）,以確保 PRD、架構和 UX 文件具有凝聚力,沒有差距或矛盾。BMad 方法和企業方法軌道必需。
 
-### Integration Points
+### DoD（完成定義）
 
-Specific locations where new code connects with existing systems. Must be documented explicitly in brownfield tech-specs and architectures.
+在將故事標記為完成之前必須滿足的標準。通常包括：實作完成、測試編寫並通過、程式碼審查、文件更新和驗收標準驗證。
 
-### Convention Detection
+### Shard / Sharding（分片）
 
-Quick Spec Flow feature that automatically detects existing code style, naming conventions, patterns, and frameworks from brownfield codebases, then asks user to confirm before proceeding.
+**僅用於執行時 LLM 優化（不是人類文件）。** 將大型規劃文件（PRD、史詩、架構）分割成更小的基於部分的檔案以提高工作流程效率。階段 1-3 工作流程透明地載入整個分片文件。階段 4 工作流程選擇性地僅載入所需部分,以節省大量 token。
 
 ---
 
-## Related Documentation
+## 其他術語
 
-- [Quick Start Guide](./quick-start.md) - Learn BMM basics
-- [Scale Adaptive System](./scale-adaptive-system.md) - Deep dive on tracks and complexity
-- [Brownfield Guide](./brownfield-guide.md) - Working with existing codebases
-- [Quick Spec Flow](./quick-spec-flow.md) - Fast-track for Quick Flow track
-- [FAQ](./faq.md) - Common questions
+### Workflow Status（工作流程狀態）
+
+通用入口點工作流程,檢查現有狀態檔案、顯示當前階段/進度,並根據專案狀態推薦下一個操作。
+
+### Workflow Init（工作流程初始化）
+
+初始化工作流程,創建 bmm-workflow-status.yaml、檢測綠地與棕地、確定規劃軌道並設置適當的工作流程路徑。
+
+### 軌道選擇
+
+workflow-init 的自動分析,使用關鍵字分析、複雜性指標和專案需求來建議適當的軌道（快速流程、BMad 方法或企業方法）。使用者可以覆蓋建議的軌道。
+
+### Correct Course（糾正路線）
+
+當階段 4 期間出現重大更改或問題時執行的工作流程。分析影響、提出解決方案並路由到適當的補救工作流程。
+
+### 遷移策略
+
+在棕地開發期間處理現有資料、模式、API 或模式更改的計劃。對於確保向後相容性和平滑推出至關重要。
+
+### 功能標誌
+
+棕地專案的實作技術,允許新功能逐步推出、輕鬆回滾和 A/B 測試。推薦用於 BMad 方法和企業棕地更改。
+
+### 整合點
+
+新程式碼與現有系統連接的特定位置。必須在棕地 tech-specs 和架構中明確記錄。
+
+### 慣例檢測
+
+快速規格流程功能,自動從棕地程式碼庫檢測現有程式碼風格、命名慣例、模式和框架,然後在繼續之前要求使用者確認。
+
+---
+
+## 相關文件
+
+- [快速入門指南](./quick-start.md) - 學習 BMM 基礎知識
+- [規模自適應系統](./scale-adaptive-system.md) - 深入探討軌道和複雜性
+- [棕地指南](./brownfield-guide.md) - 使用現有程式碼庫
+- [快速規格流程](./quick-spec-flow.md) - 快速流程軌道的快速通道
+- [常見問題](./faq.md) - 常見問題

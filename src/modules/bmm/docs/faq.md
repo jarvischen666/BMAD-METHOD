@@ -1,587 +1,587 @@
-# BMM Frequently Asked Questions
+# BMM 常見問題
 
-Quick answers to common questions about the BMad Method Module.
-
----
-
-## Table of Contents
-
-- [Getting Started](#getting-started)
-- [Choosing the Right Level](#choosing-the-right-level)
-- [Workflows and Phases](#workflows-and-phases)
-- [Planning Documents](#planning-documents)
-- [Implementation](#implementation)
-- [Brownfield Development](#brownfield-development)
-- [Tools and Technical](#tools-and-technical)
+關於 BMad 方法模塊的常見問題的快速答案。
 
 ---
 
-## Getting Started
+## 目錄
 
-### Q: Do I always need to run workflow-init?
-
-**A:** No, once you learn the flow you can go directly to workflows. However, workflow-init is helpful because it:
-
-- Determines your project's appropriate level automatically
-- Creates the tracking status file
-- Routes you to the correct starting workflow
-
-For experienced users: use the [Quick Reference](./quick-start.md#quick-reference-agent-document-mapping) to go directly to the right agent/workflow.
-
-### Q: Why do I need fresh chats for each workflow?
-
-**A:** Context-intensive workflows (like brainstorming, PRD creation, architecture design) can cause AI hallucinations if run in sequence within the same chat. Starting fresh ensures the agent has maximum context capacity for each workflow. This is particularly important for:
-
-- Planning workflows (PRD, architecture)
-- Analysis workflows (brainstorming, research)
-- Complex story implementation
-
-Quick workflows like status checks can reuse chats safely.
-
-### Q: Can I skip workflow-status and just start working?
-
-**A:** Yes, if you already know your project level and which workflow comes next. workflow-status is mainly useful for:
-
-- New projects (guides initial setup)
-- When you're unsure what to do next
-- After breaks in work (reminds you where you left off)
-- Checking overall progress
-
-### Q: What's the minimum I need to get started?
-
-**A:** For the fastest path:
-
-1. Install BMad Method: `npx bmad-method@alpha install`
-2. For small changes: Load PM agent → run tech-spec → implement
-3. For larger projects: Load PM agent → run prd → architect → implement
-
-### Q: How do I know if I'm in Phase 1, 2, 3, or 4?
-
-**A:** Check your `bmm-workflow-status.md` file (created by workflow-init). It shows your current phase and progress. If you don't have this file, you can also tell by what you're working on:
-
-- **Phase 1** - Brainstorming, research, product brief (optional)
-- **Phase 2** - Creating either a PRD or tech-spec (always required)
-- **Phase 3** - Architecture design (Level 2-4 only)
-- **Phase 4** - Actually writing code, implementing stories
+- [入門](#入門)
+- [選擇正確的級別](#選擇正確的級別)
+- [工作流程和階段](#工作流程和階段)
+- [規劃文檔](#規劃文檔)
+- [實施](#實施)
+- [棕地開發](#棕地開發)
+- [工具和技術](#工具和技術)
 
 ---
 
-## Choosing the Right Level
+## 入門
 
-### Q: How do I know which level my project is?
+### 問：我總是需要執行 workflow-init 嗎？
 
-**A:** Use workflow-init for automatic detection, or self-assess using these keywords:
+**答：** 不需要。一旦您了解了工作流程，可以直接進行工作流程。但是 workflow-init 很有用，因為它：
 
-- **Level 0:** "fix", "bug", "typo", "small change", "patch" → 1 story
-- **Level 1:** "simple", "basic", "small feature", "add" → 2-10 stories
-- **Level 2:** "dashboard", "several features", "admin panel" → 5-15 stories
-- **Level 3:** "platform", "integration", "complex", "system" → 12-40 stories
-- **Level 4:** "enterprise", "multi-tenant", "multiple products" → 40+ stories
+- 自動確定您項目的適當級別
+- 創建跟踪狀態文件
+- 將您引導至正確的起始工作流程
 
-When in doubt, start smaller. You can always run create-prd later if needed.
+對於有經驗的用戶：使用 [快速參考](./quick-start.md#quick-reference-agent-document-mapping) 直接進行正確的代理/工作流程。
 
-### Q: Can I change levels mid-project?
+### 問：為什麼我需要為每個工作流程開始新的對話？
 
-**A:** Yes! If you started at Level 1 but realize it's Level 2, you can run create-prd to add proper planning docs. The system is flexible - your initial level choice isn't permanent.
+**答：** 上下文密集型工作流程（如頭腦風暴、PRD 創建、架構設計）如果在同一對話中順序執行，可能會導致 AI 幻覺。從新開始確保代理對每個工作流程具有最大的上下文容量。這對以下方面特別重要：
 
-### Q: What if workflow-init suggests the wrong level?
+- 規劃工作流程（PRD、架構）
+- 分析工作流程（頭腦風暴、研究）
+- 複雜的故事實施
 
-**A:** You can override it! workflow-init suggests a level but always asks for confirmation. If you disagree, just say so and choose the level you think is appropriate. Trust your judgment.
+狀態檢查等快速工作流程可以安全地重用對話。
 
-### Q: Do I always need architecture for Level 2?
+### 問：我可以跳過 workflow-status 直接開始工作嗎？
 
-**A:** No, architecture is **optional** for Level 2. Only create architecture if you need system-level design. Many Level 2 projects work fine with just PRD + epic-tech-context created during implementation.
+**答：** 是的，如果您已經知道您的項目級別和下一步的工作流程。workflow-status 主要用於：
 
-### Q: What's the difference between Level 1 and Level 2?
+- 新項目（指導初始設置）
+- 當您不確定下一步做什麼時
+- 在工作中斷後（提醒您中斷的位置）
+- 檢查總體進度
 
-**A:**
+### 問：開始需要的最少要求是什麼？
 
-- **Level 1:** 1-10 stories, uses tech-spec (simpler, faster), no architecture
-- **Level 2:** 5-15 stories, uses PRD (product-focused), optional architecture
+**答：** 最快的路徑：
 
-The overlap (5-10 stories) is intentional. Choose based on:
+1. 安裝 BMad 方法：`npx bmad-method@alpha install`
+2. 對於小的更改：加載 PM 代理 → 執行 tech-spec → 實施
+3. 對於較大的項目：加載 PM 代理 → 執行 prd → 架構 → 實施
 
-- Need product-level planning? → Level 2
-- Just need technical plan? → Level 1
-- Multiple epics? → Level 2
-- Single epic? → Level 1
+### 問：我怎樣知道我是在第 1、2、3 還是 4 階段？
 
----
+**答：** 檢查您的 `bmm-workflow-status.md` 文件（由 workflow-init 創建）。它顯示您當前的階段和進度。如果您沒有此文件，也可以根據您正在進行的工作來判斷：
 
-## Workflows and Phases
-
-### Q: What's the difference between workflow-status and workflow-init?
-
-**A:**
-
-- **workflow-status:** Checks existing status and tells you what's next (use when continuing work)
-- **workflow-init:** Creates new status file and sets up project (use when starting new project)
-
-If status file exists, use workflow-status. If not, use workflow-init.
-
-### Q: Can I skip Phase 1 (Analysis)?
-
-**A:** Yes! Phase 1 is optional for all levels, though recommended for complex projects. Skip if:
-
-- Requirements are clear
-- No research needed
-- Time-sensitive work
-- Small changes (Level 0-1)
-
-### Q: When is Phase 3 (Architecture) required?
-
-**A:**
-
-- **Level 0-1:** Never (skip entirely)
-- **Level 2:** Optional (only if system design needed)
-- **Level 3-4:** Required (comprehensive architecture mandatory)
-
-### Q: What happens if I skip a recommended workflow?
-
-**A:** Nothing breaks! Workflows are guidance, not enforcement. However, skipping recommended workflows (like architecture for Level 3) may cause:
-
-- Integration issues during implementation
-- Rework due to poor planning
-- Conflicting design decisions
-- Longer development time overall
-
-### Q: How do I know when Phase 3 is complete and I can start Phase 4?
-
-**A:** For Level 3-4, run the solutioning-gate-check workflow. It validates that PRD, architecture, and UX (if applicable) are cohesive before implementation. Pass the gate check = ready for Phase 4.
-
-### Q: Can I run workflows in parallel or do they have to be sequential?
-
-**A:** Most workflows must be sequential within a phase:
-
-- Phase 1: brainstorm → research → product-brief (optional order)
-- Phase 2: PRD must complete before moving forward
-- Phase 3: architecture → validate → gate-check (sequential)
-- Phase 4: Stories within an epic should generally be sequential, but stories in different epics can be parallel if you have capacity
+- **第 1 階段** - 頭腦風暴、研究、產品簡介（可選）
+- **第 2 階段** - 創建 PRD 或 tech-spec（始終必需）
+- **第 3 階段** - 架構設計（僅限第 2-4 級）
+- **第 4 階段** - 實際編寫代碼，實施故事
 
 ---
 
-## Planning Documents
+## 選擇正確的級別
 
-### Q: What's the difference between tech-spec and epic-tech-context?
+### 問：我怎樣知道我的項目是哪個級別？
 
-**A:**
+**答：** 使用 workflow-init 進行自動檢測，或使用這些關鍵字進行自我評估：
 
-- **Tech-spec (Level 0-1):** Created upfront in Planning Phase, serves as primary/only planning document, a combination of enough technical and planning information to drive a single or multiple files
-- **Epic-tech-context (Level 2-4):** Created during Implementation Phase per epic, supplements PRD + Architecture
+- **第 0 級：** "修復"、"錯誤"、"拼寫錯誤"、"小改變"、"補丁" → 1 個故事
+- **第 1 級：** "簡單"、"基本"、"小功能"、"添加" → 2-10 個故事
+- **第 2 級：** "儀表板"、"多個功能"、"管理面板" → 5-15 個故事
+- **第 3 級：** "平台"、"集成"、"複雜"、"系統" → 12-40 個故事
+- **第 4 級：** "企業"、"多租戶"、"多個產品" → 40+ 個故事
 
-Think of it as: tech-spec is for small projects (replaces PRD and architecture), epic-tech-context is for large projects (supplements PRD).
+如果不確定，從較小的級別開始。如果需要，可以稍後運行 create-prd。
 
-### Q: Why no tech-spec at Level 2+?
+### 問：我可以在項目進行中改變級別嗎？
 
-**A:** Level 2+ projects need product-level planning (PRD) and system-level design (Architecture), which tech-spec doesn't provide. Tech-spec is too narrow for coordinating multiple features. Instead, Level 2-4 uses:
+**答：** 可以的！如果您從第 1 級開始，但意識到它是第 2 級，可以運行 create-prd 來添加適當的規劃文檔。該系統很靈活 - 您的初始級別選擇不是永久的。
 
-- PRD (product vision, requirements, epics)
-- Architecture (system design)
-- Epic-tech-context (detailed implementation per epic, created just-in-time)
+### 問：如果 workflow-init 建議的級別不對怎麼辦？
 
-### Q: When do I create epic-tech-context?
+**答：** 您可以覆蓋它！workflow-init 建議一個級別，但總是要求確認。如果您不同意，只需說明並選擇您認為合適的級別。相信您的判斷。
 
-**A:** In Phase 4, right before implementing each epic. Don't create all epic-tech-context upfront - that's over-planning. Create them just-in-time using the epic-tech-context workflow as you're about to start working on that epic.
+### 問：我總是需要為第 2 級進行架構設計嗎？
 
-**Why just-in-time?** You'll learn from earlier epics, and those learnings improve later epic-tech-context.
+**答：** 不需要。對於第 2 級，架構是**可選的**。只有在需要系統級別的設計時才創建架構。許多第 2 級項目可以只使用 PRD + 在實施期間創建的 epic-tech-context。
 
-### Q: Do I need a PRD for a bug fix?
+### 問：第 1 級和第 2 級有什麼區別？
 
-**A:** No! Bug fixes are typically Level 0 (single atomic change). Use Quick Spec Flow:
+**答：**
 
-- Load PM agent
-- Run tech-spec workflow
-- Implement immediately
+- **第 1 級：** 1-10 個故事，使用 tech-spec（更簡單、更快），無架構
+- **第 2 級：** 5-15 個故事，使用 PRD（以產品為中心），可選架構
 
-PRDs are for Level 2-4 projects with multiple features requiring product-level coordination.
+重疊部分（5-10 個故事）是有意的。根據以下選擇：
 
-### Q: Can I skip the product brief?
-
-**A:** Yes, product brief is always optional. It's most valuable for:
-
-- Level 3-4 projects needing strategic direction
-- Projects with stakeholders requiring alignment
-- Novel products needing market research
-- When you want to explore solution space before committing
+- 需要產品級別的規劃？ → 第 2 級
+- 只需要技術計劃？ → 第 1 級
+- 多個史詩？ → 第 2 級
+- 單個史詩？ → 第 1 級
 
 ---
 
-## Implementation
+## 工作流程和階段
 
-### Q: Do I need story-context for every story?
+### 問：workflow-status 和 workflow-init 有什麼區別？
 
-**A:** Technically no, but it's recommended. story-context provides implementation-specific guidance, references existing patterns, and injects expertise. Skip it only if:
+**答：**
 
-- Very simple story (self-explanatory)
-- You're already expert in the area
-- Time is extremely limited
+- **workflow-status：** 檢查現有狀態並告訴您下一步是什麼（在繼續工作時使用）
+- **workflow-init：** 創建新的狀態文件並設置項目（在開始新項目時使用）
 
-For Level 0-1 using tech-spec, story-context is less critical because tech-spec is already comprehensive.
+如果狀態文件存在，使用 workflow-status。如果不存在，使用 workflow-init。
 
-### Q: What if I don't create epic-tech-context before drafting stories?
+### 問：我可以跳過第 1 階段（分析）嗎？
 
-**A:** You can proceed without it, but you'll miss:
+**答：** 可以的！第 1 階段對所有級別都是可選的，儘管對於複雜項目建議進行。在以下情況下可以跳過：
 
-- Epic-level technical direction
-- Architecture guidance for this epic
-- Integration strategy with other epics
-- Common patterns to follow across stories
+- 需求明確
+- 無需研究
+- 時間敏感的工作
+- 小的改變（第 0-1 級）
 
-epic-tech-context helps ensure stories within an epic are cohesive.
+### 問：第 3 階段（架構）何時需要？
 
-### Q: How do I mark a story as done?
+**答：**
 
-**A:** You have two options:
+- **第 0-1 級：** 永遠不需要（完全跳過）
+- **第 2 級：** 可選（僅在需要系統設計時）
+- **第 3-4 級：** 需要（必須進行全面架構設計）
 
-**Option 1: Use story-done workflow (Recommended)**
+### 問：如果我跳過推薦的工作流程會發生什麼？
 
-1. Load SM agent
-2. Run `story-done` workflow
-3. Workflow automatically updates `sprint-status.yaml` (created by sprint-planning at Phase 4 start)
-4. Moves story from current status → `DONE`
-5. Advances the story queue
+**答：** 不會有任何破損！工作流程是指導，不是強制要求。但是，跳過推薦的工作流程（如第 3 級的架構）可能會導致：
 
-**Option 2: Manual update**
+- 實施期間的集成問題
+- 由於規劃不周導致的返工
+- 衝突的設計決策
+- 整體開發時間延長
 
-1. After dev-story completes and code-review passes
-2. Open `sprint-status.yaml` (created by sprint-planning)
-3. Change the story status from `review` to `done`
-4. Save the file
+### 問：我怎樣知道第 3 階段何時完成，可以開始第 4 階段？
 
-The story-done workflow is faster and ensures proper status file updates.
+**答：** 對於第 3-4 級，運行 solutioning-gate-check 工作流程。它驗證 PRD、架構和 UX（如適用）在實施前是否一致。通過門檢查 = 可以開始第 4 階段。
 
-### Q: Can I work on multiple stories at once?
+### 問：我可以並行運行工作流程還是必須順序執行？
 
-**A:** Yes, if you have capacity! Stories within different epics can be worked in parallel. However, stories within the same epic are usually sequential because they build on each other.
+**答：** 大多數工作流程在一個階段內必須順序執行：
 
-### Q: What if my story takes longer than estimated?
-
-**A:** That's normal! Stories are estimates. If implementation reveals more complexity:
-
-1. Continue working until DoD is met
-2. Consider if story should be split
-3. Document learnings in retrospective
-4. Adjust future estimates based on this learning
-
-### Q: When should I run retrospective?
-
-**A:** After completing all stories in an epic (when epic is done). Retrospectives capture:
-
-- What went well
-- What could improve
-- Technical insights
-- Input for next epic-tech-context
-
-Don't wait until project end - run after each epic for continuous improvement.
+- 第 1 階段：頭腦風暴 → 研究 → 產品簡介（可選順序）
+- 第 2 階段：PRD 必須完成才能繼續進行
+- 第 3 階段：架構 → 驗證 → 門檢查（順序執行）
+- 第 4 階段：同一史詩中的故事通常應順序執行，但不同史詩中的故事可以並行執行（如果有容量）
 
 ---
 
-## Brownfield Development
+## 規劃文檔
 
-### Q: What is brownfield vs greenfield?
+### 問：tech-spec 和 epic-tech-context 有什麼區別？
 
-**A:**
+**答：**
 
-- **Greenfield:** New project, starting from scratch, clean slate
-- **Brownfield:** Existing project, working with established codebase and patterns
+- **Tech-spec（第 0-1 級）：** 在規劃階段預先創建，作為主要/唯一的規劃文檔，是足夠的技術和規劃信息的組合，以推動單個或多個文件
+- **Epic-tech-context（第 2-4 級）：** 在實施階段按史詩創建，補充 PRD + 架構
 
-### Q: Do I have to run document-project for brownfield?
+可以這樣想：tech-spec 用於小項目（替代 PRD 和架構），epic-tech-context 用於大項目（補充 PRD）。
 
-**A:** Highly recommended, especially if:
+### 問：為什麼第 2 級及以上沒有 tech-spec？
 
-- No existing documentation
-- Documentation is outdated
-- AI agents need context about existing code
-- Level 2-4 complexity
+**答：** 第 2 級及以上項目需要產品級別的規劃（PRD）和系統級別的設計（架構），這些 tech-spec 無法提供。Tech-spec 太狹窄，無法協調多個功能。取而代之，第 2-4 級使用：
 
-You can skip it if you have comprehensive, up-to-date documentation including `docs/index.md`.
+- PRD（產品願景、需求、史詩）
+- 架構（系統設計）
+- Epic-tech-context（詳細的每個史詩實施，即時創建）
 
-### Q: What if I forget to run document-project on brownfield?
+### 問：什麼時候創建 epic-tech-context？
 
-**A:** Workflows will lack context about existing code. You may get:
+**答：** 在第 4 階段，在實施每個史詩之前。不要預先創建所有 epic-tech-context - 這是過度規劃。當您即將開始處理該史詩時，使用 epic-tech-context 工作流程即時創建它們。
 
-- Suggestions that don't match existing patterns
-- Integration approaches that miss existing APIs
-- Architecture that conflicts with current structure
+**為什麼是即時的？** 您將從較早的史詩中學習，這些學習改進了後面的 epic-tech-context。
 
-Run document-project and restart planning with proper context.
+### 問：我需要為 bug 修復創建 PRD 嗎？
 
-### Q: Can I use Quick Spec Flow for brownfield projects?
+**答：** 不需要！Bug 修復通常是第 0 級（單個原子改變）。使用快速規格流程：
 
-**A:** Yes! Quick Spec Flow works great for brownfield. It will:
+- 加載 PM 代理
+- 運行 tech-spec 工作流程
+- 立即實施
 
-- Auto-detect your existing stack
-- Analyze brownfield code patterns
-- Detect conventions and ask for confirmation
-- Generate context-rich tech-spec that respects existing code
+PRD 用於需要產品級別協調的多個功能的第 2-4 級項目。
 
-Perfect for bug fixes and small features in existing codebases.
+### 問：我可以跳過產品簡介嗎？
 
-### Q: How does workflow-init handle brownfield with old planning docs?
+**答：** 可以的。產品簡介始終是可選的。它對以下方面最有價值：
 
-**A:** workflow-init asks about YOUR current work first, then uses old artifacts as context:
-
-1. Shows what it found (old PRD, epics, etc.)
-2. Asks: "Is this work in progress, previous effort, or proposed work?"
-3. If previous effort: Asks you to describe your NEW work
-4. Determines level based on YOUR work, not old artifacts
-
-This prevents old Level 3 PRDs from forcing Level 3 workflow for new Level 0 bug fix.
-
-### Q: What if my existing code doesn't follow best practices?
-
-**A:** Quick Spec Flow detects your conventions and asks: "Should I follow these existing conventions?" You decide:
-
-- **Yes** → Maintain consistency with current codebase
-- **No** → Establish new standards (document why in tech-spec)
-
-BMM respects your choice - it won't force modernization, but it will offer it.
+- 需要戰略方向的第 3-4 級項目
+- 需要與利益相關者對齐的項目
+- 需要市場研究的新型產品
+- 當您想在提交前探索解決方案空間時
 
 ---
 
-## Tools and Technical
+## 實施
 
-### Q: Why are my Mermaid diagrams not rendering?
+### 問：我需要為每個故事創建 story-context 嗎？
 
-**A:** Common issues:
+**答：** 技術上不需要，但建議這樣做。story-context 提供實施特定的指導、參考現有模式並注入專業知識。只有在以下情況下才跳過：
 
-1. Missing language tag: Use ` ```mermaid` not just ` ``` `
-2. Syntax errors in diagram (validate at mermaid.live)
-3. Tool doesn't support Mermaid (check your Markdown renderer)
+- 非常簡單的故事（自我解釋）
+- 您已經是該領域的專家
+- 時間極其有限
 
-All BMM docs use valid Mermaid syntax that should render in GitHub, VS Code, and most IDEs.
+對於使用 tech-spec 的第 0-1 級，story-context 不那麼關鍵，因為 tech-spec 已經很全面。
 
-### Q: Can I use BMM with GitHub Copilot / Cursor / other AI tools?
+### 問：如果我在起草故事前沒有創建 epic-tech-context 怎麼辦？
 
-**A:** Yes! BMM is complementary. BMM handles:
+**答：** 您可以在沒有它的情況下繼續，但您會錯過：
 
-- Project planning and structure
-- Workflow orchestration
-- Agent Personas and expertise
-- Documentation generation
-- Quality gates
+- 史詩級別的技術方向
+- 本史詩的架構指導
+- 與其他史詩的集成策略
+- 跨故事遵循的通用模式
 
-Your AI coding assistant handles:
+epic-tech-context 有助於確保史詩內的故事是內聚的。
 
-- Line-by-line code completion
-- Quick refactoring
-- Test generation
+### 問：我如何將故事標記為完成？
 
-Use them together for best results.
+**答：** 您有兩個選項：
 
-### Q: What IDEs/tools support BMM?
+**選項 1：使用 story-done 工作流程（推薦）**
 
-**A:** BMM requires tools with **agent mode** and access to **high-quality LLM models** that can load and follow complex workflows, then properly implement code changes.
+1. 加載 SM 代理
+2. 運行 `story-done` 工作流程
+3. 工作流程自動更新 `sprint-status.yaml`（由第 4 階段開始的 sprint-planning 創建）
+4. 將故事從當前狀態 → `DONE`
+5. 推進故事隊列
 
-**Recommended Tools:**
+**選項 2：手動更新**
 
-- **Claude Code** ⭐ **Best choice**
-  - Sonnet 4.5 (excellent workflow following, coding, reasoning)
-  - Opus (maximum context, complex planning)
-  - Native agent mode designed for BMM workflows
+1. 在 dev-story 完成並代碼審查通過後
+2. 打開 `sprint-status.yaml`（由 sprint-planning 創建）
+3. 將故事狀態從 `review` 更改為 `done`
+4. 保存文件
+
+story-done 工作流程更快，確保正確更新狀態文件。
+
+### 問：我可以同時處理多個故事嗎？
+
+**答：** 可以的，如果您有容量！不同史詩中的故事可以並行進行。但是，同一史詩中的故事通常是順序的，因為它們相互構建。
+
+### 問：如果我的故事耗時比預計長怎麼辦？
+
+**答：** 這是正常的！故事是估計值。如果實施揭示了更多複雜性：
+
+1. 繼續工作直到滿足 DoD
+2. 考慮故事是否應該被分割
+3. 在回顧中記錄學習
+4. 根據這一學習調整未來的估計
+
+### 問：什麼時候應該運行回顧？
+
+**答：** 完成史詩中的所有故事後（史詩完成時）。回顧會捕捉：
+
+- 什麼進展順利
+- 什麼可以改進
+- 技術見解
+- 下一個 epic-tech-context 的輸入
+
+不要等到項目結束 - 在每個史詩後運行以持續改進。
+
+---
+
+## 棕地開發
+
+### 問：棕地與綠地有什麼區別？
+
+**答：**
+
+- **綠地：** 新項目，從零開始，清白的狀態
+- **棕地：** 現有項目，處理已建立的代碼庫和模式
+
+### 問：我必須為棕地運行 document-project 嗎？
+
+**答：** 強烈推薦，特別是如果：
+
+- 沒有現有文檔
+- 文檔已過時
+- AI 代理需要有關現有代碼的上下文
+- 第 2-4 級複雜性
+
+如果您有包括 `docs/index.md` 的全面、最新的文檔，可以跳過它。
+
+### 問：如果我忘記為棕地運行 document-project 怎麼辦？
+
+**答：** 工作流程將缺少關於現有代碼的上下文。您可能會得到：
+
+- 不符合現有模式的建議
+- 遺漏現有 API 的集成方法
+- 與當前結構衝突的架構
+
+運行 document-project 並使用適當的上下文重新開始規劃。
+
+### 問：我可以為棕地項目使用快速規格流程嗎？
+
+**答：** 可以的！快速規格流程對棕地很有效。它會：
+
+- 自動檢測您現有的堆棧
+- 分析棕地代碼模式
+- 檢測約定並要求確認
+- 生成尊重現有代碼的上下文豐富的 tech-spec
+
+非常適合現有代碼庫中的 bug 修復和小功能。
+
+### 問：workflow-init 如何處理具有舊規劃文檔的棕地項目？
+
+**答：** workflow-init 首先詢問您當前的工作，然後使用舊工件作為上下文：
+
+1. 顯示它找到的內容（舊 PRD、史詩等）
+2. 詢問："這是正在進行的工作、以前的努力還是建議的工作？"
+3. 如果是以前的努力：要求您描述您的新工作
+4. 根據您的工作確定級別，而不是舊工件
+
+這可以防止舊的第 3 級 PRD 強制為新的第 0 級 bug 修復進行第 3 級工作流程。
+
+### 問：如果我現有的代碼不遵循最佳實踐怎麼辦？
+
+**答：** 快速規格流程檢測您的約定並詢問："我應該遵循這些現有的約定嗎？" 您決定：
+
+- **是** → 與當前代碼庫保持一致
+- **否** → 建立新標準（在 tech-spec 中記錄原因）
+
+BMM 尊重您的選擇 - 它不會強制現代化，但會提供現代化。
+
+---
+
+## 工具和技術
+
+### 問：為什麼我的 Mermaid 圖表不呈現？
+
+**答：** 常見問題：
+
+1. 缺少語言標籤：使用 ` ```mermaid` 而不是 ` ``` `
+2. 圖表中的語法錯誤（在 mermaid.live 驗證）
+3. 工具不支持 Mermaid（檢查您的 Markdown 呈現器）
+
+所有 BMM 文檔都使用有效的 Mermaid 語法，應該可以在 GitHub、VS Code 和大多數 IDE 中呈現。
+
+### 問：我可以將 BMM 與 GitHub Copilot / Cursor / 其他 AI 工具一起使用嗎？
+
+**答：** 可以的！BMM 是互補的。BMM 處理：
+
+- 項目規劃和結構
+- 工作流程編排
+- 代理角色和專業知識
+- 文檔生成
+- 質量門檢查
+
+您的 AI 編碼助手處理：
+
+- 逐行代碼完成
+- 快速重構
+- 測試生成
+
+將它們一起使用以獲得最佳結果。
+
+### 問：哪些 IDE/工具支持 BMM？
+
+**答：** BMM 需要具有**代理模式**和訪問權限**高質量 LLM 模型**的工具，這些工具可以加載並遵循複雜工作流程，然後正確實施代碼更改。
+
+**推薦工具：**
+
+- **Claude Code** ⭐ **最佳選擇**
+  - Sonnet 4.5（優秀的工作流程遵循、編碼、推理）
+  - Opus（最大上下文、複雜規劃）
+  - 為 BMM 工作流程設計的本地代理模式
 
 - **Cursor**
-  - Supports Anthropic (Claude) and OpenAI models
-  - Agent mode with composer
-  - Good for developers who prefer Cursor's UX
+  - 支持 Anthropic（Claude）和 OpenAI 模型
+  - 具有編寫器的代理模式
+  - 適合喜歡 Cursor 用戶體驗的開發人員
 
 - **Windsurf**
-  - Multi-model support
-  - Agent capabilities
-  - Suitable for BMM workflows
+  - 多模型支持
+  - 代理功能
+  - 適合 BMM 工作流程
 
-**What Matters:**
+**重要因素：**
 
-1. **Agent mode** - Can load long workflow instructions and maintain context
-2. **High-quality LLM** - Models ranked high on SWE-bench (coding benchmarks)
-3. **Model selection** - Access to Claude Sonnet 4.5, Opus, or GPT-4o class models
-4. **Context capacity** - Can handle large planning documents and codebases
+1. **代理模式** - 可以加載長工作流程指令並維護上下文
+2. **高質量 LLM** - 在 SWE-bench（編碼基準）上排名靠前的模型
+3. **模型選擇** - 訪問 Claude Sonnet 4.5、Opus 或 GPT-4o 級別的模型
+4. **上下文容量** - 可以處理大型規劃文檔和代碼庫
 
-**Why model quality matters:** BMM workflows require LLMs that can follow multi-step processes, maintain context across phases, and implement code that adheres to specifications. Tools with weaker models will struggle with workflow adherence and code quality.
+**為什麼模型質量重要：** BMM 工作流程需要能夠遵循多步驟流程、跨階段維護上下文並實施符合規範的代碼的 LLM。具有較弱模型的工具在工作流程遵循和代碼質量方面會遇到困難。
 
-See [IDE Setup Guides](https://github.com/bmad-code-org/BMAD-METHOD/tree/main/docs/ide-info) for configuration specifics.
+有關配置詳細信息，請參閱 [IDE 設置指南](https://github.com/bmad-code-org/BMAD-METHOD/tree/main/docs/ide-info)。
 
-### Q: Can I customize agents?
+### 問：我可以自定義代理嗎？
 
-**A:** Yes! Agents are installed as markdown files with XML-style content (optimized for LLMs, readable by any model). Create customization files in `{bmad_folder}/_cfg/agents/[agent-name].customize.yaml` to override default behaviors while keeping core functionality intact. See agent documentation for customization options.
+**答：** 可以的！代理安裝為具有 XML 風格內容的 markdown 文件（針對 LLM 優化，可供任何模型讀取）。在 `{bmad_folder}/_cfg/agents/[agent-name].customize.yaml` 中創建自定義文件，以覆蓋默認行為，同時保持核心功能完整。有關自定義選項，請參閱代理文檔。
 
-**Note:** While source agents in this repo are YAML, they install as `.md` files with XML-style tags - a format any LLM can read and follow.
+**注意：** 儘管此存儲庫中的源代理是 YAML，但它們安裝為帶有 XML 風格標籤的 `.md` 文件 - 任何 LLM 都可以讀取和遵循的格式。
 
-### Q: What happens to my planning docs after implementation?
+### 問：實施後我的規劃文檔會發生什麼？
 
-**A:** Keep them! They serve as:
+**答：** 保留它們！它們可以用作：
 
-- Historical record of decisions
-- Onboarding material for new team members
-- Reference for future enhancements
-- Audit trail for compliance
+- 決策的歷史記錄
+- 新團隊成員的入職材料
+- 未來增強功能的參考
+- 合規的審計跟踪
 
-For enterprise projects (Level 4), consider archiving completed planning artifacts to keep workspace clean.
+對於企業項目（第 4 級），考慮歸檔已完成的規劃工件以保持工作區清潔。
 
-### Q: Can I use BMM for non-software projects?
+### 問：我可以將 BMM 用於非軟件項目嗎？
 
-**A:** BMM is optimized for software development, but the methodology principles (scale-adaptive planning, just-in-time design, context injection) can apply to other complex project types. You'd need to adapt workflows and agents for your domain.
-
----
-
-## Advanced Questions
-
-### Q: What if my project grows from Level 1 to Level 3?
-
-**A:** Totally fine! When you realize scope has grown:
-
-1. Run create-prd to add product-level planning
-2. Run create-architecture for system design
-3. Use existing tech-spec as input for PRD
-4. Continue with updated level
-
-The system is flexible - growth is expected.
-
-### Q: Can I mix greenfield and brownfield approaches?
-
-**A:** Yes! Common scenario: adding new greenfield feature to brownfield codebase. Approach:
-
-1. Run document-project for brownfield context
-2. Use greenfield workflows for new feature planning
-3. Explicitly document integration points between new and existing
-4. Test integration thoroughly
-
-### Q: How do I handle urgent hotfixes during a sprint?
-
-**A:** Use correct-course workflow or just:
-
-1. Save your current work state
-2. Load PM agent → quick tech-spec for hotfix
-3. Implement hotfix (Level 0 flow)
-4. Deploy hotfix
-5. Return to original sprint work
-
-Level 0 Quick Spec Flow is perfect for urgent fixes.
-
-### Q: What if I disagree with the workflow's recommendations?
-
-**A:** Workflows are guidance, not enforcement. If a workflow recommends something that doesn't make sense for your context:
-
-- Explain your reasoning to the agent
-- Ask for alternative approaches
-- Skip the recommendation if you're confident
-- Document why you deviated (for future reference)
-
-Trust your expertise - BMM supports your decisions.
-
-### Q: Can multiple developers work on the same BMM project?
-
-**A:** Yes! But the paradigm is fundamentally different from traditional agile teams.
-
-**Key Difference:**
-
-- **Traditional:** Multiple devs work on stories within one epic (months)
-- **Agentic:** Each dev owns complete epics (days)
-
-**In traditional agile:** A team of 5 devs might spend 2-3 months on a single epic, with each dev owning different stories.
-
-**With BMM + AI agents:** A single dev can complete an entire epic in 1-3 days. What used to take months now takes days.
-
-**Team Work Distribution:**
-
-- **Recommended:** Split work by **epic** (not story)
-- Each developer owns complete epics end-to-end
-- Parallel work happens at epic level
-- Minimal coordination needed
-
-**For full-stack apps:**
-
-- Frontend and backend can be separate epics (unusual in traditional agile)
-- Frontend dev owns all frontend epics
-- Backend dev owns all backend epics
-- Works because delivery is so fast
-
-**Enterprise Considerations:**
-
-- Use **git submodules** for BMM installation (not .gitignore)
-- Allows personal configurations without polluting main repo
-- Teams may use different AI tools (Claude Code, Cursor, etc.)
-- Developers may follow different methods or create custom agents/workflows
-
-**Quick Tips:**
-
-- Share `sprint-status.yaml` (single source of truth)
-- Assign entire epics to developers (not individual stories)
-- Coordinate at epic boundaries, not story level
-- Use git submodules for BMM in enterprise settings
-
-**For comprehensive coverage of enterprise team collaboration, work distribution strategies, git submodule setup, and velocity expectations, see:**
-
-👉 **[Enterprise Agentic Development Guide](./enterprise-agentic-development.md)**
-
-### Q: What is party mode and when should I use it?
-
-**A:** Party mode is a unique multi-agent collaboration feature where ALL your installed agents (19+ from BMM, CIS, BMB, custom modules) discuss your challenges together in real-time.
-
-**How it works:**
-
-1. Run `/bmad:core:workflows:party-mode` (or `*party-mode` from any agent)
-2. Introduce your topic
-3. BMad Master selects 2-3 most relevant agents per message
-4. Agents cross-talk, debate, and build on each other's ideas
-
-**Best for:**
-
-- Strategic decisions with trade-offs (architecture choices, tech stack, scope)
-- Creative brainstorming (game design, product innovation, UX ideation)
-- Cross-functional alignment (epic kickoffs, retrospectives, phase transitions)
-- Complex problem-solving (multi-faceted challenges, risk assessment)
-
-**Example parties:**
-
-- **Product Strategy:** PM + Innovation Strategist (CIS) + Analyst
-- **Technical Design:** Architect + Creative Problem Solver (CIS) + Game Architect
-- **User Experience:** UX Designer + Design Thinking Coach (CIS) + Storyteller (CIS)
-
-**Why it's powerful:**
-
-- Diverse perspectives (technical, creative, strategic)
-- Healthy debate reveals blind spots
-- Emergent insights from agent interaction
-- Natural collaboration across modules
-
-**For complete documentation:**
-
-👉 **[Party Mode Guide](./party-mode.md)** - How it works, when to use it, example compositions, best practices
+**答：** BMM 針對軟件開發進行了優化，但方法論原則（規模自適應規劃、即時設計、上下文注入）可以應用於其他複雜的項目類型。您需要為您的領域調整工作流程和代理。
 
 ---
 
-## Getting Help
+## 進階問題
 
-### Q: Where do I get help if my question isn't answered here?
+### 問：如果我的項目從第 1 級增長到第 3 級會怎樣？
 
-**A:**
+**答：** 完全沒問題！當您意識到範圍已擴大時：
 
-1. Search [Complete Documentation](./README.md) for related topics
-2. Ask in [Discord Community](https://discord.gg/gk8jAdXWmj) (#general-dev)
-3. Open a [GitHub Issue](https://github.com/bmad-code-org/BMAD-METHOD/issues)
-4. Watch [YouTube Tutorials](https://www.youtube.com/@BMadCode)
+1. 運行 create-prd 以添加產品級別的規劃
+2. 運行 create-architecture 以進行系統設計
+3. 使用現有的 tech-spec 作為 PRD 的輸入
+4. 繼續使用更新後的級別
 
-### Q: How do I report a bug or request a feature?
+該系統很靈活 - 增長是預期的。
 
-**A:** Open a GitHub issue at: https://github.com/bmad-code-org/BMAD-METHOD/issues
+### 問：我可以混合綠地和棕地方法嗎？
 
-Please include:
+**答：** 可以的！常見場景：將新的綠地功能添加到棕地代碼庫。方法：
 
-- BMM version (check your installed version)
-- Steps to reproduce (for bugs)
-- Expected vs actual behavior
-- Relevant workflow or agent involved
+1. 運行 document-project 以獲得棕地上下文
+2. 使用綠地工作流程進行新功能規劃
+3. 明確記錄新舊之間的集成點
+4. 徹底測試集成
+
+### 問：在衝刺期間我如何處理緊急熱修復？
+
+**答：** 使用 correct-course 工作流程或：
+
+1. 保存您當前的工作狀態
+2. 加載 PM 代理 → 快速的熱修復 tech-spec
+3. 實施熱修復（第 0 級流程）
+4. 部署熱修復
+5. 返回原始衝刺工作
+
+第 0 級快速規格流程非常適合緊急修復。
+
+### 問：如果我不同意工作流程的建議怎麼辦？
+
+**答：** 工作流程是指導，不是強制要求。如果工作流程建議對您的上下文沒有意義：
+
+- 向代理解釋您的推理
+- 要求替代方法
+- 如果您有信心，跳過建議
+- 記錄您為何偏離（供日後參考）
+
+相信您的專業知識 - BMM 支持您的決策。
+
+### 問：多個開發人員可以在同一個 BMM 項目上工作嗎？
+
+**答：** 可以的！但該範式與傳統敏捷團隊根本不同。
+
+**主要區別：**
+
+- **傳統：** 多個開發人員處理一個史詩中的故事（數個月）
+- **代理：** 每個開發人員擁有完整的史詩（幾天）
+
+**在傳統敏捷中：** 一個 5 人開發團隊可能需要 2-3 個月來完成單個史詩，每個開發人員擁有不同的故事。
+
+**使用 BMM + AI 代理：** 單個開發人員可以在 1-3 天內完成整個史詩。曾經需要幾個月的工作現在只需幾天。
+
+**團隊工作分佈：**
+
+- **推薦：** 按**史詩**分割工作（不是故事）
+- 每個開發人員從頭到尾擁有完整的史詩
+- 並行工作發生在史詩級別
+- 需要最少的協調
+
+**對於全棧應用：**
+
+- 前端和後端可以是單獨的史詩（在傳統敏捷中不常見）
+- 前端開發人員擁有所有前端史詩
+- 後端開發人員擁有所有後端史詩
+- 之所以有效是因為交付非常快
+
+**企業注意事項：**
+
+- 使用 **git submodules** 安裝 BMM（不是 .gitignore）
+- 允許個人配置而不污染主存儲庫
+- 團隊可能使用不同的 AI 工具（Claude Code、Cursor 等）
+- 開發人員可能遵循不同的方法或創建自定義代理/工作流程
+
+**快速提示：**
+
+- 共享 `sprint-status.yaml`（單一事實來源）
+- 將整個史詩分配給開發人員（不是單個故事）
+- 在史詩邊界處協調，而不是故事級別
+- 在企業設置中使用 git submodules 進行 BMM
+
+**有關企業團隊協作、工作分佈策略、git submodule 設置和速度預期的全面範圍，請參閱：**
+
+👉 **[企業代理開發指南](./enterprise-agentic-development.md)**
+
+### 問：什麼是聚會模式，何時應該使用它？
+
+**答：** 聚會模式是一個獨特的多代理協作功能，其中您安裝的所有代理（來自 BMM、CIS、BMB、自定義模塊的 19+ 個）實時討論您的挑戰。
+
+**它如何工作：**
+
+1. 運行 `/bmad:core:workflows:party-mode`（或從任何代理運行 `*party-mode`）
+2. 介紹您的主題
+3. BMad Master 每條消息選擇 2-3 個最相關的代理
+4. 代理進行交叉對話、辯論並相互建立
+
+**最適合：**
+
+- 具有權衡的戰略決策（架構選擇、技術堆棧、範圍）
+- 創意頭腦風暴（遊戲設計、產品創新、UX 理念）
+- 跨職能對齊（史詩啟動、回顧、階段轉換）
+- 複雜的問題解決（多方面的挑戰、風險評估）
+
+**聚會示例：**
+
+- **產品戰略：** PM + 創新戰略家（CIS）+ 分析師
+- **技術設計：** 架構師 + 創意問題解決者（CIS）+ 遊戲架構師
+- **用戶體驗：** UX 設計師 + 設計思維教練（CIS）+ 故事講述者（CIS）
+
+**為什麼它很強大：**
+
+- 多樣化的觀點（技術、創意、戰略）
+- 健康的辯論揭示盲點
+- 代理交互產生的新興見解
+- 跨模塊的自然協作
+
+**完整文檔：**
+
+👉 **[聚會模式指南](./party-mode.md)** - 它如何工作、何時使用它、示例組成、最佳實踐
 
 ---
 
-## Related Documentation
+## 獲取幫助
 
-- [Quick Start Guide](./quick-start.md) - Get started with BMM
-- [Glossary](./glossary.md) - Terminology reference
-- [Scale Adaptive System](./scale-adaptive-system.md) - Understanding levels
-- [Brownfield Guide](./brownfield-guide.md) - Existing codebase workflows
+### 問：如果我的問題在這裡沒有回答，我該從哪裡獲取幫助？
+
+**答：**
+
+1. 在 [完整文檔](./README.md) 中搜索相關主題
+2. 在 [Discord 社區](https://discord.gg/gk8jAdXWmj) (#general-dev) 中提問
+3. 開啟一個 [GitHub 問題](https://github.com/bmad-code-org/BMAD-METHOD/issues)
+4. 觀看 [YouTube 教程](https://www.youtube.com/@BMadCode)
+
+### 問：我如何報告 bug 或請求功能？
+
+**答：** 在以下位置開啟 GitHub 問題：https://github.com/bmad-code-org/BMAD-METHOD/issues
+
+請包括：
+
+- BMM 版本（檢查您的已安裝版本）
+- 重現步驟（對於 bug）
+- 預期與實際行為
+- 相關的工作流程或代理
 
 ---
 
-**Have a question not answered here?** Please [open an issue](https://github.com/bmad-code-org/BMAD-METHOD/issues) or ask in [Discord](https://discord.gg/gk8jAdXWmj) so we can add it!
+## 相關文檔
+
+- [快速入門指南](./quick-start.md) - BMM 入門
+- [術語表](./glossary.md) - 術語參考
+- [規模自適應系統](./scale-adaptive-system.md) - 了解級別
+- [棕地指南](./brownfield-guide.md) - 現有代碼庫工作流程
+
+---
+
+**有沒有在這裡回答的問題？** 請 [開啟一個問題](https://github.com/bmad-code-org/BMAD-METHOD/issues) 或在 [Discord](https://discord.gg/gk8jAdXWmj) 中提問，這樣我們可以添加它！

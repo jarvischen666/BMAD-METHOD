@@ -1,49 +1,49 @@
-# BMM Analysis Workflows (Phase 1)
+# BMM 分析工作流程（第 1 階段）
 
-**Reading Time:** ~7 minutes
+**閱讀時間**：約 7 分鐘
 
-## Overview
+## 概述
 
-Phase 1 (Analysis) workflows are **optional** exploration and discovery tools that help validate ideas, understand markets, and generate strategic context before planning begins.
+第 1 階段（分析）工作流程是**可選的**探索和發現工具，可幫助驗證想法、了解市場並在規劃開始前生成戰略背景。
 
-**Key principle:** Analysis workflows help you think strategically before committing to implementation. Skip them if your requirements are already clear.
+**核心原則**：分析工作流程幫助你在承諾實施前進行戰略性思考。如果你的需求已經清楚，可以跳過它們。
 
-**When to use:** Starting new projects, exploring opportunities, validating market fit, generating ideas, understanding problem spaces.
+**何時使用**：啟動新專案、探索機會、驗證市場適配、生成想法、理解問題空間。
 
-**When to skip:** Continuing existing projects with clear requirements, well-defined features with known solutions, strict constraints where discovery is complete.
+**何時跳過**：繼續具有清晰需求的現有專案、具有已知解決方案的明確定義的功能、發現完整的嚴格限制。
 
 ---
 
-## Phase 1 Analysis Workflow Map
+## 第 1 階段分析工作流程圖
 
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': { 'primaryColor':'#fff','primaryTextColor':'#000','primaryBorderColor':'#000','lineColor':'#000','fontSize':'16px','fontFamily':'arial'}}}%%
 graph TB
-    subgraph Discovery["<b>DISCOVERY & IDEATION (Optional)</b>"]
+    subgraph Discovery["<b>發現與構思（可選）</b>"]
         direction LR
-        BrainstormProject["<b>Analyst: brainstorm-project</b><br/>Multi-track solution exploration"]
-        BrainstormGame["<b>Analyst: brainstorm-game</b><br/>Game concept generation"]
+        BrainstormProject["<b>分析師：腦力激盪項目</b><br/>多軌道解決方案探索"]
+        BrainstormGame["<b>分析師：腦力激盪遊戲</b><br/>遊戲概念生成"]
     end
 
-    subgraph Research["<b>RESEARCH & VALIDATION (Optional)</b>"]
+    subgraph Research["<b>研究與驗證（可選）</b>"]
         direction TB
-        ResearchWF["<b>Analyst: research</b><br/>• market (TAM/SAM/SOM)<br/>• technical (framework evaluation)<br/>• competitive (landscape)<br/>• user (personas, JTBD)<br/>• domain (industry analysis)<br/>• deep_prompt (AI research)"]
+        ResearchWF["<b>分析師：研究</b><br/>• 市場 (TAM/SAM/SOM)<br/>• 技術（框架評估）<br/>• 競爭（市場格局）<br/>• 用戶（角色、JTBD）<br/>• 領域（行業分析）<br/>• 深層提示（AI 研究）"]
     end
 
-    subgraph Strategy["<b>STRATEGIC CAPTURE (Recommended for Greenfield)</b>"]
+    subgraph Strategy["<b>戰略捕捉（建議用於綠地項目）</b>"]
         direction LR
-        ProductBrief["<b>Analyst: product-brief</b><br/>Product vision + strategy<br/>(Interactive or YOLO mode)"]
-        GameBrief["<b>Game Designer: game-brief</b><br/>Game vision capture<br/>(Interactive or YOLO mode)"]
+        ProductBrief["<b>分析師：產品簡報</b><br/>產品願景 + 戰略<br/>（互動或 YOLO 模式）"]
+        GameBrief["<b>遊戲設計師：遊戲簡報</b><br/>遊戲願景捕捉<br/>（互動或 YOLO 模式）"]
     end
 
-    Discovery -.->|Software| ProductBrief
-    Discovery -.->|Games| GameBrief
-    Discovery -.->|Validate ideas| Research
-    Research -.->|Inform brief| ProductBrief
-    Research -.->|Inform brief| GameBrief
-    ProductBrief --> Phase2["<b>Phase 2: prd workflow</b>"]
-    GameBrief --> Phase2Game["<b>Phase 2: gdd workflow</b>"]
-    Research -.->|Can feed directly| Phase2
+    Discovery -.->|軟體| ProductBrief
+    Discovery -.->|遊戲| GameBrief
+    Discovery -.->|驗證想法| Research
+    Research -.->|提示簡報| ProductBrief
+    Research -.->|提示簡報| GameBrief
+    ProductBrief --> Phase2["<b>第 2 階段：prd 工作流程</b>"]
+    GameBrief --> Phase2Game["<b>第 2 階段：gdd 工作流程</b>"]
+    Research -.->|可直接提供| Phase2
 
     style Discovery fill:#e1f5fe,stroke:#01579b,stroke-width:3px,color:#000
     style Research fill:#fff9c4,stroke:#f57f17,stroke-width:3px,color:#000
@@ -60,311 +60,311 @@ graph TB
 
 ---
 
-## Quick Reference
+## 快速參考
 
-| Workflow               | Agent         | Required    | Purpose                                                        | Output                       |
-| ---------------------- | ------------- | ----------- | -------------------------------------------------------------- | ---------------------------- |
-| **brainstorm-project** | Analyst       | No          | Explore solution approaches and architectures                  | Solution options + rationale |
-| **brainstorm-game**    | Analyst       | No          | Generate game concepts using creative techniques               | Game concepts + evaluation   |
-| **research**           | Analyst       | No          | Multi-type research (market/technical/competitive/user/domain) | Research reports             |
-| **product-brief**      | Analyst       | Recommended | Define product vision and strategy (interactive)               | Product Brief document       |
-| **game-brief**         | Game Designer | Recommended | Capture game vision before GDD (interactive)                   | Game Brief document          |
-
----
-
-## Workflow Descriptions
-
-### brainstorm-project
-
-**Purpose:** Generate multiple solution approaches through parallel ideation tracks (architecture, UX, integration, value).
-
-**Agent:** Analyst
-
-**When to Use:**
-
-- Unclear technical approach with business objectives
-- Multiple solution paths need evaluation
-- Hidden assumptions need discovery
-- Innovation beyond obvious solutions
-
-**Key Outputs:**
-
-- Architecture proposals with trade-off analysis
-- Value framework (prioritized features)
-- Risk analysis (dependencies, challenges)
-- Strategic recommendation with rationale
-
-**Example:** "We need a customer dashboard" → Options: Monolith SSR (faster), Microservices SPA (scalable), Hybrid (balanced) with recommendation.
+| 工作流程               | 代理人     | 必要   | 目的                                                     | 輸出              |
+| ---------------------- | ---------- | ------ | -------------------------------------------------------- | ------------------|
+| **腦力激盪項目** | 分析師       | 否     | 探索解決方案方法和架構                       | 解決方案選項 + 原理 |
+| **腦力激盪遊戲**    | 分析師       | 否     | 使用創意技巧生成遊戲概念                   | 遊戲概念 + 評估   |
+| **研究**           | 分析師       | 否     | 多類型研究（市場/技術/競爭/用戶/領域）     | 研究報告         |
+| **產品簡報**      | 分析師       | 推薦 | 定義產品願景和戰略（互動）                 | 產品簡報文件       |
+| **遊戲簡報**         | 遊戲設計師 | 推薦 | 在 GDD 前捕捉遊戲願景（互動）               | 遊戲簡報文件       |
 
 ---
 
-### brainstorm-game
+## 工作流程說明
 
-**Purpose:** Generate game concepts through systematic creative exploration using five brainstorming techniques.
+### 腦力激盪項目
 
-**Agent:** Analyst
+**目的**：通過平行構思軌道（架構、用戶體驗、整合、價值）生成多個解決方案方法。
 
-**When to Use:**
+**代理人**：分析師
 
-- Generating original game concepts
-- Exploring variations on themes
-- Breaking creative blocks
-- Validating game ideas against constraints
+**何時使用**：
 
-**Techniques Used:**
+- 技術方法與業務目標不明確
+- 需要評估多個解決方案路徑
+- 需要發現隱藏的假設
+- 尋求超越明顯解決方案的創新
 
-- SCAMPER (systematic modification)
-- Mind Mapping (hierarchical exploration)
-- Lotus Blossom (radial expansion)
-- Six Thinking Hats (multi-perspective)
-- Random Word Association (lateral thinking)
+**主要輸出**：
 
-**Key Outputs:**
+- 具有權衡分析的架構提案
+- 價值框架（優先級功能）
+- 風險分析（依賴、挑戰）
+- 帶有原理的戰略建議
 
-- Method-specific artifacts (5 separate documents)
-- Consolidated concept document with feasibility
-- Design pillar alignment matrix
-
-**Example:** "Roguelike with psychological themes" → Emotions as characters, inner demons as enemies, therapy sessions as rest points, deck composition affects narrative.
+**示例**："我們需要客戶儀表板" → 選項：整體型 SSR（更快）、微服務 SPA（可擴展）、混合型（平衡）加上建議。
 
 ---
 
-### research
+### 腦力激盪遊戲
 
-**Purpose:** Comprehensive multi-type research system consolidating market, technical, competitive, user, and domain analysis.
+**目的**：通過使用五種腦力激盪技巧進行系統性創意探索來生成遊戲概念。
 
-**Agent:** Analyst
+**代理人**：分析師
 
-**Research Types:**
+**何時使用**：
 
-| Type            | Purpose                                                | Use When                            |
-| --------------- | ------------------------------------------------------ | ----------------------------------- |
-| **market**      | TAM/SAM/SOM, competitive analysis                      | Need market viability validation    |
-| **technical**   | Technology evaluation, ADRs                            | Choosing frameworks/platforms       |
-| **competitive** | Deep competitor analysis                               | Understanding competitive landscape |
-| **user**        | Customer insights, personas, JTBD                      | Need user understanding             |
-| **domain**      | Industry deep dives, trends                            | Understanding domain/industry       |
-| **deep_prompt** | Generate AI research prompts (ChatGPT, Claude, Gemini) | Need deeper AI-assisted research    |
+- 生成原創遊戲概念
+- 探索主題的變化
+- 突破創意障礙
+- 針對約束驗證遊戲想法
 
-**Key Features:**
+**使用的技巧**：
 
-- Real-time web research
-- Multiple analytical frameworks (Porter's Five Forces, SWOT, Technology Adoption Lifecycle)
-- Platform-specific optimization for deep_prompt type
-- Configurable research depth (quick/standard/comprehensive)
+- SCAMPER（系統性修改）
+- 心智圖（層級探索）
+- 蓮花綻放（放射狀擴展）
+- 六頂思考帽（多角度視角）
+- 隨機詞語關聯（橫向思考）
 
-**Example (market):** "SaaS project management tool" → TAM $50B, SAM $5B, SOM $50M, top competitors (Asana, Monday), positioning recommendation.
+**主要輸出**：
 
----
+- 方法特定的工件（5 份獨立文件）
+- 具有可行性的整合概念文件
+- 設計支柱對齊矩陣
 
-### product-brief
-
-**Purpose:** Interactive product brief creation that guides strategic product vision definition.
-
-**Agent:** Analyst
-
-**When to Use:**
-
-- Starting new product/major feature initiative
-- Aligning stakeholders before detailed planning
-- Transitioning from exploration to strategy
-- Need executive-level product documentation
-
-**Modes:**
-
-- **Interactive Mode** (Recommended): Step-by-step collaborative development with probing questions
-- **YOLO Mode**: AI generates complete draft from context, then iterative refinement
-
-**Key Outputs:**
-
-- Executive summary
-- Problem statement with evidence
-- Proposed solution and differentiators
-- Target users (segmented)
-- MVP scope (ruthlessly defined)
-- Financial impact and ROI
-- Strategic alignment
-- Risks and open questions
-
-**Integration:** Feeds directly into PRD workflow (Phase 2).
+**示例**："具有心理主題的 Roguelike" → 情感作為角色、內心惡魔作為敵人、治療課程作為休息點、套牌組成影響敘事。
 
 ---
 
-### game-brief
+### 研究
 
-**Purpose:** Lightweight interactive brainstorming session capturing game vision before Game Design Document.
+**目的**：綜合性多類型研究系統，整合市場、技術、競爭、用戶和領域分析。
 
-**Agent:** Game Designer
+**代理人**：分析師
 
-**When to Use:**
+**研究類型**：
 
-- Starting new game project
-- Exploring game ideas before committing
-- Pitching concepts to team/stakeholders
-- Validating market fit and feasibility
+| 類型            | 目的                                                 | 何時使用                        |
+| --------------- | ---------------------------------------------------- | ------------------------------- |
+| **市場**      | TAM/SAM/SOM、競爭分析                             | 需要市場可行性驗證               |
+| **技術**   | 技術評估、ADR                                       | 選擇框架/平台                    |
+| **競爭** | 深度競爭者分析                                    | 理解競爭格局                    |
+| **用戶**        | 客戶洞察、角色、JTBD                               | 需要用戶理解                    |
+| **領域**      | 行業深度研究、趨勢                                 | 理解領域/行業                   |
+| **深層提示** | 生成 AI 研究提示（ChatGPT、Claude、Gemini）       | 需要更深入的 AI 輔助研究         |
 
-**Game Brief vs GDD:**
+**主要特性**：
 
-| Aspect       | Game Brief         | GDD                       |
-| ------------ | ------------------ | ------------------------- |
-| Purpose      | Validate concept   | Design for implementation |
-| Detail Level | High-level vision  | Detailed specs            |
-| Format       | Conversational     | Structured                |
-| Output       | Concise vision doc | Comprehensive design      |
+- 實時網路研究
+- 多個分析框架（波特五力、SWOT、技術採納生命周期）
+- 深層提示類型的平台特定優化
+- 可配置的研究深度（快速/標準/全面）
 
-**Key Outputs:**
-
-- Game vision (concept, pitch)
-- Target market and positioning
-- Core gameplay pillars
-- Scope and constraints
-- Reference framework
-- Risk assessment
-- Success criteria
-
-**Integration:** Feeds into GDD workflow (Phase 2).
+**示例（市場）**："SaaS 項目管理工具" → TAM $50B、SAM $5B、SOM $50M、頂級競爭者（Asana、Monday）、定位建議。
 
 ---
 
-## Decision Guide
+### 產品簡報
 
-### Starting a Software Project
+**目的**：指導戰略性產品願景定義的互動式產品簡報創建。
 
-```
-brainstorm-project (if unclear) → research (market/technical) → product-brief → Phase 2 (prd)
-```
+**代理人**：分析師
 
-### Starting a Game Project
+**何時使用**：
 
-```
-brainstorm-game (if generating concepts) → research (market/competitive) → game-brief → Phase 2 (gdd)
-```
+- 啟動新產品/重大功能計劃
+- 在詳細規劃之前協調利益相關者
+- 從探索過渡到戰略
+- 需要高層級產品文件
 
-### Validating an Idea
+**模式**：
 
-```
-research (market type) → product-brief or game-brief → Phase 2
-```
+- **互動模式**（推薦）：帶有探測性問題的逐步協作開發
+- **YOLO 模式**：AI 從上下文生成完整草稿，然後進行迭代細化
 
-### Technical Decision Only
+**主要輸出**：
 
-```
-research (technical type) → Use findings in Phase 3 (architecture)
-```
+- 執行摘要
+- 帶有證據的問題陳述
+- 建議的解決方案和差異化因素
+- 目標用戶（分段）
+- MVP 範圍（冷酷地定義）
+- 財務影響和投資回報率
+- 戰略對齊
+- 風險和開放式問題
 
-### Understanding Market
-
-```
-research (market/competitive type) → product-brief → Phase 2
-```
-
----
-
-## Integration with Phase 2 (Planning)
-
-Analysis outputs feed directly into Planning:
-
-| Analysis Output             | Planning Input             |
-| --------------------------- | -------------------------- |
-| product-brief.md            | **prd** workflow           |
-| game-brief.md               | **gdd** workflow           |
-| market-research.md          | **prd** context            |
-| technical-research.md       | **architecture** (Phase 3) |
-| competitive-intelligence.md | **prd** positioning        |
-
-Planning workflows automatically load these documents if they exist in the output folder.
+**整合**：直接輸入 PRD 工作流程（第 2 階段）。
 
 ---
 
-## Best Practices
+### 遊戲簡報
 
-### 1. Don't Over-Invest in Analysis
+**目的**：在遊戲設計文件之前捕捉遊戲願景的輕量級互動腦力激盪會議。
 
-Analysis is optional. If requirements are clear, skip to Phase 2 (Planning).
+**代理人**：遊戲設計師
 
-### 2. Iterate Between Workflows
+**何時使用**：
 
-Common pattern: brainstorm → research (validate) → brief (synthesize)
+- 啟動新遊戲項目
+- 在承諾前探索遊戲想法
+- 向團隊/利益相關者提出概念
+- 驗證市場適配和可行性
 
-### 3. Document Assumptions
+**遊戲簡報與 GDD 的比較**：
 
-Analysis surfaces and validates assumptions. Document them explicitly for planning to challenge.
+| 方面       | 遊戲簡報         | GDD                       |
+| ---------- | --------------- | ------------------------- |
+| 目的      | 驗證概念         | 設計以進行實施            |
+| 詳細程度 | 高層級願景      | 詳細規格說明              |
+| 格式       | 對話式         | 結構化                    |
+| 輸出       | 簡明願景文件     | 全面設計                  |
 
-### 4. Keep It Strategic
+**主要輸出**：
 
-Focus on "what" and "why", not "how". Leave implementation for Planning and Solutioning.
+- 遊戲願景（概念、宣傳）
+- 目標市場和定位
+- 核心遊戲支柱
+- 範圍和約束
+- 參考框架
+- 風險評估
+- 成功標準
 
-### 5. Involve Stakeholders
-
-Use analysis workflows to align stakeholders before committing to detailed planning.
+**整合**：輸入 GDD 工作流程（第 2 階段）。
 
 ---
 
-## Common Patterns
+## 決策指南
 
-### Greenfield Software (Full Analysis)
-
-```
-1. brainstorm-project - explore approaches
-2. research (market) - validate viability
-3. product-brief - capture strategic vision
-4. → Phase 2: prd
-```
-
-### Greenfield Game (Full Analysis)
+### 啟動軟體專案
 
 ```
-1. brainstorm-game - generate concepts
-2. research (competitive) - understand landscape
-3. game-brief - capture vision
-4. → Phase 2: gdd
+腦力激盪項目（如果不明確） → 研究（市場/技術） → 產品簡報 → 第 2 階段 (prd)
 ```
 
-### Skip Analysis (Clear Requirements)
+### 啟動遊戲專案
 
 ```
-→ Phase 2: prd or tech-spec directly
+腦力激盪遊戲（如果生成概念） → 研究（市場/競爭） → 遊戲簡報 → 第 2 階段 (gdd)
 ```
 
-### Technical Research Only
+### 驗證想法
 
 ```
-1. research (technical) - evaluate technologies
-2. → Phase 3: architecture (use findings in ADRs)
+研究（市場類型） → 產品簡報或遊戲簡報 → 第 2 階段
+```
+
+### 僅技術決策
+
+```
+研究（技術類型） → 在第 3 階段（架構）中使用發現
+```
+
+### 理解市場
+
+```
+研究（市場/競爭類型） → 產品簡報 → 第 2 階段
 ```
 
 ---
 
-## Related Documentation
+## 與第 2 階段（規劃）的整合
 
-- [Phase 2: Planning Workflows](./workflows-planning.md) - Next phase
-- [Phase 3: Solutioning Workflows](./workflows-solutioning.md)
-- [Phase 4: Implementation Workflows](./workflows-implementation.md)
-- [Scale Adaptive System](./scale-adaptive-system.md) - Understanding project complexity
-- [Agents Guide](./agents-guide.md) - Complete agent reference
+分析輸出直接輸入規劃：
 
----
+| 分析輸出             | 規劃輸入             |
+| -------------------- | -------------------- |
+| 產品簡報.md          | **prd** 工作流程     |
+| 遊戲簡報.md          | **gdd** 工作流程     |
+| 市場研究.md          | **prd** 上下文       |
+| 技術研究.md          | **架構**（第 3 階段） |
+| 競爭情報.md          | **prd** 定位         |
 
-## Troubleshooting
-
-**Q: Do I need to run all analysis workflows?**
-A: No! Analysis is entirely optional. Use only workflows that help you think through your problem.
-
-**Q: Which workflow should I start with?**
-A: If unsure, start with `research` (market type) to validate viability, then move to `product-brief` or `game-brief`.
-
-**Q: Can I skip straight to Planning?**
-A: Yes! If you know what you're building and why, skip Phase 1 entirely and start with Phase 2 (prd/gdd/tech-spec).
-
-**Q: How long should Analysis take?**
-A: Typically hours to 1-2 days. If taking longer, you may be over-analyzing. Move to Planning.
-
-**Q: What if I discover problems during Analysis?**
-A: That's the point! Analysis helps you fail fast and pivot before heavy planning investment.
-
-**Q: Should brownfield projects do Analysis?**
-A: Usually no. Start with `document-project` (Phase 0), then skip to Planning (Phase 2).
+如果規劃工作流程的輸出資料夾中存在這些文件，它們將自動加載。
 
 ---
 
-_Phase 1 Analysis - Optional strategic thinking before commitment._
+## 最佳實踐
+
+### 1. 不要過度投資分析
+
+分析是可選的。如果需求清楚，跳過規劃（第 2 階段）。
+
+### 2. 在工作流程之間迭代
+
+常見模式：腦力激盪 → 研究（驗證） → 簡報（綜合）
+
+### 3. 記錄假設
+
+分析會浮出和驗證假設。明確記錄它們，以便規劃進行質疑。
+
+### 4. 保持戰略性
+
+專注於"什麼"和"為什麼"，而不是"如何"。將實施留給規劃和解決方案。
+
+### 5. 涉及利益相關者
+
+在承諾詳細規劃之前，使用分析工作流程來協調利益相關者。
+
+---
+
+## 常見模式
+
+### 綠地軟體（完整分析）
+
+```
+1. 腦力激盪項目 - 探索方法
+2. 研究（市場）- 驗證可行性
+3. 產品簡報 - 捕捉戰略願景
+4. → 第 2 階段：prd
+```
+
+### 綠地遊戲（完整分析）
+
+```
+1. 腦力激盪遊戲 - 生成概念
+2. 研究（競爭）- 理解格局
+3. 遊戲簡報 - 捕捉願景
+4. → 第 2 階段：gdd
+```
+
+### 跳過分析（清晰需求）
+
+```
+→ 第 2 階段：直接 prd 或技術規範
+```
+
+### 僅技術研究
+
+```
+1. 研究（技術）- 評估技術
+2. → 第 3 階段：架構（在 ADR 中使用發現）
+```
+
+---
+
+## 相關文件
+
+- [第 2 階段：規劃工作流程](./workflows-planning.md) - 下一階段
+- [第 3 階段：解決方案工作流程](./workflows-solutioning.md)
+- [第 4 階段：實施工作流程](./workflows-implementation.md)
+- [規模適應系統](./scale-adaptive-system.md) - 理解項目複雜度
+- [代理人指南](./agents-guide.md) - 完整代理人參考
+
+---
+
+## 故障排除
+
+**問題：我需要運行所有分析工作流程嗎？**
+答：不！分析是完全可選的。只使用幫助你思考你的問題的工作流程。
+
+**問題：我應該從哪個工作流程開始？**
+答：如果不確定，從 `研究`（市場類型）開始以驗證可行性，然後移動到 `產品簡報` 或 `遊戲簡報`。
+
+**問題：我可以直接跳過規劃嗎？**
+答：可以！如果你知道你在構建什麼以及為什麼，完全跳過第 1 階段並從第 2 階段開始（prd/gdd/tech-spec）。
+
+**問題：分析應該花多長時間？**
+答：通常是幾小時到 1-2 天。如果花費更長時間，你可能過度分析。轉移到規劃。
+
+**問題：如果我在分析期間發現問題怎麼辦？**
+答：這就是關鍵！分析幫助你快速失敗並在重型規劃投資前轉向。
+
+**問題：褐地項目應該進行分析嗎？**
+答：通常不應該。從 `document-project`（第 0 階段）開始，然後跳過到規劃（第 2 階段）。
+
+---
+
+_第 1 階段分析 - 承諾前的可選戰略思考。_

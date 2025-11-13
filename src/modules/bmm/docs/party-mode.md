@@ -1,140 +1,140 @@
-# Party Mode: Multi-Agent Collaboration
+# 派對模式：多智能體協作
 
-**Get all your AI agents in one conversation**
-
----
-
-## What is Party Mode?
-
-Ever wanted to gather your entire AI team in one room and see what happens? That's party mode.
-
-Type `/bmad:core:workflows:party-mode` (or `*party-mode` from any agent), and suddenly you've got **all your AI agents** in one conversation. PM, Architect, DEV, UX Designer, the CIS creative agents - everyone shows up.
-
-**Why it's useful:**
-
-- **After complex workflows** - Debrief with the whole team about what worked, what didn't
-- **Big decisions with tradeoffs** - Get technical, creative, and strategic perspectives simultaneously
-- **Brainstorming sessions** - Watch ideas evolve through cross-pollination
-- **When things go wrong** - Call out failures, watch agents defend their decisions, let them debate whose fault it was (oddly therapeutic)
-- **Sprint retrospectives** - Party mode powers the retrospective workflow
-- **Sprint planning** - Multi-agent collaboration for planning sessions
-
-**Future use:** Advanced elicitation workflows will leverage party mode for sophisticated requirement gathering.
+**在一個對話中集合所有的 AI 智能體**
 
 ---
 
-## How It Works
+## 什麼是派對模式？
 
-**The basics:**
+想過要在一個房間裡聚集你整個 AI 團隊，看看會發生什麼嗎？那就是派對模式。
 
-1. Party mode reads `{bmad_folder}/_cfg/agent-manifest.csv`
-2. Loads ALL installed agents (already includes your customizations from install)
-3. BMad Master orchestrates - picks 2-3 relevant agents per message based on topic
-4. Agents respond in character, can agree/disagree/build on each other's ideas
-5. Discussion continues until you type "exit" or reach natural conclusion
+輸入 `/bmad:core:workflows:party-mode`（或從任何智能體上輸入 `*party-mode`），突然間你就有了**所有的 AI 智能體**在一個對話中。PM、架構師、開發者、UX 設計師、CIS 創意智能體 - 每個人都會出現。
 
-**That's it.** No complex merging, no runtime magic. Just agents talking.
+**為什麼有用：**
+
+- **複雜工作流後** - 與整個團隊討論什麼有效、什麼無效
+- **有權衡的大決定** - 同時獲得技術、創意和戰略觀點
+- **腦力激盪會議** - 觀看想法通過跨領域交叉授粉進化
+- **當事情出錯時** - 指出失敗、看智能體為他們的決定辯護、讓他們辯論是誰的錯（奇怪地具有治療作用）
+- **短衝刺回顧** - 派對模式驅動回顧工作流
+- **短衝刺計劃** - 多智能體協作進行計劃會議
+
+**未來用途：** 高級挖掘工作流將利用派對模式進行複雜的需求收集。
 
 ---
 
-## Quick Start
+## 它是如何工作的
+
+**基礎知識：**
+
+1. 派對模式讀取 `{bmad_folder}/_cfg/agent-manifest.csv`
+2. 加載所有已安裝的智能體（已包含安裝期間的自定義設置）
+3. BMad Master 協調 - 根據主題選擇每條消息 2-3 個相關智能體
+4. 智能體以角色回應，可以同意/不同意/建立在彼此的想法之上
+5. 討論持續到你輸入「exit」或達到自然結論
+
+**就是這樣。** 沒有複雜的合併，沒有運行時魔法。只是智能體在談話。
+
+---
+
+## 快速開始
 
 ```bash
-# Trigger party mode
+# 觸發派對模式
 /bmad:core:workflows:party-mode
 
-# OR from any agent context
+# 或從任何智能體上下文
 *party-mode
 
-# During party
-Ask questions, respond to agents, direct the conversation
+# 派對期間
+提出問題、回應智能體、指導對話
 
-# Exit
-Type: exit
+# 退出
+輸入：exit
 ```
 
 ---
 
-## Fun Examples
+## 有趣的例子
 
-### Example 1: Calling Out Bad Architecture
+### 例子 1：指出不好的架構
 
-**You:** "Okay team, our last sprint was a disaster. The authentication service went down three times. Who screwed this up?"
+**你：** 「好吧團隊，我們上次的短衝刺是一場災難。認證服務停機三次。誰搞砸了？」
 
-**Architect (Winston):** "The design was sound - distributed authentication with proper fallbacks. If implementation deviated from the spec..."
+**架構師（Winston）：** 「設計是合理的 - 分佈式認證具有適當的備選方案。如果實現偏離了規範...」
 
-**DEV (Amelia):** "I followed the architecture doc exactly. The spec didn't account for concurrent session invalidation race conditions."
+**開發者（Amelia）：** 「我完全按照架構文檔進行。規範沒有考慮併發會話無效化競爭條件。」
 
-**PM (John):** "Both of you missed the bigger issue - we didn't validate session management requirements in the PRD. This is on me for not catching it."
+**PM（John）：** 「你們都錯過了更大的問題 - 我們沒有驗證 PRD 中的會話管理要求。這是我沒有及時發現的責任。」
 
-**TEA (Murat):** "And I should've caught this in integration tests. The test scenarios didn't cover concurrent invalidation."
+**TEA（Murat）：** 「我也應該在集成測試中發現這個。測試場景沒有覆蓋併發無效化。」
 
-_(Watch them debate whose fault it really was - it's therapeutic)_
-
----
-
-### Example 2: Creative Brainstorming
-
-**You:** "How do we make onboarding feel magical instead of boring?"
-
-**UX Designer (Sally):** "Start with progressive disclosure - reveal features as users need them, not all at once in a tutorial."
-
-**Storyteller (CIS):** "What if onboarding was a story? Each step reveals a character's journey - the user IS the hero."
-
-**Innovation Strategist (CIS):** "Take it further - gamify with unlockable achievements. But make them meaningful, not arbitrary badges."
-
-**Game Designer:** "Building on that - what if the first 'quest' is actually solving a real user problem? They learn by doing something valuable."
-
-_(Ideas cross-pollinate and evolve)_
+_（看著他們辯論真正的責任是誰 - 這很有治療作用）_
 
 ---
 
-### Example 3: Technical Decision
+### 例子 2：創意腦力激盪
 
-**You:** "Monolith or microservices for MVP?"
+**你：** 「我們如何使入職感覺神奇而不是無聊？」
 
-**Architect:** "Start monolith. Microservices add complexity you don't need at 1000 users."
+**UX 設計師（Sally）：** 「從漸進式披露開始 - 根據用戶需要揭示功能，而不是一次性在教程中全部展示。」
 
-**PM:** "Agree. Time to market matters more than theoretical scalability."
+**故事講述者（CIS）：** 「如果入職是一個故事怎麼辦？每一步都揭示一個角色的旅程 - 用戶就是英雄。」
 
-**DEV:** "Monolith with clear module boundaries. We can extract services later if needed."
+**創新戰略家（CIS）：** 「進一步發展 - 通過可解鎖的成就進行遊戲化。但要使它們有意義，而不是任意的徽章。」
 
-**Innovation Strategist:** "Contrarian take - if your differentiator IS scalability, build for it now. Otherwise Architect's right."
+**遊戲設計師：** 「基於此 - 如果第一個『任務』實際上是解決真實的用戶問題怎麼辦？他們通過做一些有價值的事情來學習。」
 
-_(Multiple perspectives reveal the right answer)_
-
----
-
-## When NOT to Use Party Mode
-
-**Skip party mode for:**
-
-- Simple implementation questions → Use DEV agent
-- Document review → Use Technical Writer
-- Workflow status checks → Use any agent + `*workflow-status`
-- Single-domain questions → Use specialist agent
-
-**Use party mode for:**
-
-- Multi-perspective decisions
-- Creative collaboration
-- Post-mortems and retrospectives
-- Sprint planning sessions
-- Complex problem-solving
+_（想法進行交叉授粉和進化）_
 
 ---
 
-## Agent Customization
+### 例子 3：技術決定
 
-Party mode uses agents from `{bmad_folder}/[module]/agents/*.md` - these already include any customizations you applied during install.
+**你：** 「MVP 的單體還是微服務？」
 
-**To customize agents for party mode:**
+**架構師：** 「從單體開始。微服務會增加 1000 個用戶時不需要的複雜性。」
 
-1. Create customization file: `{bmad_folder}/_cfg/agents/bmm-pm.customize.yaml`
-2. Run `npx bmad-method install` to rebuild agents
-3. Customizations now active in party mode
+**PM：** 「同意。上市時間比理論可擴展性更重要。」
 
-Example customization:
+**開發者：** 「具有清晰模塊邊界的單體。如果需要，我們稍後可以提取服務。」
+
+**創新戰略家：** 「反面的觀點 - 如果你的差異化因素是可擴展性，現在就為其構建。否則架構師是對的。」
+
+_（多個觀點揭示了正確的答案）_
+
+---
+
+## 不應該使用派對模式的時候
+
+**跳過派對模式：**
+
+- 簡單實現問題 → 使用開發者智能體
+- 文檔審查 → 使用技術寫手
+- 工作流狀態檢查 → 使用任何智能體 + `*workflow-status`
+- 單一領域問題 → 使用專家智能體
+
+**使用派對模式：**
+
+- 多角度決定
+- 創意協作
+- 事後分析和回顧
+- 短衝刺計劃會議
+- 複雜問題解決
+
+---
+
+## 智能體自定義
+
+派對模式使用來自 `{bmad_folder}/[module]/agents/*.md` 的智能體 - 這些已經包含安裝期間應用的任何自定義設置。
+
+**為派對模式自定義智能體：**
+
+1. 創建自定義文件：`{bmad_folder}/_cfg/agents/bmm-pm.customize.yaml`
+2. 運行 `npx bmad-method install` 以重建智能體
+3. 自定義設置現在在派對模式中激活
+
+示例自定義：
 
 ```yaml
 agent:
@@ -144,81 +144,81 @@ agent:
       - 'Patient safety over feature velocity'
 ```
 
-See [Agents Guide](./agents-guide.md#agent-customization) for details.
+有關詳細信息，請參閱 [智能體指南](./agents-guide.md#agent-customization)。
 
 ---
 
-## BMM Workflows That Use Party Mode
+## 使用派對模式的 BMM 工作流
 
-**Current:**
+**當前：**
 
-- `epic-retrospective` - Post-epic team retrospective powered by party mode
-- Sprint planning discussions (informal party mode usage)
+- `epic-retrospective` - 由派對模式驅動的史詩後團隊回顧
+- 短衝刺計劃討論（非正式派對模式使用）
 
-**Future:**
+**未來：**
 
-- Advanced elicitation workflows will officially integrate party mode
-- Multi-agent requirement validation
-- Collaborative technical reviews
-
----
-
-## Available Agents
-
-Party mode can include **19+ agents** from all installed modules:
-
-**BMM (12 agents):** PM, Analyst, Architect, SM, DEV, TEA, UX Designer, Technical Writer, Game Designer, Game Developer, Game Architect
-
-**CIS (5 agents):** Brainstorming Coach, Creative Problem Solver, Design Thinking Coach, Innovation Strategist, Storyteller
-
-**BMB (1 agent):** BMad Builder
-
-**Core (1 agent):** BMad Master (orchestrator)
-
-**Custom:** Any agents you've created
+- 高級挖掘工作流將正式集成派對模式
+- 多智能體需求驗證
+- 協作技術審查
 
 ---
 
-## Tips
+## 可用智能體
 
-**Get better results:**
+派對模式可以包含來自所有已安裝模塊的 **19+ 個智能體**：
 
-- Be specific with your topic/question
-- Provide context (project type, constraints, goals)
-- Direct specific agents when you want their expertise
-- Make decisions - party mode informs, you decide
-- Time box discussions (15-30 minutes is usually plenty)
+**BMM（12 個智能體）：** PM、分析師、架構師、Scrum Master、開發者、TEA、UX 設計師、技術寫手、遊戲設計師、遊戲開發者、遊戲架構師
 
-**Examples of good opening questions:**
+**CIS（5 個智能體）：** 腦力激盪教練、創意問題解決者、設計思維教練、創新戰略家、故事講述者
 
-- "We need to decide between REST and GraphQL for our mobile API. Project is a B2B SaaS with 50 enterprise clients."
-- "Our last sprint failed spectacularly. Let's discuss what went wrong with authentication implementation."
-- "Brainstorm: how can we make our game's tutorial feel rewarding instead of tedious?"
+**BMB（1 個智能體）：** BMad 構建者
+
+**Core（1 個智能體）：** BMad Master（協調器）
+
+**自定義：** 你創建的任何智能體
 
 ---
 
-## Troubleshooting
+## 提示
 
-**Same agents responding every time?**
-Vary your questions or explicitly request other perspectives: "Game Designer, your thoughts?"
+**獲得更好的結果：**
 
-**Discussion going in circles?**
-BMad Master will summarize and redirect, or you can make a decision and move on.
+- 具體說明你的主題/問題
+- 提供上下文（項目類型、約束、目標）
+- 在你想要他們的專業知識時指導特定的智能體
+- 做出決定 - 派對模式告知，你決定
+- 時間框討論（通常 15-30 分鐘就足夠了）
 
-**Too many agents talking?**
-Make your topic more specific - BMad Master picks 2-3 agents based on relevance.
+**好的開場問題例子：**
 
-**Agents not using customizations?**
-Make sure you ran `npx bmad-method install` after creating customization files.
-
----
-
-## Related Documentation
-
-- [Agents Guide](./agents-guide.md) - Complete agent reference
-- [Quick Start Guide](./quick-start.md) - Getting started with BMM
-- [FAQ](./faq.md) - Common questions
+- 「我們需要為移動 API 決定 REST 或 GraphQL。該項目是一個擁有 50 個企業客戶的 B2B SaaS。」
+- 「我們上次的短衝刺失敗得很慘。讓我們討論一下認證實現中出了什麼問題。」
+- 「腦力激盪：我們如何使遊戲的教程感覺有意義而不是乏味？」
 
 ---
 
-_Better decisions through diverse perspectives. Welcome to party mode._
+## 疑難排解
+
+**相同的智能體每次都在回應？**
+改變你的問題或明確要求其他觀點：「遊戲設計師，你的想法怎麼樣？」
+
+**討論陷入循環？**
+BMad Master 會進行總結和重定向，或者你可以做出決定並繼續。
+
+**太多智能體在談話？**
+使你的主題更具體 - BMad Master 根據相關性選擇 2-3 個智能體。
+
+**智能體不使用自定義設置？**
+確保在創建自定義文件後運行了 `npx bmad-method install`。
+
+---
+
+## 相關文檔
+
+- [智能體指南](./agents-guide.md) - 完整的智能體參考
+- [快速開始指南](./quick-start.md) - BMM 入門
+- [常見問題](./faq.md) - 常見問題
+
+---
+
+_通過多樣化的觀點做出更好的決定。歡迎來到派對模式。_
